@@ -5,6 +5,53 @@ import re
 from flask import render_template, request
 from app import app
 
+from flask import render_template_string, abort
+
+app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024
+
+
+def problem(message, status=400):
+    return render_template_string("""
+    <!doctype html><html lang="en"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online Quiz Platform | {{ status }}</title>
+    <main style="max-width:36rem;margin:10vh auto;padding:2rem;font:18px system-ui">
+    <h1>{{ heading }}</h1><p>{{ message }}</p>
+    <p>Use your browser’s Back button to return to the previous page.</p>
+    <a href="/">Home</a> · <a href="/quizzes">View quizzes</a></main></html>
+    """, status=status, message=message,
+        heading={400: "Check your answers or form entries",
+                 404: "Page not found", 413: "Submission too large"}[status]), status
+
+
+@app.errorhandler(404)
+def missing_page(error):
+    return problem("This page does not exist.", 404)
+
+
+@app.errorhandler(413)
+def oversized(error):
+    return problem("Please shorten your submission and try again.", 413)
+
+
+@app.before_request
+def validate_fields():
+    for value in (request.view_args or {}).values():
+        if isinstance(value, int) and not 1 <= value <= 2**63 - 1:
+            abort(404)
+    if request.method != "POST":
+        return
+    limits = {"title": 120, "student_name": 100, "question": 1000,
+              "option": 300, "expected": 5000, "keywords": 500, "answer": 5000}
+    for key in request.form:
+        if len(request.form.getlist(key)) != 1:
+            return problem("A field was submitted twice. Please retry.")
+        field = key if key in limits else key.split("_")[0]
+        limit = limits.get(field)
+        if limit and len(request.form[key]) > limit:
+            return problem(f"Please limit the {field.replace('_', ' ')} field to {limit} characters.")
+
+
 DATABASE = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "quiz.db")
 )
@@ -155,6 +202,10 @@ def create():
             ).strip()
 
             if not question:
+                fields = ("option_a", "option_b", "option_c", "option_d",
+                          "expected_answer", "keywords")
+                if any(request.form.get(f"{key}_{number}", "").strip() for key in fields):
+                    return problem(f"Enter the text for question {number}.")
                 continue
 
             question_type = request.form.get(
@@ -162,7 +213,7 @@ def create():
             )
 
             if question_type not in ["mcq", "theory"]:
-                return "Invalid question type.", 400
+                return problem("Invalid question type.", 400)
 
             if question_type == "mcq":
                 options = [
@@ -179,11 +230,13 @@ def create():
                 if not all(options) or correct_answer not in [
                     "A", "B", "C", "D"
                 ]:
-                    return (
+                    return problem(
                         f"Complete all options and the correct answer "
                         f"for question {number}.", 400
                     )
 
+                if len({option.casefold() for option in options}) != 4:
+                    return problem(f"Use four distinct options for question {number}.")
                 expected_answer = ""
                 keywords = ""
 
@@ -199,8 +252,10 @@ def create():
                     f"keywords_{number}", ""
                 ).strip()
 
+                terms = [term.strip() for term in keywords.split(",") if term.strip()]
+                keywords = ", ".join(dict.fromkeys(term.lower() for term in terms))
                 if not expected_answer or not keywords:
-                    return (
+                    return problem(
                         f"Enter the expected answer and grading "
                         f"keywords for question {number}.", 400
                     )
@@ -218,7 +273,7 @@ def create():
             ))
 
         if not title or not questions_data:
-            return "Enter a quiz title and at least one question.", 400
+            return problem("Enter a quiz title and at least one question.", 400)
 
         connection = get_connection()
         first = questions_data[0]
@@ -283,7 +338,7 @@ def take_quiz(quiz_id):
     connection.close()
 
     if quiz is None or not questions:
-        return "Quiz not found!", 404
+        return problem("Quiz not found!", 404)
 
     return render_template(
         "take_quiz.html",
@@ -322,7 +377,7 @@ def submit_created_quiz(quiz_id):
     ).strip()
 
     if not student_name:
-        return "Please enter your name.", 400
+        return problem("Please enter your name.", 400)
 
     connection = get_connection()
 
@@ -338,7 +393,7 @@ def submit_created_quiz(quiz_id):
 
     if quiz is None or not questions:
         connection.close()
-        return "Quiz not found!", 404
+        return problem("Quiz not found!", 404)
 
     answers = []
 
@@ -351,7 +406,7 @@ def submit_created_quiz(quiz_id):
 
             if not selected_answer:
                 connection.close()
-                return "Please answer every question.", 400
+                return problem("Please answer every question.", 400)
 
             is_correct = grade_theory(
                 selected_answer,
@@ -365,7 +420,7 @@ def submit_created_quiz(quiz_id):
 
             if selected_answer not in ["A", "B", "C", "D"]:
                 connection.close()
-                return "Please answer every question.", 400
+                return problem("Please answer every question.", 400)
 
             is_correct = int(
                 selected_answer == question["correct_answer"]
@@ -458,7 +513,7 @@ def attempt_detail(attempt_id):
 
     if attempt is None:
         connection.close()
-        return "Attempt not found!", 404
+        return problem("Attempt not found!", 404)
 
     answers = connection.execute("""
         SELECT
