@@ -487,3 +487,72 @@ def attempt_detail(attempt_id):
         attempt=attempt,
         answers=answers
     )
+
+@app.route("/dashboard")
+def teacher_dashboard():
+    connection = get_connection()
+
+    # Overall platform statistics
+    stats = connection.execute("""
+        SELECT
+            COUNT(*) AS total_attempts,
+            ROUND(AVG(
+                attempts.score * 100.0 / quiz_counts.question_count
+            ), 1) AS average_percentage,
+            ROUND(MAX(
+                attempts.score * 100.0 / quiz_counts.question_count
+            ), 1) AS highest_percentage,
+            ROUND(MIN(
+                attempts.score * 100.0 / quiz_counts.question_count
+            ), 1) AS lowest_percentage
+        FROM attempts
+        JOIN (
+            SELECT quiz_id, COUNT(*) AS question_count
+            FROM questions
+            GROUP BY quiz_id
+        ) AS quiz_counts
+        ON attempts.quiz_id = quiz_counts.quiz_id
+    """).fetchone()
+
+    total_quizzes = connection.execute("""
+        SELECT COUNT(*) AS total
+        FROM quizzes
+    """).fetchone()["total"]
+
+    # Individual quiz performance
+    quiz_stats = connection.execute("""
+        SELECT
+            quizzes.id,
+            quizzes.title,
+            COUNT(attempts.id) AS total_attempts,
+            quiz_counts.question_count,
+            ROUND(AVG(
+                attempts.score * 100.0 / quiz_counts.question_count
+            ), 1) AS average_percentage,
+            ROUND(MAX(
+                attempts.score * 100.0 / quiz_counts.question_count
+            ), 1) AS highest_percentage,
+            ROUND(MIN(
+                attempts.score * 100.0 / quiz_counts.question_count
+            ), 1) AS lowest_percentage
+        FROM quizzes
+        LEFT JOIN attempts
+            ON quizzes.id = attempts.quiz_id
+        LEFT JOIN (
+            SELECT quiz_id, COUNT(*) AS question_count
+            FROM questions
+            GROUP BY quiz_id
+        ) AS quiz_counts
+            ON quizzes.id = quiz_counts.quiz_id
+        GROUP BY quizzes.id
+        ORDER BY quizzes.id DESC
+    """).fetchall()
+
+    connection.close()
+
+    return render_template(
+        "dashboard.html",
+        stats=stats,
+        total_quizzes=total_quizzes,
+        quiz_stats=quiz_stats
+    )
