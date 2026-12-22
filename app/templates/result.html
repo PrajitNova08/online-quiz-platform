@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Results</title>
+</head>
+<body>
+
+    <h1>Quiz Completed!</h1>
+
+    {% if student_name %}
+        <h2>Student: {{ student_name }}</h2>
+    {% endif %}
+
+    <h2>Your Score: {{ score }}/{{ total }}</h2>
+
+    <p>Your response has been recorded successfully.</p>
+
+    {% if quiz_id %}
+        <a href="/take/{{ quiz_id }}">Retry Quiz</a>
+    {% else %}
+        <a href="/quiz">Retry Quiz</a>
+    {% endif %}
+
+    <br><br>
+
+    <a href="/">Back to Homepage</a>
+
+</body>
+</html>

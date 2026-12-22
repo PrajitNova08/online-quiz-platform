@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Results</title>
+</head>
+<body>
+    <h1>All Quiz Results</h1>
+
+    {% if attempts %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Student Name</th>
+                <th>Quiz</th>
+                <th>Answers</th>
+                <th>Score</th>
+                <th>Submission Date</th>
+                <th>Details</th>
+            </tr>
+
+            {% for attempt in attempts %}
+            <tr>
+                <td>{{ attempt["student_name"] }}</td>
+                <td>{{ attempt["title"] }}</td>
+                <td>{{ attempt["selected_answer"] }}</td>
+                <td>{{ attempt["score"] }}</td>
+                <td>{{ attempt["submitted_at"] }}</td>
+                <td>
+                    <a href="/attempt/{{ attempt['attempt_id'] }}">
+                        View Details
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No quiz attempts recorded yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+</html>

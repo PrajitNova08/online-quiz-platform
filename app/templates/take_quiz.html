@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ quiz.title }}</title>
+</head>
+<body>
+
+    <h1>{{ quiz.title }}</h1>
+
+    <form method="POST" action="/submit-created/{{ quiz.id }}">
+
+        <h2>Student Information</h2>
+
+        <label>Student Name:</label>
+
+        <input
+            type="text"
+            name="student_name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <hr>
+
+        {% for question in questions %}
+
+            <h2>Question {{ loop.index }}</h2>
+
+            <p>{{ question.question }}</p>
+
+            {% if question.question_type == "theory" %}
+
+                <label>Write your answer:</label>
+                <br><br>
+
+                <textarea
+                    name="answer_{{ question.id }}"
+                    rows="5"
+                    cols="60"
+                    placeholder="Type your answer here..."
+                    required
+                ></textarea>
+
+            {% else %}
+
+                <label>
+                    <input
+                        type="radio"
+                        name="answer_{{ question.id }}"
+                        value="A"
+                        required
+                    >
+                    {{ question.option_a }}
+                </label>
+
+                <br>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="answer_{{ question.id }}"
+                        value="B"
+                    >
+                    {{ question.option_b }}
+                </label>
+
+                <br>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="answer_{{ question.id }}"
+                        value="C"
+                    >
+                    {{ question.option_c }}
+                </label>
+
+                <br>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="answer_{{ question.id }}"
+                        value="D"
+                    >
+                    {{ question.option_d }}
+                </label>
+
+            {% endif %}
+
+            <hr>
+
+        {% endfor %}
+
+        <button type="submit">Submit Test</button>
+
+    </form>
+
+    <br>
+
+    <a href="/quizzes">Back to Quizzes</a>
+
+</body>
+</html>

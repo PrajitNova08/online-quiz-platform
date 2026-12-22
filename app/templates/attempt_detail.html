@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attempt Details</title>
+</head>
+<body>
+    <h1>Quiz Attempt Details</h1>
+
+    <h2>{{ attempt["title"] }}</h2>
+
+    <p><strong>Student:</strong> {{ attempt["student_name"] }}</p>
+    <p><strong>Score:</strong> {{ attempt["score"] }} / {{ answers|length }}</p>
+    <p><strong>Submitted:</strong> {{ attempt["submitted_at"] }}</p>
+
+    <hr>
+
+    <h2>Question-wise Analysis</h2>
+
+    {% for answer in answers %}
+        <div>
+            <h3>Question {{ loop.index }}: {{ answer["question"] }}</h3>
+
+            <p>
+                <strong>Question Type:</strong>
+                {{ answer["question_type"] }}
+            </p>
+
+            <p>
+                <strong>Student's Answer:</strong>
+                {{ answer["selected_answer"] or "Not answered" }}
+            </p>
+
+            {% if answer["is_correct"] %}
+                <p style="color: green;"><strong>Result: Correct</strong></p>
+            {% else %}
+                <p style="color: red;"><strong>Result: Incorrect</strong></p>
+            {% endif %}
+
+            {% if answer["question_type"] == "mcq" %}
+                <p>
+                    <strong>Correct Answer:</strong>
+                    {{ answer["correct_answer"] }}
+                </p>
+            {% else %}
+                <p>
+                    <strong>Expected Answer:</strong>
+                    {{ answer["expected_answer"] }}
+                </p>
+                <p>
+                    <strong>Grading Keywords:</strong>
+                    {{ answer["keywords"] }}
+                </p>
+            {% endif %}
+        </div>
+        <hr>
+    {% endfor %}
+
+    <a href="/results">Back to All Results</a>
+</body>
+</html>

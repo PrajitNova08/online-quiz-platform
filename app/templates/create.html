@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create a Quiz</title>
+</head>
+<body>
+
+    <h1>Create a New Test</h1>
+
+    <form method="POST" action="/create">
+
+        <h2>Test Details</h2>
+
+        <label>Test Title:</label>
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter test title"
+            required
+        >
+
+        <hr>
+
+        {% for number in range(1, 6) %}
+
+            <h2>Question {{ number }}</h2>
+
+            <label>Enter Question:</label>
+            <br>
+
+            <textarea
+                name="question_{{ number }}"
+                rows="3"
+                cols="55"
+                placeholder="Enter question {{ number }}"
+            ></textarea>
+
+            <br><br>
+
+            <label>Question Type:</label>
+
+            <select
+                name="question_type_{{ number }}"
+                id="type_{{ number }}"
+                onchange="changeQuestionType({{ number }})"
+            >
+                <option value="mcq">Multiple Choice (MCQ)</option>
+                <option value="theory">Theoretical Answer</option>
+            </select>
+
+            <div id="mcq_{{ number }}">
+
+                <h3>Options</h3>
+
+                <label>Option A:</label>
+                <input type="text" name="option_a_{{ number }}">
+                <br><br>
+
+                <label>Option B:</label>
+                <input type="text" name="option_b_{{ number }}">
+                <br><br>
+
+                <label>Option C:</label>
+                <input type="text" name="option_c_{{ number }}">
+                <br><br>
+
+                <label>Option D:</label>
+                <input type="text" name="option_d_{{ number }}">
+                <br><br>
+
+                <label>Correct Answer:</label>
+
+                <select name="correct_answer_{{ number }}">
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+                </select>
+
+            </div>
+
+            <div id="theory_{{ number }}" style="display:none;">
+
+                <h3>Theoretical Answer Settings</h3>
+
+                <label>Expected Answer:</label>
+                <br>
+
+                <textarea
+                    name="expected_answer_{{ number }}"
+                    rows="4"
+                    cols="55"
+                    placeholder="Enter the expected answer"
+                ></textarea>
+
+                <br><br>
+
+                <label>Important Keywords:</label>
+                <br>
+
+                <input
+                    type="text"
+                    name="keywords_{{ number }}"
+                    placeholder="Example: cpu, processing, instructions"
+                >
+
+                <p>
+                    Separate keywords using commas.
+                </p>
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+        <button type="submit">Create Test</button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Back to Homepage</a>
+
+    <script>
+        function changeQuestionType(number) {
+
+            const type = document.getElementById(
+                "type_" + number
+            ).value;
+
+            const mcq = document.getElementById(
+                "mcq_" + number
+            );
+
+            const theory = document.getElementById(
+                "theory_" + number
+            );
+
+            if (type === "theory") {
+                mcq.style.display = "none";
+                theory.style.display = "block";
+            } else {
+                mcq.style.display = "block";
+                theory.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
