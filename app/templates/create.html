@@ -44,7 +44,7 @@
             <select
                 name="question_type_{{ number }}"
                 id="type_{{ number }}"
-                onchange="changeQuestionType({{ number }})"
+                onchange="changeQuestionType(this.id.split('_')[1])"
             >
                 <option value="mcq">Multiple Choice (MCQ)</option>
                 <option value="theory">Theoretical Answer</option>
