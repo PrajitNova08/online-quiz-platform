@@ -1,61 +1,31 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Attempt Details</title>
-</head>
-<body>
-    <h1>Quiz Attempt Details</h1>
-
-    <h2>{{ attempt["title"] }}</h2>
-
-    <p><strong>Student:</strong> {{ attempt["student_name"] }}</p>
-    <p><strong>Score:</strong> {{ attempt["score"] }} / {{ answers|length }}</p>
-    <p><strong>Submitted:</strong> {{ attempt["submitted_at"] }}</p>
-
-    <hr>
-
-    <h2>Question-wise Analysis</h2>
-
-    {% for answer in answers %}
-        <div>
-            <h3>Question {{ loop.index }}: {{ answer["question"] }}</h3>
-
-            <p>
-                <strong>Question Type:</strong>
-                {{ answer["question_type"] }}
-            </p>
-
-            <p>
-                <strong>Student's Answer:</strong>
-                {{ answer["selected_answer"] or "Not answered" }}
-            </p>
-
-            {% if answer["is_correct"] %}
-                <p style="color: green;"><strong>Result: Correct</strong></p>
-            {% else %}
-                <p style="color: red;"><strong>Result: Incorrect</strong></p>
-            {% endif %}
-
-            {% if answer["question_type"] == "mcq" %}
-                <p>
-                    <strong>Correct Answer:</strong>
-                    {{ answer["correct_answer"] }}
-                </p>
-            {% else %}
-                <p>
-                    <strong>Expected Answer:</strong>
-                    {{ answer["expected_answer"] }}
-                </p>
-                <p>
-                    <strong>Grading Keywords:</strong>
-                    {{ answer["keywords"] }}
-                </p>
-            {% endif %}
-        </div>
-        <hr>
-    {% endfor %}
-
-    <a href="/results">Back to All Results</a>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Attempt Details | Evalora{% endblock %}
+{% block extra_css %}
+<style>
+.review{max-width:960px;margin:40px auto 70px;color:var(--text-primary);overflow-wrap:anywhere}.review h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:20px 0}.review h2{margin:28px 0 16px}.review h3{margin:18px 0;font-size:20px}.review .panel{padding:clamp(18px,4vw,32px);border-radius:26px;background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);margin-bottom:22px}.review .row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.review .who{flex:1;min-width:170px}.review .who h2{margin:6px 0}.review small{color:var(--text-secondary);font-size:14px}.review .mark{font-size:32px;font-weight:800}.review progress{width:100%;height:12px;accent-color:var(--primary);margin-top:18px}.review .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.review .box{background:var(--input-background);padding:18px;border-radius:16px}.review p,.review h3{white-space:pre-wrap;line-height:1.6}.review p{margin:6px 0 0}.review .tag{display:inline-block;border-radius:20px;background:#8970ee20;padding:7px 13px;font-size:14px;font-weight:600;margin:3px 3px 3px 0}.review .good{--tone:#16b889}.review .bad{--tone:#ef6578}.review article.panel{border-left:5px solid var(--tone)}.review .status{background:color-mix(in srgb,var(--tone) 16%,transparent)}.review .keys{margin-top:18px}.review .keys small{display:block;margin-bottom:6px}@media(max-width:620px){.review .pair{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+{% block content %}
+{% macro choice(a,value) -%}
+{{ value or 'Not answered' }}{% if value in ['A','B','C','D'] and a['option_' ~ (value|lower)]|default('') %} · {{ a['option_' ~ (value|lower)] }}{% endif %}
+{%- endmacro %}
+{% set n=answers|length %}
+<div class="container review">
+<a class="btn btn-secondary" href="/results">← Back to All Results</a>
+<h1>Quiz Attempt <span class="gradient-text">Details</span></h1>
+<section class="panel"><div class="row"><div class="who"><small>Student: {{ attempt.student_name }}</small><h2>{{ attempt.title }}</h2><small>Submitted: {{ attempt.submitted_at }}</small></div>
+<div><small>Score</small><div class="mark gradient-text">{% if n %}{{ attempt.score }} / {{ n }}{% else %}—{% endif %}</div>{% if n %}{{ (100 * (attempt.score|float) / n)|round(1)|float }}%{% endif %}</div></div>
+{% if n %}<progress aria-label="Quiz score" max="{{ n }}" value="{{ attempt.score }}"></progress>{% endif %}</section>
+<h2>Question-wise Analysis</h2>
+{% for a in answers %}
+{% set mcq=a.question_type=='mcq' %}
+<article class="panel {{ 'good' if a.is_correct else 'bad' }}">
+<div class="row"><small>Question {{ loop.index }} · {{ 'MCQ' if mcq else 'Theory' }}</small><span class="tag status">{{ '✓ Correct' if a.is_correct else '✕ Incorrect' }}</span></div>
+<h3>{{ a.question }}</h3>
+<div class="pair"><div class="box"><small>Student's Answer</small><p>{{ choice(a,a.selected_answer) if mcq else (a.selected_answer or 'Not answered') }}</p></div>
+<div class="box"><small>{{ 'Correct Answer' if mcq else 'Expected Answer' }}</small><p>{{ choice(a,a.correct_answer) if mcq else (a.expected_answer or 'Not provided') }}</p></div></div>
+{% if not mcq %}<div class="keys"><small>Grading Keywords</small>{% for k in (a.keywords or '').split(',') if k|trim %}<span class="tag">{{ k|trim }}</span>{% else %}None listed{% endfor %}</div>{% endif %}
+</article>
+{% else %}<p>No answer details available for this attempt.</p>{% endfor %}
+</div>
+{% endblock %}

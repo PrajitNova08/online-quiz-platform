@@ -1,153 +1,45 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Create a Quiz</title>
-</head>
-<body>
-
-    <h1>Create a New Test</h1>
-
-    <form method="POST" action="/create">
-
-        <h2>Test Details</h2>
-
-        <label>Test Title:</label>
-        <input
-            type="text"
-            name="title"
-            placeholder="Enter test title"
-            required
-        >
-
-        <hr>
-
-        {% for number in range(1, 6) %}
-
-            <h2>Question {{ number }}</h2>
-
-            <label>Enter Question:</label>
-            <br>
-
-            <textarea
-                name="question_{{ number }}"
-                rows="3"
-                cols="55"
-                placeholder="Enter question {{ number }}"
-            ></textarea>
-
-            <br><br>
-
-            <label>Question Type:</label>
-
-            <select
-                name="question_type_{{ number }}"
-                id="type_{{ number }}"
-                onchange="changeQuestionType(this.id.split('_')[1])"
-            >
-                <option value="mcq">Multiple Choice (MCQ)</option>
-                <option value="theory">Theoretical Answer</option>
-            </select>
-
-            <div id="mcq_{{ number }}">
-
-                <h3>Options</h3>
-
-                <label>Option A:</label>
-                <input type="text" name="option_a_{{ number }}">
-                <br><br>
-
-                <label>Option B:</label>
-                <input type="text" name="option_b_{{ number }}">
-                <br><br>
-
-                <label>Option C:</label>
-                <input type="text" name="option_c_{{ number }}">
-                <br><br>
-
-                <label>Option D:</label>
-                <input type="text" name="option_d_{{ number }}">
-                <br><br>
-
-                <label>Correct Answer:</label>
-
-                <select name="correct_answer_{{ number }}">
-                    <option value="A">Option A</option>
-                    <option value="B">Option B</option>
-                    <option value="C">Option C</option>
-                    <option value="D">Option D</option>
-                </select>
-
-            </div>
-
-            <div id="theory_{{ number }}" style="display:none;">
-
-                <h3>Theoretical Answer Settings</h3>
-
-                <label>Expected Answer:</label>
-                <br>
-
-                <textarea
-                    name="expected_answer_{{ number }}"
-                    rows="4"
-                    cols="55"
-                    placeholder="Enter the expected answer"
-                ></textarea>
-
-                <br><br>
-
-                <label>Important Keywords:</label>
-                <br>
-
-                <input
-                    type="text"
-                    name="keywords_{{ number }}"
-                    placeholder="Example: cpu, processing, instructions"
-                >
-
-                <p>
-                    Separate keywords using commas.
-                </p>
-
-            </div>
-
-            <hr>
-
-        {% endfor %}
-
-        <button type="submit">Create Test</button>
-
-    </form>
-
-    <br>
-
-    <a href="/">Back to Homepage</a>
-
-    <script>
-        function changeQuestionType(number) {
-
-            const type = document.getElementById(
-                "type_" + number
-            ).value;
-
-            const mcq = document.getElementById(
-                "mcq_" + number
-            );
-
-            const theory = document.getElementById(
-                "theory_" + number
-            );
-
-            if (type === "theory") {
-                mcq.style.display = "none";
-                theory.style.display = "block";
-            } else {
-                mcq.style.display = "block";
-                theory.style.display = "none";
-            }
-        }
-    </script>
-
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Create a Quiz | Evalora{% endblock %}
+{% block extra_css %}
+<style>
+.builder{width:min(92%,880px);margin:44px auto;--panel: #ffffffac;--field:#ffffffbf;--edge:#8585ac40;--accent:#623bd1;--good:#087451;color:var(--text-primary,#17172d)}
+.dark-mode .builder{--panel:#202038cc;--field:#121227aa;--accent:#c5afff;--good:#62e7b5;color-scheme:dark}
+.builder [hidden]{display:none!important}.builder h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.045em;margin:8px 0}.builder p{line-height:1.6;color:var(--text-secondary);margin:6px 0 16px}.builder section{padding:clamp(18px,4vw,32px);background:var(--panel);backdrop-filter:blur(22px);border:1px solid var(--edge);border-radius:26px;margin:20px 0;box-shadow:0 12px 38px #3421730a;animation:appearQ .22s ease-out}
+@keyframes appearQ{from{opacity:.3;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){.builder section{animation:none}}
+.builder label{display:block;font-size:14px;font-weight:600}.builder :is(input,textarea,select){display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:400;font-size:16px;background:var(--field);color:inherit;border:1px solid var(--edge);border-radius:14px;padding:13px;margin:8px 0 16px;resize:vertical}.builder :focus-visible{outline:3px solid #947aff99;outline-offset:2px}.builder .line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.builder h2{font-size:20px;margin:0 0 16px}.builder b{display:inline-grid;place-items:center;background:#987aff2b;color:var(--accent);border-radius:11px;width:34px;height:34px;margin-right:6px}.builder .choices{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.choices label:nth-child(2) b{background:#50b5ff33}.choices label:nth-child(3) b{background:#ffaf563d}.choices label:nth-child(4) b{background:#f378c933}.builder .right input{border-color:var(--good);background:#26bc8120}.builder .right b{background:var(--good);color:var(--field)}.builder .right:after{content:'Correct answer';display:block;color:var(--good);margin:-10px 0 14px}.builder button{cursor:pointer;font:inherit;font-weight:600}.builder .secondary{border:1px solid var(--edge);background:var(--panel);color:var(--accent);padding:13px 19px;border-radius:24px}.builder button:disabled{opacity:.5;cursor:not-allowed}.builder small{color:var(--accent);font-weight:700}.builder .publish{border:0;padding:15px 24px;border-radius:28px;background:linear-gradient(110deg,#7754ed,#5422ce);color:white}.builder section>label:last-child input{margin-bottom:0}@media(max-width:580px){.builder .choices{grid-template-columns:1fr}.builder .line>*{flex-grow:1}}
+</style>
+{% endblock %}
+{% block content %}
+<form class="builder" id="quiz-builder" method="post" action="{{ url_for('create') }}">
+<small>QUIZ BUILDER</small><h1>Create a Quiz</h1><p>Mix multiple-choice and written questions in one quiz.</p>
+<section><label>Quiz title<input name="title" placeholder="e.g. Python basics" required></label></section>
+{% for n in range(1,6) %}
+<section data-question {% if n>1 %}hidden{% endif %}>
+<div class="line"><h2><b>{{ n }}</b> Question {{ n }}</h2><label>Question type<select name="question_type_{{ n }}" data-type><option value="mcq">Multiple choice (MCQ)</option><option value="theory">Theoretical answer</option></select></label></div>
+<label>Question<textarea name="question_{{ n }}" rows="2" placeholder="What would you like to ask?"></textarea></label>
+<div data-mcq><div class="choices">{% for letter in 'ABCD' %}<label><b>{{ letter }}</b> Option {{ letter }}<input name="option_{{ letter|lower }}_{{ n }}" placeholder="Enter option {{ letter }}"></label>{% endfor %}</div>
+<label>Correct answer<select name="correct_answer_{{ n }}" data-key><option value="">Select the correct option</option>{% for letter in 'ABCD' %}<option value="{{ letter }}">Option {{ letter }}</option>{% endfor %}</select></label></div>
+<div data-theory hidden><label>Expected answer<textarea name="expected_answer_{{ n }}" rows="3" placeholder="Write a reference answer for review"></textarea></label><label>Important keywords<input name="keywords_{{ n }}" placeholder="cpu, processing, instructions"></label><p>Separate keywords with commas. Grading checks for at least 60% of the keywords, not the meaning of the reference answer.</p></div>
+</section>
+{% endfor %}
+<div class="line"><button type="button" class="secondary" id="more">+ Add question</button><button type="button" class="secondary" id="less" hidden>Remove last question</button><small aria-live="polite" id="count"></small><button class="publish" type="submit">Publish Quiz →</button></div>
+</form>
+<script>
+(()=>{
+ const form=document.querySelector('#quiz-builder'), cards=[...form.querySelectorAll('[data-question]')], add=form.querySelector('#more'), remove=form.querySelector('#less');let size=1;
+ function refresh(){
+ cards.forEach((card,i)=>{
+ card.hidden=i>=size;
+ const theory=card.querySelector('[data-type]').value==='theory';
+ card.querySelector('[data-mcq]').hidden=theory;card.querySelector('[data-theory]').hidden=!theory;
+ card.querySelectorAll('input,textarea,select').forEach(el=>{el.disabled=!!el.closest('[hidden]');el.required=!el.disabled;});
+ const answer=card.querySelector('[data-key]').value;
+ card.querySelectorAll('.choices label').forEach((label,j)=>label.classList.toggle('right','ABCD'[j]===answer));
+ });add.disabled=size===cards.length;remove.hidden=size===1;form.querySelector('#count').textContent=size+' of '+cards.length+' questions';
+ }
+ add.onclick=()=>{if(size<cards.length){size++;refresh();cards[size-1].querySelector('textarea').focus();}};
+ remove.onclick=()=>{if(size>1){size--;refresh();add.focus();}};
+ form.addEventListener('change',refresh);window.addEventListener('pageshow',refresh);refresh();
+})();
+</script>
+{% endblock %}

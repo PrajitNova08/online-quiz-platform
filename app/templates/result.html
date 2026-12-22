@@ -1,31 +1,25 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Quiz Results</title>
-</head>
-<body>
-
-    <h1>Quiz Completed!</h1>
-
-    {% if student_name %}
-        <h2>Student: {{ student_name }}</h2>
-    {% endif %}
-
-    <h2>Your Score: {{ score }}/{{ total }}</h2>
-
-    <p>Your response has been recorded successfully.</p>
-
-    {% if quiz_id %}
-        <a href="/take/{{ quiz_id }}">Retry Quiz</a>
-    {% else %}
-        <a href="/quiz">Retry Quiz</a>
-    {% endif %}
-
-    <br><br>
-
-    <a href="/">Back to Homepage</a>
-
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Quiz Results | Evalora{% endblock %}
+{% block extra_css %}
+<style>
+.er{max-width:740px;margin:clamp(24px,5vw,64px) auto;text-align:center;padding:clamp(20px,5vw,52px);border-radius:32px;overflow-wrap:anywhere;color:var(--text-primary)}
+.er h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:14px 0 8px}.er p{color:var(--text-secondary);line-height:1.6}.er-ring{width:190px;height:190px;margin:26px auto;display:grid;place-items:center;position:relative}.er-ring svg{position:absolute;inset:0;width:100%;transform:rotate(-90deg)}.er-ring strong{font-size:40px;letter-spacing:-2px}.er-ring small{display:block;margin-top:5px;color:var(--text-secondary)}.er-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}.er-grid div{background:var(--input-background);padding:18px 2px;border-radius:18px;font-size:clamp(12px,2vw,15px);border-top:3px solid var(--tone)}.er-grid b{display:block;font-size:26px;margin-bottom:5px}.er-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0 18px}.er-home{color:var(--text-secondary);text-decoration:underline;text-underline-offset:4px}.er-kicker{font-weight:700;color:var(--text-secondary)}.er-stars{display:inline-block;color:var(--primary);margin:0 6px}
+@media(prefers-reduced-motion:no-preference){.er-arc{animation:erFill 1s ease-out}.er-stars{animation:erPop .6s .6s both}@keyframes erFill{from{stroke-dasharray:0 100}}@keyframes erPop{from{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.35)}to{transform:scale(1)}}}
+@media(max-width:480px){.er-actions a{width:100%}.er-grid{gap:5px}}
+</style>
+{% endblock %}
+{% block content %}
+{% set pct = (100 * score / total)|round(1) if total else 0 %}
+{% set perfect = total and score == total %}
+<div class="container"><section class="er glass" aria-labelledby="er-title">
+<div class="er-kicker">{% if perfect %}<span class="er-stars" aria-hidden="true">✦ ✧</span>{% endif %}Quiz Completed!{% if perfect %}<span class="er-stars" aria-hidden="true">✧ ✦</span>{% endif %}</div>
+<h1 id="er-title">{% if perfect %}Excellent work{% elif not total %}Quiz submitted{% elif pct >= 75 %}Well done{% else %}Keep practising{% endif %}{% if student_name %}, {{ student_name }}{% endif %}!</h1>
+<p>{% if not total %}There were no questions to grade.{% elif perfect %}You got every question right.{% elif score == 0 %}Review the topic and try again when you’re ready.{% else %}You missed {{ total-score }} {{ 'question' if total-score == 1 else 'questions' }}. Try again to improve your score.{% endif %}</p>
+<div class="er-ring"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="8"><defs><linearGradient id="erGrad" x2="100%" y2="100%"><stop stop-color="#6456ed"/><stop offset="1" stop-color="#c381ed"/></linearGradient></defs><circle cx="60" cy="60" r="53" stroke="currentColor" opacity=".09"/>{% if score and total %}<circle class="er-arc" cx="60" cy="60" r="53" pathLength="100" stroke="url(#erGrad)" stroke-linecap="round" stroke-dasharray="{{ pct }} 100"/>{% endif %}</svg>
+<div><strong>{{ '%g'|format(pct) ~ '%' if total else '—' }}</strong><small>Your Score: {{ score }}/{{ total }}</small></div></div>
+<div class="er-grid"><div style="--tone:#2ab68b"><b>{{ score }}</b>Correct</div><div style="--tone:#ef7181"><b>{{ total-score }}</b>Incorrect</div><div style="--tone:#8875fa"><b>{{ total }}</b>Total</div></div>
+{% if quiz_id %}<p>Your response has been recorded successfully.</p>{% endif %}
+<div class="er-actions"><a class="btn btn-primary" href="{% if quiz_id %}/take/{{ quiz_id }}{% else %}/quiz{% endif %}">Retry Quiz</a><a class="btn btn-secondary" href="/quizzes">Explore Quizzes</a></div>
+<a class="er-home" href="/">Back to Homepage</a>
+</section></div>
+{% endblock %}

@@ -480,10 +480,18 @@ def view_results():
             attempts.student_name,
             quizzes.title,
             attempts.selected_answer,
-            attempts.score,
-            attempts.submitted_at
+            CASE WHEN counts.n > 0 THEN
+                printf('%d/%d (%s%%)', attempts.score, counts.n,
+                       printf('%g', ROUND(100.0 * attempts.score / counts.n, 1)))
+                ELSE CAST(attempts.score AS TEXT) END AS score,
+            COALESCE(strftime('%d/%m/%Y %H:%M IST', attempts.submitted_at,
+                              '+330 minutes'), attempts.submitted_at) AS submitted_at
         FROM attempts
         JOIN quizzes ON attempts.quiz_id = quizzes.id
+        LEFT JOIN (
+            SELECT attempt_id, COUNT(*) AS n
+            FROM attempt_answers GROUP BY attempt_id
+        ) AS counts ON counts.attempt_id = attempts.id
         ORDER BY attempts.id DESC
     """).fetchall()
 
@@ -504,7 +512,8 @@ def attempt_detail(attempt_id):
             attempts.id,
             attempts.student_name,
             attempts.score,
-            attempts.submitted_at,
+            COALESCE(strftime('%d/%m/%Y %H:%M IST', attempts.submitted_at,
+                              '+330 minutes'), attempts.submitted_at) AS submitted_at,
             quizzes.title
         FROM attempts
         JOIN quizzes ON attempts.quiz_id = quizzes.id

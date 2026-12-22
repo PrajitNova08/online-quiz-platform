@@ -1,106 +1,79 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ quiz.title }}</title>
-</head>
-<body>
-
-    <h1>{{ quiz.title }}</h1>
-
-    <form method="POST" action="/submit-created/{{ quiz.id }}">
-
-        <h2>Student Information</h2>
-
-        <label>Student Name:</label>
-
-        <input
-            type="text"
-            name="student_name"
-            placeholder="Enter your name"
-            required
-        >
-
-        <hr>
-
-        {% for question in questions %}
-
-            <h2>Question {{ loop.index }}</h2>
-
-            <p>{{ question.question }}</p>
-
-            {% if question.question_type == "theory" %}
-
-                <label>Write your answer:</label>
-                <br><br>
-
-                <textarea
-                    name="answer_{{ question.id }}"
-                    rows="5"
-                    cols="60"
-                    placeholder="Type your answer here..."
-                    required
-                ></textarea>
-
-            {% else %}
-
-                <label>
-                    <input
-                        type="radio"
-                        name="answer_{{ question.id }}"
-                        value="A"
-                        required
-                    >
-                    {{ question.option_a }}
-                </label>
-
-                <br>
-
-                <label>
-                    <input
-                        type="radio"
-                        name="answer_{{ question.id }}"
-                        value="B"
-                    >
-                    {{ question.option_b }}
-                </label>
-
-                <br>
-
-                <label>
-                    <input
-                        type="radio"
-                        name="answer_{{ question.id }}"
-                        value="C"
-                    >
-                    {{ question.option_c }}
-                </label>
-
-                <br>
-
-                <label>
-                    <input
-                        type="radio"
-                        name="answer_{{ question.id }}"
-                        value="D"
-                    >
-                    {{ question.option_d }}
-                </label>
-
-            {% endif %}
-
-            <hr>
-
-        {% endfor %}
-
-        <button type="submit">Submit Test</button>
-
-    </form>
-
-    <br>
-
-    <a href="/quizzes">Back to Quizzes</a>
-
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}{{ quiz.title }} | Evalora{% endblock %}
+{% block extra_css %}
+<style>
+.exam{width:min(92%,880px);margin:36px auto 72px;overflow-wrap:anywhere;color:var(--text-primary)}
+.exam h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;margin:16px 0 24px}
+.exam section{background:var(--glass);border:1px solid var(--glass-border);box-shadow:var(--shadow);border-radius:24px;padding:clamp(18px,4vw,32px);margin-bottom:22px;backdrop-filter:blur(18px)}
+.exam :is(section,input,textarea){scroll-margin-top:190px}
+.exam .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.exam small,.exam .meta{color:var(--text-secondary);font-size:14px}
+.exam progress{display:block;width:100%;height:12px;accent-color:var(--primary);margin:15px 0}
+.exam nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.exam nav a,.exam .letter{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--input-background);color:inherit;text-decoration:none;border:1px solid var(--glass-border);font-weight:700;flex:none}
+.exam nav a.done,.exam .choice:has(:checked) .letter{background:#6245d9;color:white}
+.exam input[type=text],.exam textarea,.exam .choice{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:16px;border-radius:16px;border:1px solid var(--glass-border);background:var(--input-background);color:inherit;font:inherit;margin-top:12px;transition:border-color .2s,background .2s}
+.exam textarea{resize:vertical;min-height:140px;line-height:1.6;margin-bottom:8px}
+.exam .choice{cursor:pointer}.exam .choice:hover,.exam .choice:has(:checked){border-color:var(--primary);background:rgba(120,95,240,.12)}
+.exam .choice input{margin-left:auto;flex:none;width:19px;height:19px;accent-color:var(--primary)}
+.exam h2{font-size:21px;line-height:1.5;margin:14px 0 20px;white-space:pre-wrap}
+.exam :focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.exam .state{color:var(--text-secondary);font-size:14px}.exam .answered .state{font-weight:700;color:var(--success)}
+@media(max-width:540px){.exam .choice{gap:9px;padding:12px}.exam .btn{width:100%}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="exam">
+<a class="btn btn-secondary" href="/quizzes">← Back to Quizzes</a>
+<h1>{{ quiz.title }}</h1>
+{% if questions %}
+<form id="assessment" method="POST" action="/submit-created/{{ quiz.id }}">
+<section>
+<div class="row"><strong>Quiz progress</strong><span class="meta" id="summary" aria-live="polite">0 of {{ questions|length }} answered</span></div>
+<progress aria-label="Questions answered" max="{{ questions|length }}" value="0"></progress>
+<nav aria-label="Jump to question">{% for q in questions %}<a href="#item-{{ loop.index }}" aria-label="Question {{ loop.index }}">{{ loop.index }}</a>{% endfor %}</nav>
+<label for="student"><strong>Student name</strong></label>
+<input type="text" id="student" name="student_name" placeholder="Enter your name" autocomplete="name" required pattern=".*\S.*">
+</section>
+{% for question in questions %}
+{% set theory = question.question_type == 'theory' %}
+<section class="problem" id="item-{{ loop.index }}" tabindex="-1" role="group" aria-labelledby="prompt-{{ loop.index }}">
+<div class="row"><span class="meta">Question {{ loop.index }} · {{ 'Written answer' if theory else 'Multiple choice' }}</span><span class="state">Unanswered</span></div>
+<h2 id="prompt-{{ loop.index }}">{{ question.question }}</h2>
+{% if theory %}
+<label for="response-{{ question.id }}">Write your answer</label>
+<textarea id="response-{{ question.id }}" name="answer_{{ question.id }}" rows="5" placeholder="Type your answer here…" required></textarea>
+<small>0 characters</small>
+{% else %}
+{% for letter,option in [('A',question.option_a),('B',question.option_b),('C',question.option_c),('D',question.option_d)] %}
+<label class="choice"><span class="letter">{{ letter }}</span><span>{{ option }}</span><input type="radio" name="answer_{{ question.id }}" value="{{ letter }}" required></label>
+{% endfor %}
+{% endif %}
+</section>
+{% endfor %}
+<div class="row"><small>Answer every question before submitting.</small><button type="submit" class="btn btn-primary">Submit Test →</button></div>
+</form>
+{% else %}<section>No questions are available for this quiz.</section>{% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(()=>{
+ const form=document.getElementById('assessment');if(!form)return;
+ const cards=[...form.querySelectorAll('.problem')],links=form.querySelectorAll('nav a');
+ function refresh(){let count=0;
+ cards.forEach((card,i)=>{
+ const field=card.querySelector('textarea');
+ const done=field?!!field.value.trim():!!card.querySelector('input:checked');
+ if(field){const n=Array.from(field.value).length;card.querySelector('small').textContent=n+(n===1?' character':' characters');field.setCustomValidity(done?'':'Please enter a written answer.');}
+ if(done)count++;
+ card.classList.toggle('answered',done);links[i].classList.toggle('done',done);
+ const status=done?'Answered':'Unanswered';links[i].setAttribute('aria-label',`Question ${i+1}, ${status}`);card.querySelector('.state').textContent=status;
+ });
+ form.querySelector('progress').value=count;form.querySelector('#summary').textContent=`${count} of ${cards.length} answered`;
+ }
+ form.addEventListener('input',refresh);form.addEventListener('change',refresh);window.addEventListener('pageshow',refresh);refresh();
+ form.addEventListener('submit',event=>{if(!window.confirm('Submit your answers for grading? Choose Cancel to review them first.')){event.preventDefault();event.stopImmediatePropagation();}},true);
+})();
+</script>
+{% endblock %}

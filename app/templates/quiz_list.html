@@ -1,37 +1,42 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Available Quizzes</title>
-</head>
-<body>
-
-    <h1>Available Tests</h1>
-
-    {% for quiz in quizzes %}
-
-        <h2>{{ quiz.title }}</h2>
-
-        <p>Number of Questions: {{ quiz.question_count }}</p>
-
-        <a href="/take/{{ quiz.id }}">Take Test</a>
-
-        <hr>
-
-    {% else %}
-
-        <p>No quizzes created yet.</p>
-
-    {% endfor %}
-
-    <br>
-
-    <a href="/create">Create a New Quiz</a>
-
-    <br><br>
-
-    <a href="/">Back to Homepage</a>
-
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Quiz Library | Evalora{% endblock %}
+{% block extra_css %}
+<style>
+.ql{padding-block:48px;color:var(--text-primary)}.ql h1{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.045em;margin:0 0 10px}.ql p,.ql output{color:var(--text-secondary)}.ql-tools,.ql-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.ql-tools{margin:30px 0 22px}.ql input{width:min(100%,420px);padding:15px 18px;border:1px solid var(--glass-border);border-radius:16px;background:var(--input-background);color:inherit;font:inherit;box-sizing:border-box}.ql input:focus{outline:2px solid var(--primary)}.ql-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}.ql article:not([hidden]){display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,box-shadow .2s}.ql article:hover{transform:translateY(-4px)}.ql-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;color:#6145bb;background:#eee8ff}.ql article:nth-child(3n+2) .ql-icon{background:#dff4ff;color:#17668a}.ql article:nth-child(3n) .ql-icon{background:#ffe5ef;color:#a53463}.ql h2{margin:20px 0 8px;overflow-wrap:anywhere;max-width:100%;font-size:1.3rem}.ql article p{margin:0 0 28px}.ql article a{margin-top:auto;width:100%;justify-content:center}.ql-empty{text-align:center;padding:32px}.ql [hidden]{display:none!important}.ql-home{margin-top:28px}@media(prefers-reduced-motion:reduce){.ql article:hover{transform:none}}
+</style>
+{% endblock %}
+{% block content %}
+{% set items = quizzes|list %}
+<section class="container ql">
+<header class="ql-top"><div><h1>Quiz <span class="gradient-text">Library</span></h1><p>Choose a quiz to begin.</p></div><a class="btn btn-primary" href="/create">+ Create a New Quiz</a></header>
+{% if items %}
+<div class="ql-tools"><input type="search" id="ql-search" aria-label="Search quizzes by title" placeholder="Search quizzes by title…"><output id="ql-count" aria-live="polite">{{ items|length }} available</output></div>
+<div class="ql-grid">
+{% for quiz in items %}
+<article class="glass-card"><span class="ql-icon" aria-hidden="true"><i data-lucide="clipboard-list"></i></span>
+<h2>{{ quiz.title }}</h2><p>{{ quiz.question_count }} {{ 'question' if quiz.question_count == 1 else 'questions' }}</p>
+<a class="btn btn-primary" href="/take/{{ quiz.id }}" aria-label="Start Quiz: {{ quiz.title }}">Start Quiz <span aria-hidden="true">→</span></a></article>
+{% endfor %}
+</div>
+<div class="glass-card ql-empty" id="ql-none" hidden><p>No matching quizzes. Try another title.</p><button class="btn btn-secondary" type="button" id="ql-clear">Clear search</button></div>
+{% else %}<div class="glass-card ql-empty"><p>No quizzes created yet.</p></div>{% endif %}
+<a class="btn btn-secondary ql-home" href="/">← Back to Homepage</a>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+(() => {
+ const search=document.getElementById('ql-search'); if(!search)return;
+ const cards=[...document.querySelectorAll('.ql-grid article')];
+ function filter(){
+  const term=search.value.trim().toLowerCase(); let count=0;
+  for(const card of cards){card.hidden=!card.querySelector('h2').textContent.toLowerCase().includes(term);if(!card.hidden)count++;}
+  document.getElementById('ql-count').textContent=`${count} of ${cards.length} shown`;
+  document.getElementById('ql-none').hidden=count!==0;
+ }
+ search.addEventListener('input',filter);
+ document.getElementById('ql-clear').onclick=()=>{search.value='';filter();search.focus();};
+ window.addEventListener('pageshow',filter);filter();
+})();
+</script>
+{% endblock %}

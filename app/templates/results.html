@@ -1,43 +1,44 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Quiz Results</title>
-</head>
-<body>
-    <h1>All Quiz Results</h1>
-
-    {% if attempts %}
-        <table border="1" cellpadding="10">
-            <tr>
-                <th>Student Name</th>
-                <th>Quiz</th>
-                <th>Answers</th>
-                <th>Score</th>
-                <th>Submission Date</th>
-                <th>Details</th>
-            </tr>
-
-            {% for attempt in attempts %}
-            <tr>
-                <td>{{ attempt["student_name"] }}</td>
-                <td>{{ attempt["title"] }}</td>
-                <td>{{ attempt["selected_answer"] }}</td>
-                <td>{{ attempt["score"] }}</td>
-                <td>{{ attempt["submitted_at"] }}</td>
-                <td>
-                    <a href="/attempt/{{ attempt['attempt_id'] }}">
-                        View Details
-                    </a>
-                </td>
-            </tr>
-            {% endfor %}
-        </table>
-    {% else %}
-        <p>No quiz attempts recorded yet.</p>
-    {% endif %}
-
-    <br>
-    <a href="/">Back to Home</a>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Student Responses | Evalora{% endblock %}
+{% block extra_css %}
+<style>
+.responses{padding:48px 0;color:var(--text-primary)}.responses h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;margin-bottom:10px}.responses p,.responses th,.responses time{color:var(--text-secondary)}.responses .sheet{margin:26px 0;padding:clamp(14px,3vw,32px);border-radius:28px}.responses .tools{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:24px}.responses label{flex:1 1 180px;min-width:0;font-size:.86rem;font-weight:600}.responses label:first-child{flex-grow:2}.responses input,.responses select{display:block;margin-top:8px;width:100%;padding:14px;border-radius:14px;background:var(--input-background);color:inherit;font:inherit;border:1px solid var(--glass-border)}.dark-mode .responses select{color-scheme:dark}.responses .scroll{overflow:auto}.responses table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}.responses td,.responses th{padding:18px 10px;border-bottom:1px solid var(--glass-border)}.responses th{font-size:.8rem;white-space:nowrap}.responses td{overflow-wrap:anywhere;min-width:100px}.responses td:first-child{min-width:155px}.responses tr:hover td{background:rgba(128,115,235,.06)}.responses .person{display:flex;align-items:center;gap:10px;font-weight:600}.responses b,.responses .mark{display:inline-grid;place-items:center;background:#eae5ff;color:#5133ad;border-radius:20px;padding:6px 12px;font-weight:700}.responses b{width:36px;height:36px;flex:none}.responses tr:nth-child(even) b,.responses .high{background:#d3f7ed;color:#08614d}.responses .low{background:#ffe7db;color:#893613}.responses summary{cursor:pointer}.responses .answer{white-space:pre-wrap;max-width:260px;margin-top:8px}.responses .link{color:var(--text-primary);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}.responses .empty{text-align:center;padding:36px 0}.responses [hidden]{display:none!important}
+</style>
+{% endblock %}
+{% block content %}
+<section class="container responses">
+<h1>All Quiz <span class="gradient-text">Results</span></h1>
+<p id="matches" aria-live="polite">{{ attempts|length }} total attempts</p>
+<div class="glass sheet">
+{% if attempts %}
+<div class="tools"><label>Search responses<input type="search" id="lookup" placeholder="Student name or quiz title"></label>
+<label>Quiz title<select id="titles"><option value="">All quizzes</option></select></label>
+<button type="button" class="btn btn-secondary" id="clearFilters">Reset</button></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Student responses"><table><thead><tr>{% for heading in ['Student Name','Quiz','Answers','Score','Submission Date','Details'] %}<th scope="col">{{ heading }}</th>{% endfor %}</tr></thead><tbody>
+{% for a in attempts %}
+<tr><td><div class="person"><b aria-hidden="true">{{ (a.student_name or '?')[:1]|upper }}</b><span class="name">{{ a.student_name }}</span></div></td>
+<td class="quizTitle">{{ a.title }}</td><td><details><summary>Answers</summary><div class="answer">{{ a.selected_answer or '—' }}</div></details></td>
+<td><span class="mark">{{ a.score }}</span></td><td><time>{{ a.submitted_at }}</time></td><td><a class="link" href="/attempt/{{ a.attempt_id }}">View Details</a></td></tr>
+{% endfor %}</tbody></table></div>
+<p class="empty" id="noneFound" hidden>No matching attempts. Try another name or reset the filters.</p>
+{% else %}<p class="empty">No quiz attempts recorded yet.</p>{% endif %}
+</div><a class="btn btn-secondary" href="/">← Back to Home</a></section>
+{% endblock %}
+{% block extra_js %}
+<script>
+(()=>{
+const get=id=>document.getElementById(id), search=get('lookup'), titles=get('titles');if(!search)return;
+const rows=Array.from(document.querySelectorAll('.responses tbody tr'),row=>{
+ const title=row.querySelector('.quizTitle').textContent, name=row.querySelector('.name').textContent;
+ const mark=row.querySelector('.mark'), ratio=mark.textContent.trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+ if(ratio && +ratio[2]>0)mark.classList.add(ratio[1]/ratio[2]>=.75?'high':'low');
+ const time=row.querySelector('time'), date=time.textContent.match(/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d:\d\d)(?::\d\d)?$/);
+ if(date)time.textContent=`${date[3]}/${date[2]}/${date[1]} · ${date[4]}`;
+ return {row,title,text:(name+' '+title).toLowerCase()};
+});
+for(const title of [...new Set(rows.map(r=>r.title))].sort())if(title)titles.add(new Option(title,title));
+function filter(){let n=0;const term=search.value.trim().toLowerCase();for(const r of rows){r.row.hidden=!r.text.includes(term)||!!(titles.value&&titles.value!==r.title);if(!r.row.hidden)n++;}get('matches').textContent=`${n} of ${rows.length} attempts shown`;get('noneFound').hidden=n!==0;}
+search.oninput=titles.onchange=filter;get('clearFilters').onclick=()=>{search.value=titles.value='';filter();search.focus()};filter();
+})();
+</script>
+{% endblock %}

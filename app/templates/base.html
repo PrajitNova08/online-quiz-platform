@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Evalora is an online assessment platform for creating quizzes, evaluating answers and tracking performance."
+    >
+
+    <meta name="theme-color" content="#6C5CE7">
+
+    <title>
+        {% block title %}Evalora{% endblock %}
+    </title>
+
+    <!-- Global Stylesheet -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <!-- Lucide Icons -->
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer
+    ></script>
+
+    <!-- Global JavaScript -->
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+        defer
+    ></script>
+
+    <!-- Additional Page Styles -->
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+
+        /* Evalora Brand Icon */
+
+        .brand-icon {
+            position: relative;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 46px;
+            height: 46px;
+
+            border-radius: 15px;
+
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.95),
+                rgba(220, 218, 255, 0.65)
+            );
+
+            border: 1px solid rgba(255, 255, 255, 0.9);
+
+            box-shadow:
+                0 5px 15px rgba(95, 75, 190, 0.14),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9);
+
+            color: #17172D;
+
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .brand-sparkle {
+            position: absolute;
+            top: 2px;
+            right: 4px;
+
+            font-size: 15px;
+
+            background: linear-gradient(
+                135deg,
+                #7755FF,
+                #EF69C0
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Navigation */
+
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-links svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .nav-links a.active {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .dark-mode .nav-links a.active {
+            color: #C4B5FD;
+        }
+
+        .nav-actions svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Main Content */
+
+        .main-content {
+            min-height: calc(100vh - 210px);
+        }
+
+        /* Footer */
+
+        .site-footer {
+            width: min(92%, 1240px);
+            margin: 50px auto 24px;
+            padding: 25px 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+            gap: 16px;
+
+            border-top: 1px solid
+                rgba(130, 130, 175, 0.20);
+
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .footer-brand {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Mobile Layout */
+
+        @media (max-width: 600px) {
+
+            .site-footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-actions .btn {
+                padding: 11px 15px;
+                font-size: 13px;
+            }
+
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 28px;
+            }
+
+            .brand-sparkle {
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ====================================
+         NAVIGATION BAR
+         ==================================== -->
+
+    <header class="navbar glass">
+
+        <!-- Evalora Logo -->
+
+        <a
+            href="{{ url_for('home') }}"
+            class="brand"
+            aria-label="Evalora homepage"
+        >
+
+            <span class="brand-icon" aria-hidden="true">
+
+                e
+
+                <span class="brand-sparkle">✦</span>
+
+            </span>
+
+            <span>Evalora</span>
+
+        </a>
+
+
+        <!-- Navigation Links -->
+
+        <nav
+            class="nav-links"
+            aria-label="Main navigation"
+        >
+
+            <a
+                href="{{ url_for('home') }}"
+                class="{{ 'active' if request.endpoint == 'home' else '' }}"
+            >
+                <i data-lucide="house"></i>
+                Home
+            </a>
+
+            <a
+                href="{{ url_for('quiz_list') }}"
+                class="{{ 'active' if request.endpoint == 'quiz_list' else '' }}"
+            >
+                <i data-lucide="clipboard-list"></i>
+                Quizzes
+            </a>
+
+            <a
+                href="{{ url_for('teacher_dashboard') }}"
+                class="{{ 'active' if request.endpoint == 'teacher_dashboard' else '' }}"
+            >
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a
+                href="{{ url_for('view_results') }}"
+                class="{{ 'active' if request.endpoint == 'view_results' else '' }}"
+            >
+                <i data-lucide="chart-column"></i>
+                Results
+            </a>
+
+        </nav>
+
+
+        <!-- Navigation Actions -->
+
+        <div class="nav-actions">
+
+            <button
+                type="button"
+                class="theme-toggle"
+                id="theme-toggle"
+                aria-label="Switch theme"
+                title="Switch theme"
+            >
+                ☾
+            </button>
+
+            <a
+                href="{{ url_for('create') }}"
+                class="btn btn-primary"
+            >
+
+                <i data-lucide="plus"></i>
+
+                Create Quiz
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ====================================
+         PAGE CONTENT
+         ==================================== -->
+
+    <main class="main-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- ====================================
+         FOOTER
+         ==================================== -->
+
+    <footer class="site-footer">
+
+        <div>
+
+            <span class="footer-brand">
+                Evalora
+            </span>
+
+            <p>Create. Assess. Improve.</p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('quiz_list') }}">
+                Quizzes
+            </a>
+
+            <a href="{{ url_for('teacher_dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('view_results') }}">
+                Results
+            </a>
+
+        </div>
+
+        <p>
+            © 2026 Evalora. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- Additional Page JavaScript -->
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>
