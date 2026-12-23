@@ -278,6 +278,8 @@ python -m unittest discover -s app/tests -v
 
 ## 14. Test Case Summary
 
+### 14.1 Test Case Distribution
+
 | Category | Total Test Case Entries |
 |---|---:|
 | Automated Testing | 19 |
@@ -289,18 +291,59 @@ python -m unittest discover -s app/tests -v
 | Performance and Load Testing | 10 |
 | **Total** | **100** |
 
+### 14.2 Test Execution Summary
+
+| Metric | Result |
+|---|---:|
+| Total Documented Test Cases | 100 |
+| Automated Test Cases Passed | 19 |
+| Additional Cases Covered by Existing Evidence | 1 |
+| Performance Test Cases Passed | 10 |
+| Total Test Case Entries Passed | 30 |
+| Failed Test Cases | 0 |
+| Not Executed | 70 |
+| Test Case Coverage by Execution Evidence | 30% |
+| Pass Rate Among Verified Entries | 100% |
+
+### 14.3 Performance Testing Summary
+
+| Metric | Result |
+|---|---|
+| Maximum Concurrent Users Tested | 50 |
+| Concurrent Submission Requests | 85 |
+| Successful Submission Requests | 85 |
+| Submission Success Rate | 100% |
+| Warm Page Requests Measured | 150 |
+| Successful Warm Page Requests | 150 |
+| Student Records Verified | 1,000 |
+| Answer Records Generated | 5,000 |
+| Missing Student Records | 0 |
+| Accuracy Validation Errors | 0 |
+| Performance Test Cases Passed | 10/10 |
+| Testing Environment | Local |
+
+### 14.4 Supporting Evidence
+
+- [Performance Testing Report](performance-testing.md)
+- [Automated Unit Tests](../app/tests/test_app.py)
+- [Concurrent Load Testing](../performance/load_test.py)
+- [Volume Testing](../performance/volume_test.py)
+- [Data Accuracy Testing](../performance/accuracy_test.py)
+
 ## 15. Testing Limitations
 
 - 100 test case entries have been documented.
-- 19 distinct automated tests have passed.
+- 19 distinct automated unit tests have passed.
 - TC-042 reuses execution evidence from TC-017.
+- Ten local performance test cases have passed.
+- Seventy test case entries remain unexecuted.
 - Some test scenarios intentionally overlap.
 - Authentication and authorization are not implemented.
 - CSRF protection is not established.
-- Performance targets are proposed, not measured.
+- Performance measurements are limited to local testing.
 - Maximum concurrent user capacity remains unknown.
-- Load testing must use an isolated local environment
-  with fictional test data.
+- Production performance has not been established.
+- Browser rendering performance remains unverified.
 - Production load testing is excluded without authorization.
 
 ## 16. Review and Approval
@@ -309,8 +352,10 @@ python -m unittest discover -s app/tests -v
 |---|---|---|
 | Test Case Preparation | Prajit D. Sukumar | Draft Completed |
 | Automated Test Execution | Prajit D. Sukumar | 19 Tests Passed |
-| Additional Test Execution | Project Developer | Pending |
-| Performance Validation | Project Developer | Pending |
+| Additional Test Execution | Project Developer | Partially Covered |
+| Performance Validation | Project Developer | Completed (Local) |
+| Data Accuracy Validation | Project Developer | Completed (Local) |
+| Remaining Test Execution | Project Developer | Pending |
 | Technical Review | Assigned Reviewer | Pending |
 | Final Approval | Authorized Reviewer | Pending |
 

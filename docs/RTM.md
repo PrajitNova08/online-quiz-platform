@@ -131,7 +131,7 @@ classified as successfully tested.
 
 | Trace ID | Business ID | Requirement | Technical Component | Test Cases | Implementation | Verification |
 |---|---|---|---|---|---|---|
-| TR-016 | BR-016 | Simultaneous participation | Flask, Gunicorn, SQLite | TC-092–095, TC-100 | Pending Load Validation | PENDING |
+| TR-016 | BR-016 | Simultaneous participation | Flask, Gunicorn, SQLite | TC-092–095, TC-100 | Validated (Local) | PASS (Local) |
 | TR-017 | BR-017 | Durable cloud storage | Persistent database infrastructure | Not yet defined | Planned | PENDING |
 | TR-018 | BR-018 | Access control | Authentication and authorization | TC-078 | Planned | PENDING |
 
@@ -141,19 +141,20 @@ classified as successfully tested.
 |---|---:|
 | Total Business Requirements | 18 |
 | Implemented Requirements | 15 |
-| Pending Load Validation | 1 |
+| Validated Locally | 1 |
 | Future Enhancements | 2 |
 | Requirements with Assigned Test Cases | 17 |
 | Requirements without Assigned Test Cases | 1 |
 | Partially Verified Requirements | 13 |
-| Pending Verification | 5 |
-| Fully Verified Requirements | 0 |
+| Pending Verification | 4 |
+| Verified Within Local Test Scope | 1 |
+| Fully Verified Without Scope Limitations | 0 |
 
 ### 8.4 Traceability Observations
 
 - All 18 business requirements have traceability records.
 - BR-017 requires dedicated persistence and recovery tests.
-- BR-016 requires controlled concurrent load testing.
+- BR-016 passed controlled local testing with up to 50 concurrent users.
 - BR-018 requires authentication and authorization implementation.
 - Partial verification does not establish complete compliance.
 - Test case assignment does not imply successful execution.
@@ -294,7 +295,7 @@ classified as successfully tested.
 | TR-095 | FR-077 | BR-011 | Average percentage | teacher_dashboard() | TC-032 | PENDING |
 | TR-096 | FR-078 | BR-011 | Highest percentage | teacher_dashboard() | TC-033 | PENDING |
 | TR-097 | FR-079 | BR-011 | Lowest percentage | teacher_dashboard() | TC-034 | PENDING |
-| TR-098 | FR-080 | BR-011 | Quiz-specific statistics | teacher_dashboard() | TC-096 | PENDING |
+| TR-098 | FR-080 | BR-011 | Quiz-specific statistics | teacher_dashboard() | TC-096 | PASS (Local) |
 | TR-099 | FR-081 | BR-011 | Per-quiz attempt count | teacher_dashboard() | Not defined | PENDING |
 | TR-100 | FR-082 | BR-011 | Visual analytics | dashboard.html | Not defined | PENDING |
 
@@ -382,24 +383,24 @@ classified as successfully tested.
 
 | Trace ID | NFR ID | Requirement | Target | Test Cases | PRD Status |
 |---|---|---|---|---|---|
-| TR-124 | NFR-001 | Homepage response | P95 ≤ 3s | TC-091, TC-099 | Pending Validation |
-| TR-125 | NFR-002 | Quiz Library response | P95 ≤ 3s | TC-099 | Pending Validation |
+| TR-124 | NFR-001 | Homepage response | P95 ≤ 3s | TC-091, TC-099 | Validated (Local) |
+| TR-125 | NFR-002 | Quiz Library response | P95 ≤ 3s | TC-099 | Validated (Local) |
 | TR-126 | NFR-003 | Quiz creation processing | P95 ≤ 3s | Not defined | Pending Validation |
-| TR-127 | NFR-004 | Submission processing | P95 ≤ 2s | TC-098 | Pending Validation |
-| TR-128 | NFR-005 | Results retrieval | P95 ≤ 3s | TC-097, TC-099 | Pending Validation |
-| TR-129 | NFR-006 | Dashboard retrieval | P95 ≤ 3s | TC-096, TC-099 | Pending Validation |
-| TR-130 | NFR-007 | Concurrent capacity | 50 participants | TC-094 | Pending Validation |
-| TR-131 | NFR-008 | Request success rate | ≥ 99% | TC-092–094 | Pending Validation |
+| TR-127 | NFR-004 | Submission processing | P95 ≤ 2s | TC-098 | Validated (Local) |
+| TR-128 | NFR-005 | Results retrieval | P95 ≤ 3s | TC-097, TC-099 | Validated (Local) |
+| TR-129 | NFR-006 | Dashboard retrieval | P95 ≤ 3s | TC-096, TC-099 | Validated (Local) |
+| TR-130 | NFR-007 | Concurrent capacity | 50 participants | TC-094 | Validated (Local) |
+| TR-131 | NFR-008 | Request success rate | ≥ 99% | TC-092–094 | Validated (Local) |
 
 ### 10.2 Scalability Requirements
 
 | Trace ID | NFR ID | Requirement | Technical Component | Test Cases | PRD Status |
 |---|---|---|---|---|---|
-| TR-132 | NFR-009 | Progressive concurrent workloads | Flask, SQLite | TC-092–094 | Pending Validation |
-| TR-133 | NFR-010 | 1000 recorded attempts | SQLite | TC-096, TC-097 | Pending Validation |
+| TR-132 | NFR-009 | Progressive concurrent workloads | Flask, SQLite | TC-092–094 | Validated (Local) |
+| TR-133 | NFR-010 | 1000 recorded attempts | SQLite | TC-096, TC-097 | Validated (Local) |
 | TR-134 | NFR-011 | Database scalability | Managed relational database | Not defined | Planned |
 | TR-135 | NFR-012 | Infrastructure scalability | Cloud infrastructure | Not defined | Planned |
-| TR-136 | NFR-013 | Concurrent response integrity | Database transactions | TC-095, TC-100 | Pending Validation |
+| TR-136 | NFR-013 | Concurrent response integrity | Database transactions | TC-095, TC-100 | Validated (Local) |
 
 ### 10.3 Reliability Requirements
 
@@ -525,18 +526,19 @@ classified as successfully tested.
 |---|---:|
 | Implemented | 9 |
 | Partially Implemented | 3 |
-| Pending Validation | 43 |
+| Pending Validation | 33 |
+| Validated (Local) | 10 |
 | Planned | 20 |
 | **Total** | **75** |
 
 ### 10.13 Non-Functional Traceability Observations
 
 - All 75 non-functional requirements have been mapped.
-- Status classifications reflect the original PRD baseline.
+- Status classifications reflect the PRD baseline and subsequent local validation evidence.
 - Test case references indicate relevance, not necessarily
   complete verification of the specified target.
 - Some requirements require dedicated additional tests.
-- Performance and scalability targets remain unverified.
+- Selected performance and scalability targets passed local testing; production capacity remains unverified.
 - Security enhancements require implementation and testing.
 - Accessibility compliance has not been established.
 - Infrastructure evidence requires operational review.
@@ -576,7 +578,15 @@ classified as successfully tested.
 | Automated Tests Failed | 0 |
 | Automated Test Pass Rate | 100% |
 | Code Coverage | Not Measured |
-| Performance Validation | Pending |
+| Performance Validation | Completed (Local Test Scope) |
+| Performance Test Cases Passed | 10/10 |
+| Maximum Concurrent Users Tested | 50 |
+| Concurrent Submission Success Rate | 100% |
+| Student Records Verified | 1,000 |
+| Data Accuracy Validation | PASS (Local) |
+| Test Case Entries Covered | 30/100 |
+| Test Case Evidence Coverage | 30% |
+| Remaining Test Cases | 70 |
 | Security Validation | Pending |
 | Compatibility Validation | Pending |
 | Accessibility Validation | Pending |
@@ -600,14 +610,14 @@ test coverage or production readiness.
 
 | Gap ID | Description | Priority | Status |
 |---|---|---|---|
-| GAP-001 | Concurrent user capacity unverified | High | Open |
+| GAP-001 | Local concurrency verified up to 50 users; maximum capacity unknown | High | Partially Resolved |
 | GAP-002 | Persistent cloud storage unavailable | High | Open |
 | GAP-003 | Authentication unavailable | High | Open |
 | GAP-004 | Role-based access control unavailable | High | Open |
 | GAP-005 | CSRF protection unavailable | High | Open |
 | GAP-006 | Database backup process unavailable | High | Open |
 | GAP-007 | Recovery procedures unverified | High | Open |
-| GAP-008 | Performance benchmarks unverified | High | Open |
+| GAP-008 | Selected local benchmarks verified; remaining benchmarks pending | High | Partially Resolved |
 | GAP-009 | Cross-browser testing incomplete | Medium | Open |
 | GAP-010 | Accessibility testing incomplete | Medium | Open |
 | GAP-011 | Automated test coverage incomplete | High | Open |
@@ -623,7 +633,7 @@ test coverage or production readiness.
 
 | Action ID | Recommended Action | Related Gap |
 |---|---|---|
-| CA-001 | Execute controlled local load testing | GAP-001, GAP-008 |
+| CA-001 | Local load testing completed; extend performance validation | GAP-001, GAP-008 |
 | CA-002 | Introduce persistent database storage | GAP-002 |
 | CA-003 | Implement secure identity management | GAP-003 |
 | CA-004 | Implement server-side authorisation | GAP-004 |
@@ -660,6 +670,9 @@ test coverage or production readiness.
 | Change ID | Description | Status |
 |---|---|---|
 | CHG-001 | Initial traceability matrix preparation | Draft Prepared |
+| CHG-002 | Local performance and concurrency validation | Completed |
+| CHG-003 | Dashboard and response accuracy verification | Completed |
+| CHG-004 | Performance-related traceability updates | Draft Updated |
 
 ## 14. Traceability Maintenance
 
