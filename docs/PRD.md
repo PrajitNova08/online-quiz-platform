@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD)
+﻿# Product Requirements Document (PRD)
 
 # Evalora — Online Quiz Platform
 
@@ -91,8 +91,8 @@ in the internship project.
 | REF-004 | [Testing Documentation](testing.md) | Available |
 | REF-005 | [Deployment Documentation](deployment.md) | Available |
 | REF-006 | [User Guide](user-guide.md) | Available |
-| REF-007 | Technical Requirements Document (TRD) | Planned |
-| REF-008 | Requirements Traceability Matrix (RTM) | Planned |
+| REF-007 | Technical Requirements Document (TRD) | Draft Prepared |
+| REF-008 | Requirements Traceability Matrix (RTM) | Draft Prepared |
 
 ### 1.5 Requirement Status Classification
 
@@ -232,7 +232,7 @@ user studies or comparative performance measurements.
 | CAP-016 | Light and Dark Theme Support | Implemented |
 | CAP-017 | Input Validation | Implemented |
 | CAP-018 | Browser-based Cloud Access | Implemented |
-| CAP-019 | Concurrent User Capacity | Pending Validation |
+| CAP-019 | Concurrent User Capacity | Validated (Local) |
 | CAP-020 | Durable Cloud Data Storage | Planned |
 | CAP-021 | User Authentication | Planned |
 | CAP-022 | Role-based Access Control | Planned |
@@ -682,7 +682,7 @@ be measured and reported separately.
 | PSC-011 | Aggregate performance statistics are available | Implemented |
 | PSC-012 | Users can switch appearance themes | Implemented |
 | PSC-013 | The application is accessible through a deployed URL | Implemented |
-| PSC-014 | Concurrent participation meets proposed targets | Pending Validation |
+| PSC-014 | Concurrent participation meets proposed targets | Validated (Local) |
 | PSC-015 | Application performance meets proposed targets | Pending Validation |
 | PSC-016 | Assessment records survive deployment changes | Planned |
 | PSC-017 | User access is restricted by authenticated roles | Planned |
@@ -1992,14 +1992,14 @@ production performance guarantees.
 
 | Requirement ID | Requirement | Proposed Target | Status |
 |---|---|---|---|
-| NFR-001 | Home page response time | P95 within 3 seconds | Pending Validation |
-| NFR-002 | Quiz Library response time | P95 within 3 seconds | Pending Validation |
+| NFR-001 | Home page response time | P95 within 3 seconds | Validated (Local) |
+| NFR-002 | Quiz Library response time | P95 within 3 seconds | Validated (Local) |
 | NFR-003 | Quiz creation processing time | P95 within 3 seconds | Pending Validation |
-| NFR-004 | Assessment submission and evaluation time | P95 within 2 seconds | Pending Validation |
-| NFR-005 | Results retrieval time | P95 within 3 seconds | Pending Validation |
-| NFR-006 | Dashboard retrieval time | P95 within 3 seconds | Pending Validation |
-| NFR-007 | Concurrent user capacity | 50 simultaneous participants | Pending Validation |
-| NFR-008 | Valid request success rate | At least 99% under defined workload | Pending Validation |
+| NFR-004 | Assessment submission and evaluation time | P95 within 2 seconds | Validated (Local) |
+| NFR-005 | Results retrieval time | P95 within 3 seconds | Validated (Local) |
+| NFR-006 | Dashboard retrieval time | P95 within 3 seconds | Validated (Local) |
+| NFR-007 | Concurrent user capacity | 50 simultaneous participants | Validated (Local) |
+| NFR-008 | Valid request success rate | At least 99% under defined workload | Validated (Local) |
 
 Performance measurements should distinguish between
 warm application execution and hosting cold starts.
@@ -2014,11 +2014,11 @@ as verified cloud hosting capacity.
 
 | Requirement ID | Requirement | Proposed Target | Status |
 |---|---|---|---|
-| NFR-009 | Concurrent participation | Validate progressive workloads of 10, 25 and 50 users | Pending Validation |
-| NFR-010 | Assessment record growth | Evaluate application behaviour with 1,000 recorded attempts | Pending Validation |
+| NFR-009 | Concurrent participation | Validate progressive workloads of 10, 25 and 50 users | Validated (Local) |
+| NFR-010 | Assessment record growth | Evaluate application behaviour with 1,000 recorded attempts | Validated (Local) |
 | NFR-011 | Database scalability | Support future migration to a managed relational database | Planned |
 | NFR-012 | Infrastructure scalability | Support future hosting resource upgrades | Planned |
-| NFR-013 | Concurrent response integrity | No missing or incorrectly associated successful submissions during controlled tests | Pending Validation |
+| NFR-013 | Concurrent response integrity | No missing or incorrectly associated successful submissions during controlled tests | Validated (Local) |
 
 ### 11.4 Reliability Requirements
 
@@ -4609,7 +4609,7 @@ maintainability and operational effectiveness.
 | MOS-S09 | Continuous deployment | Implemented |
 | MOS-S10 | Technical and user documentation | Implemented |
 | MOS-S11 | Cross-device compatibility validation | Pending Validation |
-| MOS-S12 | Concurrent participation validation | Pending Validation |
+| MOS-S12 | Concurrent participation validation | Validated (Local) |
 
 ### 18.5 Could Have Requirements
 
@@ -6247,15 +6247,15 @@ reviewed when:
 |---|---|---|
 | Business Requirements Document | BRD.md | Draft Prepared |
 | Product Requirements Document | PRD.md | Draft Prepared |
-| Technical Requirements Document | TRD.md | Planned |
+| Technical Requirements Document | TRD.md | Draft Prepared |
 | Functional Requirements Summary | requirements.md | Available |
 | Architecture Documentation | architecture.md | Available |
 | Testing Documentation | testing.md | Available |
 | Deployment Documentation | deployment.md | Available |
 | User Guide | user-guide.md | Available |
-| Requirements Traceability Matrix | RTM.md | Planned |
-| Detailed Test Cases | test-cases.md | Planned |
-| Performance Testing Report | performance-testing.md | Planned |
+| Requirements Traceability Matrix | RTM.md | Draft Prepared |
+| Detailed Test Cases | test-cases.md | Draft Prepared |
+| Performance Testing Report | performance-testing.md | Draft Prepared |
 | System Architecture Diagram | To Be Defined | Planned |
 | Entity Relationship Diagram | To Be Defined | Planned |
 | Use Case Diagram | To Be Defined | Planned |

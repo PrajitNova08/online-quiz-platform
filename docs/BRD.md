@@ -1,4 +1,4 @@
-# Business Requirements Document (BRD)
+﻿# Business Requirements Document (BRD)
 
 # Evalora — Online Quiz Platform
 
@@ -380,11 +380,11 @@ prototype and may be considered for future development:
 | DEL-009 | Automated unit testing | Completed |
 | DEL-010 | Cloud deployment | Completed |
 | DEL-011 | Continuous integration | Completed |
-| DEL-012 | Business Requirements Document | In Progress |
-| DEL-013 | Product Requirements Document | Planned |
-| DEL-014 | Technical Requirements Document | Planned |
-| DEL-015 | Requirements Traceability Matrix | Planned |
-| DEL-016 | Performance and load testing | Planned |
+| DEL-012 | Business Requirements Document | Draft Prepared |
+| DEL-013 | Product Requirements Document | Draft Prepared |
+| DEL-014 | Technical Requirements Document | Draft Prepared |
+| DEL-015 | Requirements Traceability Matrix | Draft Prepared |
+| DEL-016 | Performance and load testing | Completed (Local) |
 
 ### 7.4 Project Boundaries
 
@@ -434,7 +434,7 @@ to support documentation, validation and traceability.
 | BR-013 | Provide browser-based assessment access | High | Implemented |
 | BR-014 | Validate mandatory assessment inputs | High | Implemented |
 | BR-015 | Support light and dark display preferences | Low | Implemented |
-| BR-016 | Support simultaneous assessment participation | High | Pending Load Validation |
+| BR-016 | Support simultaneous assessment participation | High | Validated (Local) |
 | BR-017 | Provide durable cloud-based assessment storage | High | Future Enhancement |
 | BR-018 | Protect assessment information through access control | High | Future Enhancement |
 
@@ -456,7 +456,7 @@ to support documentation, validation and traceability.
 | Status | Description |
 |--------|-------------|
 | Implemented | Capability exists in the current prototype |
-| Pending Load Validation | Capacity requires controlled performance testing |
+| Validated (Local) | Successfully tested with up to 50 concurrent users locally. Production capacity remains unverified. |
 | Future Enhancement | Capability proposed for a subsequent release |
 | Planned | Activity identified but not yet completed |
 

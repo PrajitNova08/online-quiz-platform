@@ -1,4 +1,4 @@
-# Evalora — Test Case Documentation
+﻿# Evalora — Test Case Documentation
 
 ## 1. Document Control
 
@@ -265,16 +265,16 @@ python -m unittest discover -s app/tests -v
 
 | Test ID | Test Scenario | Proposed Expected Result | Status |
 |---|---|---|---|
-| TC-091 | Single-user homepage request | Successful response | NOT EXECUTED |
-| TC-092 | 10 concurrent participants | At least 99% successful submissions | NOT EXECUTED |
-| TC-093 | 25 concurrent participants | At least 99% successful submissions | NOT EXECUTED |
-| TC-094 | 50 concurrent participants | At least 99% successful submissions | NOT EXECUTED |
-| TC-095 | Simultaneous quiz submissions | No lost or corrupted accepted responses | NOT EXECUTED |
-| TC-096 | Dashboard with 1000 attempts | Correct analytics displayed | NOT EXECUTED |
-| TC-097 | Results page with 1000 attempts | Records displayed correctly | NOT EXECUTED |
-| TC-098 | Quiz submission response time | P95 within 2 seconds | NOT EXECUTED |
-| TC-099 | Warm page response time | P95 within 3 seconds | NOT EXECUTED |
-| TC-100 | Database integrity after load | No integrity violations | NOT EXECUTED |
+| TC-091 | Single-user homepage request | Successful response | PASS (Local) |
+| TC-092 | 10 concurrent participants | At least 99% successful submissions | PASS (Local) |
+| TC-093 | 25 concurrent participants | At least 99% successful submissions | PASS (Local) |
+| TC-094 | 50 concurrent participants | At least 99% successful submissions | PASS (Local) |
+| TC-095 | Simultaneous quiz submissions | No lost or corrupted accepted responses | PASS (Local) |
+| TC-096 | Dashboard with 1000 attempts | Correct analytics displayed | PASS (Local) |
+| TC-097 | Results page with 1000 attempts | Records displayed correctly | PASS (Local) |
+| TC-098 | Quiz submission response time | P95 within 2 seconds | PASS (Local) |
+| TC-099 | Warm page response time | P95 within 3 seconds | PASS (Local) |
+| TC-100 | Database integrity after load | No integrity violations | PASS (Local) |
 
 ## 14. Test Case Summary
 
