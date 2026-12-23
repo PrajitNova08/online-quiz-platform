@@ -7,6 +7,21 @@ from unittest.mock import patch
 from app import app, project
 
 
+
+class TeacherClient:
+    def __init__(self):
+        self.raw = app.test_client()
+        self.auth = ("teacher", app.config["TEACHER_PASSWORD"])
+        self.raw.get("/quiz")
+        with self.raw.session_transaction() as state:
+            self.token = state["_csrf"]
+
+    def get(self, path):
+        return self.raw.get(path, auth=self.auth)
+
+    def post(self, path, data):
+        return self.raw.post(path, auth=self.auth, data=dict(data, _csrf=self.token))
+
 class OnlineQuizPlatformTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -18,7 +33,9 @@ class OnlineQuizPlatformTests(unittest.TestCase):
         self.addCleanup(app.config.update, TESTING=app.config['TESTING'])
         app.config['TESTING'] = True
         project.init_db()
-        self.client = app.test_client()
+        self.addCleanup(app.config.update, TEACHER_PASSWORD=app.config["TEACHER_PASSWORD"])
+        app.config["TEACHER_PASSWORD"] = os.urandom(24).hex()
+        self.client = TeacherClient()
         self.mcq = {
             'title': 'Python Basics Test', 'question_1': 'What is Python?',
             'question_type_1': 'mcq', 'option_a_1': 'Programming language',
@@ -34,6 +51,33 @@ class OnlineQuizPlatformTests(unittest.TestCase):
         response = self.client.post('/create', data=self.mcq)
         self.assertEqual(response.status_code, 200)
         return self.rows('SELECT quiz_id, id FROM questions')[0]
+
+
+    def test_private_routes(self):
+        for url in ("/results", "/dashboard", "/attempt/1", "/create"):
+            self.assertEqual(self.client.raw.get(url).status_code, 401)
+            self.assertEqual(self.client.raw.get(url, auth=("teacher", "wrong")).status_code, 401)
+
+    def test_csrf(self):
+        raw = self.client.raw
+        for url in ("/create", "/submit", "/submit-created/1"):
+            self.assertEqual(raw.post(url, auth=self.client.auth, headers={"Origin":"https://invalid.example"}, data=self.mcq).status_code, 403)
+            self.assertEqual(raw.post(url, auth=self.client.auth, data={"_csrf":"wrong"}).status_code, 403)
+        self.assertEqual(self.rows("SELECT id FROM quizzes"), [])
+        self.assertEqual(raw.post("/submit", data={"_csrf":self.client.token}).status_code, 200)
+
+    def test_student_flow(self):
+        import re
+        quiz, question = self.create_mcq_quiz()
+        student = app.test_client()
+        page = student.get(f"/take/{quiz}").get_data(as_text=True)
+        token = re.search(r'name="_csrf" value="([^"]+)"', page)[1]
+        data = {"student_name":"Student", f"answer_{question}":"A", "_csrf":token}
+        url = f"/submit-created/{quiz}"
+        self.assertEqual(self.client.raw.post(url, data=data).status_code, 403)
+        self.assertEqual(student.post(url, data=data).status_code, 200)
+        self.assertEqual(student.get("/attempt/1").status_code, 401)
+        self.assertEqual(self.client.get("/attempt/1").status_code, 200)
 
     def test_homepage_loads(self):
         response = self.client.get('/')

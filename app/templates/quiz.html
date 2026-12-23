@@ -11,6 +11,7 @@
     <h2>Sample Computer Science Quiz</h2>
 
     <form method="POST" action="/submit">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
 
         <h3>1. What does CPU stand for?</h3>
 
