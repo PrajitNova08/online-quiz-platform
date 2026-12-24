@@ -28,6 +28,7 @@
 <h1>{{ quiz.title }}</h1>
 {% if questions %}
 <form id="assessment" method="POST" action="/submit-created/{{ quiz.id }}">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
 <section>
 <div class="row"><strong>Quiz progress</strong><span class="meta" id="summary" aria-live="polite">0 of {{ questions|length }} answered</span></div>
 <progress aria-label="Questions answered" max="{{ questions|length }}" value="0"></progress>

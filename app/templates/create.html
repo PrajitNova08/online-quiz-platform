@@ -11,6 +11,7 @@
 {% endblock %}
 {% block content %}
 <form class="builder" id="quiz-builder" method="post" action="{{ url_for('create') }}">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
 <small>QUIZ BUILDER</small><h1>Create a Quiz</h1><p>Mix multiple-choice and written questions in one quiz.</p>
 <section><label>Quiz title<input name="title" placeholder="e.g. Python basics" required></label></section>
 {% for n in range(1,6) %}
