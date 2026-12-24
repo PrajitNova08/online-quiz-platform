@@ -1,4 +1,4 @@
-﻿# Evalora — Test Case Documentation
+# Evalora — Test Case Documentation
 
 ## 1. Document Control
 
@@ -7,14 +7,15 @@
 | Document ID | EVALORA-TCD-001 |
 | Project Name | Evalora — Online Quiz Platform |
 | Document Type | Test Case Documentation |
-| Version | 1.0 |
+| Version | 1.1 |
 | Author | Prajit D. Sukumar |
 | Created Date | 23 December 2026 |
 | Status | Draft — Pending Review |
 | Testing Framework | Python unittest |
 | Backend Framework | Flask |
 | Database | SQLite |
-| Application Baseline | d94bab6 |
+| Original baseline | d94bab6 |
+| Review reference | aac7493 (24 December 2026); evidence spans multiple builds |
 
 ## 2. Purpose
 
@@ -40,6 +41,7 @@ Evalora Online Quiz Platform.
 | Status | Description |
 |---|---|
 | PASS | Executed successfully with expected results |
+| PARTIAL | Limited evidence or unresolved conflicting results |
 | FAIL | Executed with unexpected results |
 | NOT EXECUTED | Test execution is pending |
 | BLOCKED | Execution prevented by a dependency or issue |
@@ -115,7 +117,7 @@ python -m unittest discover -s app/tests -v
 | TC-018 | Submit incorrect theoretical answer | Answer fails keyword threshold | PASS |
 | TC-019 | Access unknown URL | HTTP 404 is returned | PASS |
 
-### 7.3 Automated Test Execution Summary
+### 7.3 Original automated run (19 tests)
 
 | Metric | Result |
 |---|---|
@@ -147,7 +149,7 @@ python -m unittest discover -s app/tests -v
 - Production performance has not been established.
 - Concurrent user capacity has not been established.
 - Comprehensive security testing remains pending.
-- Cross-browser compatibility testing remains pending.
+- Browser results are scoped to the devices tested; see section 15.
 - Application initialization occurs before test database
   patching and may access the default local database.
 
@@ -157,67 +159,67 @@ python -m unittest discover -s app/tests -v
 
 | Test ID | Test Scenario | Expected Result | Status |
 |---|---|---|---|
-| TC-020 | Create quiz with one question | Quiz saved successfully | NOT EXECUTED |
-| TC-021 | Create quiz with five questions | All five questions saved | NOT EXECUTED |
-| TC-022 | Submit six question slots directly | Sixth question is not stored | NOT EXECUTED |
-| TC-023 | Create mixed-question quiz | Both question types saved | NOT EXECUTED |
-| TC-024 | Submit all correct answers | Full marks awarded | NOT EXECUTED |
-| TC-025 | Submit all incorrect answers | Zero marks awarded | NOT EXECUTED |
-| TC-026 | Submit partially correct quiz | Correct total calculated | NOT EXECUTED |
-| TC-027 | Submit unanswered question | Submission rejected | NOT EXECUTED |
-| TC-028 | Verify stored student responses | Responses match submitted answers | NOT EXECUTED |
-| TC-029 | Verify individual report | Correct evaluation details displayed | NOT EXECUTED |
-| TC-030 | Verify dashboard quiz count | Matches database records | NOT EXECUTED |
-| TC-031 | Verify dashboard attempt count | Matches database records | NOT EXECUTED |
-| TC-032 | Verify average percentage | Correct average displayed | NOT EXECUTED |
-| TC-033 | Verify highest percentage | Correct maximum displayed | NOT EXECUTED |
-| TC-034 | Verify lowest percentage | Correct minimum displayed | NOT EXECUTED |
-| TC-035 | Verify submission timestamp | Correct IST displayed | NOT EXECUTED |
-| TC-036 | Enable dark mode | Dark theme applied | NOT EXECUTED |
-| TC-037 | Enable light mode | Light theme applied | NOT EXECUTED |
-| TC-038 | Reload after theme selection | Theme preference retained when storage is available | NOT EXECUTED |
-| TC-039 | Open empty quiz library | Empty state displayed | NOT EXECUTED |
-| TC-040 | Open empty dashboard | No application crash | NOT EXECUTED |
+| TC-020 | Create quiz with one question | Quiz saved successfully | PASS |
+| TC-021 | Create quiz with five questions | All five questions saved | PASS |
+| TC-022 | Submit six question slots directly | Sixth question is not stored | PASS |
+| TC-023 | Create mixed-question quiz | Both question types saved | PASS |
+| TC-024 | Submit all correct answers | Full marks awarded | PASS |
+| TC-025 | Submit all incorrect answers | Zero marks awarded | PASS |
+| TC-026 | Submit partially correct quiz | Correct total calculated | PASS |
+| TC-027 | Submit unanswered question | Submission rejected | PASS |
+| TC-028 | Verify stored student responses | Responses match submitted answers | PASS |
+| TC-029 | Verify individual report | Correct evaluation details displayed | PASS |
+| TC-030 | Verify dashboard quiz count | Matches database records | PASS |
+| TC-031 | Verify dashboard attempt count | Matches database records | PASS |
+| TC-032 | Verify average percentage | Correct average displayed | PASS |
+| TC-033 | Verify highest percentage | Correct maximum displayed | PASS |
+| TC-034 | Verify lowest percentage | Correct minimum displayed | PASS |
+| TC-035 | Verify submission timestamp | Correct IST displayed | PASS |
+| TC-036 | Enable dark mode | Dark theme applied | PASS |
+| TC-037 | Enable light mode | Light theme applied | PASS |
+| TC-038 | Reload after theme selection | Theme preference retained when storage is available | PASS |
+| TC-039 | Open empty quiz library | Empty state displayed | PASS |
+| TC-040 | Open empty dashboard | No application crash | PASS |
 
 ## 9. Boundary Value Test Cases
 
 | Test ID | Input Condition | Expected Result | Status |
 |---|---|---|---|
-| TC-041 | Quiz title with 120 characters | Accepted | NOT EXECUTED |
+| TC-041 | Quiz title with 120 characters | Accepted | PASS |
 | TC-042 | Quiz title with 121 characters | Rejected | PASS |
-| TC-043 | Student name with 100 characters | Accepted | NOT EXECUTED |
-| TC-044 | Student name with 101 characters | Rejected | NOT EXECUTED |
-| TC-045 | Question with 1000 characters | Accepted | NOT EXECUTED |
-| TC-046 | Question with 1001 characters | Rejected | NOT EXECUTED |
-| TC-047 | MCQ option with 300 characters | Accepted | NOT EXECUTED |
-| TC-048 | MCQ option with 301 characters | Rejected | NOT EXECUTED |
-| TC-049 | Expected answer with 5000 characters | Accepted | NOT EXECUTED |
-| TC-050 | Expected answer with 5001 characters | Rejected | NOT EXECUTED |
-| TC-051 | Keywords with 500 characters | Accepted | NOT EXECUTED |
-| TC-052 | Keywords with 501 characters | Rejected | NOT EXECUTED |
-| TC-053 | Student theory answer with 5000 characters | Accepted | NOT EXECUTED |
-| TC-054 | Student theory answer with 5001 characters | Rejected | NOT EXECUTED |
-| TC-055 | Request larger than 1 MiB with form data | HTTP 413 returned | NOT EXECUTED |
+| TC-043 | Student name with 100 characters | Accepted | PASS |
+| TC-044 | Student name with 101 characters | Rejected | PASS |
+| TC-045 | Question with 1000 characters | Accepted | PASS |
+| TC-046 | Question with 1001 characters | Rejected | PASS |
+| TC-047 | MCQ option with 300 characters | Accepted | PASS |
+| TC-048 | MCQ option with 301 characters | Rejected | PASS |
+| TC-049 | Expected answer with 5000 characters | Accepted | PASS |
+| TC-050 | Expected answer with 5001 characters | Rejected | PASS |
+| TC-051 | Keywords with 500 characters | Accepted | PASS |
+| TC-052 | Keywords with 501 characters | Rejected | PASS |
+| TC-053 | Student theory answer with 5000 characters | Accepted | PASS |
+| TC-054 | Student theory answer with 5001 characters | Rejected | PASS |
+| TC-055 | Request larger than 1 MiB with form data | HTTP 413 returned | PASS |
 
 ## 10. Theoretical Evaluation Test Cases
 
 | Test ID | Test Scenario | Expected Result | Status |
 |---|---|---|---|
-| TC-056 | Match 5 of 5 keywords | One mark | NOT EXECUTED |
-| TC-057 | Match 4 of 5 keywords | One mark | NOT EXECUTED |
-| TC-058 | Match 3 of 5 keywords | One mark | NOT EXECUTED |
-| TC-059 | Match 2 of 5 keywords | Zero marks | NOT EXECUTED |
-| TC-060 | Match 1 of 5 keywords | Zero marks | NOT EXECUTED |
-| TC-061 | Match no keywords in non-empty answer | Zero marks | NOT EXECUTED |
-| TC-062 | Match keywords using uppercase letters | Case-insensitive matching | NOT EXECUTED |
-| TC-063 | Repeat the same keyword multiple times | Keyword counted once | NOT EXECUTED |
-| TC-064 | Match keyword inside a larger word | No whole-word match | NOT EXECUTED |
-| TC-065 | Enter duplicate keywords during quiz creation | Duplicate keywords removed | NOT EXECUTED |
-| TC-066 | Submit empty theoretical answer | Submission rejected | NOT EXECUTED |
-| TC-067 | Submit whitespace-only theoretical answer | Submission rejected | NOT EXECUTED |
-| TC-068 | Match a multi-word keyword exactly | Keyword recognized | NOT EXECUTED |
-| TC-069 | Submit synonymous words without required keywords | Zero marks | NOT EXECUTED |
-| TC-070 | Match exactly 60 percent of keywords | One mark | NOT EXECUTED |
+| TC-056 | Match 5 of 5 keywords | One mark | PASS |
+| TC-057 | Match 4 of 5 keywords | One mark | PASS |
+| TC-058 | Match 3 of 5 keywords | One mark | PASS |
+| TC-059 | Match 2 of 5 keywords | Zero marks | PASS |
+| TC-060 | Match 1 of 5 keywords | Zero marks | PASS |
+| TC-061 | Match no keywords in non-empty answer | Zero marks | PASS |
+| TC-062 | Match keywords using uppercase letters | Case-insensitive matching | PASS |
+| TC-063 | Repeat the same keyword multiple times | Keyword counted once | PASS |
+| TC-064 | Match keyword inside a larger word | No whole-word match | PASS |
+| TC-065 | Enter duplicate keywords during quiz creation | Duplicate keywords removed | PASS |
+| TC-066 | Submit empty theoretical answer | Submission rejected | PASS |
+| TC-067 | Submit whitespace-only theoretical answer | Submission rejected | PASS |
+| TC-068 | Match a multi-word keyword exactly | Keyword recognized | PASS |
+| TC-069 | Submit synonymous words without required keywords | Zero marks | PASS |
+| TC-070 | Match exactly 60 percent of keywords | One mark | PASS |
 
 ### 10.1 Execution Notes
 
@@ -235,31 +237,31 @@ python -m unittest discover -s app/tests -v
 
 | Test ID | Test Scenario | Expected Result | Status |
 |---|---|---|---|
-| TC-071 | SQL injection input | Database remains unaffected by injected commands | NOT EXECUTED |
-| TC-072 | Cross-site scripting input | Scripts are not executed | NOT EXECUTED |
-| TC-073 | Duplicate POST fields | Request rejected | NOT EXECUTED |
-| TC-074 | Invalid question type | Request rejected | NOT EXECUTED |
-| TC-075 | Invalid MCQ answer value | Request rejected | NOT EXECUTED |
-| TC-076 | Negative quiz ID | HTTP 404 returned | NOT EXECUTED |
-| TC-077 | Excessively large numeric ID | HTTP 404 returned | NOT EXECUTED |
-| TC-078 | Unauthorized results access | Access restricted | NOT EXECUTED |
-| TC-079 | Cross-site request forgery | Unauthorized request rejected | NOT EXECUTED |
-| TC-080 | Inspect assessment page source | Correct answers are not exposed | NOT EXECUTED |
+| TC-071 | SQL injection input | Database remains unaffected by injected commands | PASS |
+| TC-072 | Cross-site scripting input | Scripts are not executed | PASS |
+| TC-073 | Duplicate POST fields | Request rejected | PASS |
+| TC-074 | Invalid question type | Request rejected | PASS |
+| TC-075 | Invalid MCQ answer value | Request rejected | PASS |
+| TC-076 | Negative quiz ID | HTTP 404 returned | PASS |
+| TC-077 | Excessively large numeric ID | HTTP 404 returned | PASS |
+| TC-078 | Unauthorized results access | Access restricted | PASS |
+| TC-079 | Cross-site request forgery | Unauthorized request rejected | PASS |
+| TC-080 | Inspect assessment page source | Correct answers are not exposed | PARTIAL |
 
 ## 12. Compatibility Test Cases
 
 | Test ID | Test Scenario | Expected Result | Status |
 |---|---|---|---|
-| TC-081 | Google Chrome | All core workflows function | NOT EXECUTED |
-| TC-082 | Microsoft Edge | All core workflows function | NOT EXECUTED |
-| TC-083 | Mozilla Firefox | All core workflows function | NOT EXECUTED |
-| TC-084 | Apple Safari | All core workflows function | NOT EXECUTED |
-| TC-085 | Android mobile browser | Responsive layout and usable forms | NOT EXECUTED |
-| TC-086 | iOS mobile browser | Responsive layout and usable forms | NOT EXECUTED |
-| TC-087 | Tablet screen | Content aligned correctly | NOT EXECUTED |
-| TC-088 | Desktop screen | Content aligned correctly | NOT EXECUTED |
-| TC-089 | Browser zoom at 200 percent | Core functionality remains accessible | NOT EXECUTED |
-| TC-090 | Keyboard-only navigation | Interactive elements remain accessible | NOT EXECUTED |
+| TC-081 | Google Chrome | All core workflows function | PARTIAL |
+| TC-082 | Microsoft Edge | All core workflows function | PASS |
+| TC-083 | Mozilla Firefox | All core workflows function | PASS |
+| TC-084 | Apple Safari | All core workflows function | PASS |
+| TC-085 | Android mobile browser | Responsive layout and usable forms | PASS |
+| TC-086 | iOS mobile browser | Responsive layout and usable forms | PASS |
+| TC-087 | Tablet screen | Content aligned correctly | PASS |
+| TC-088 | Desktop screen | Content aligned correctly | PASS |
+| TC-089 | Browser zoom at 200 percent | Core functionality remains accessible | PASS |
+| TC-090 | Keyboard-only navigation | Interactive elements remain accessible | PASS |
 
 ## 13. Performance and Load Test Cases
 
@@ -296,14 +298,12 @@ python -m unittest discover -s app/tests -v
 | Metric | Result |
 |---|---:|
 | Total Documented Test Cases | 100 |
-| Automated Test Cases Passed | 19 |
-| Additional Cases Covered by Existing Evidence | 1 |
-| Performance Test Cases Passed | 10 |
-| Total Test Case Entries Passed | 30 |
-| Failed Test Cases | 0 |
-| Not Executed | 70 |
-| Test Case Coverage by Execution Evidence | 30% |
-| Pass Rate Among Verified Entries | 100% |
+| PASS (including 10 historical local performance cases) | 98 |
+| PARTIAL | 2 |
+| FAIL (current case classifications) | 0 |
+| NOT EXECUTED | 0 |
+
+These provisional classifications combine developer reports and earlier runs, not a rerun on one build. The latest local unit suite passed 22/22, including three security and student-flow checks. These are not three additional inventory entries.
 
 ### 14.3 Performance Testing Summary
 
@@ -330,32 +330,35 @@ python -m unittest discover -s app/tests -v
 - [Volume Testing](../performance/volume_test.py)
 - [Data Accuracy Testing](../performance/accuracy_test.py)
 
-## 15. Testing Limitations
+- [Extended security retest](../performance/security_retest.py)
 
-- 100 test case entries have been documented.
-- 19 distinct automated unit tests have passed.
-- TC-042 reuses execution evidence from TC-017.
-- Ten local performance test cases have passed.
-- Seventy test case entries remain unexecuted.
-- Some test scenarios intentionally overlap.
-- Authentication and authorization are not implemented.
-- CSRF protection is not established.
-- Performance measurements are limited to local testing.
-- Maximum concurrent user capacity remains unknown.
-- Production performance has not been established.
-- Browser rendering performance remains unverified.
-- Production load testing is excluded without authorization.
+## 15. Evidence and limitations
+
+| Cases | Observations and scope |
+|---|---|
+| TC-020–080 except TC-042 | Extended run reported 53 passes, 4 partial and 13 manual cases across the wider validation set. Individual statuses incorporate developer follow-up. Confirm against the original JSON before approval. |
+| TC-029, 035–038 | Manual checks confirmed report details, IST timestamps, both themes and reload persistence. |
+| TC-072 | The stored script title appeared as text; no script ran in the tested flow. |
+| TC-078–079 | Anonymous results access and a forged submission initially succeeded. Both checks passed after teacher authentication and CSRF protection were added. |
+| TC-080 | The inspected theory page did not reveal the expected answer. MCQ source still needs verification. |
+| TC-081 | Local Chrome checks passed, but the live desktop login prompt disappeared. Retest teacher access in a fresh Chrome session. |
+| TC-082–090 | Manual checks covered Edge, Firefox, iPhone Safari, Android Chrome, tablet, desktop, zoom and keyboard use. Safari evidence is iOS only. |
+| TC-091–100 | Local, before security changes. Submission P95 was 0.243, 0.591 and 1.197 seconds at 10, 25 and 50 participants. The 1,000-attempt dataset was not a concurrency test. |
+
+### Deployment incidents outside the inventory
+
+The live service returned HTTP 502 and 429 before becoming accessible again. Previously visible quizzes and submissions were then missing. The cause and recoverability are unconfirmed. SQLite on temporary hosting storage cannot guarantee retention. Local integrity checks do not establish live durability. Use sample data only for demonstrations.
 
 ## 16. Review and Approval
 
 | Activity | Responsible Party | Status |
 |---|---|---|
 | Test Case Preparation | Prajit D. Sukumar | Draft Completed |
-| Automated Test Execution | Prajit D. Sukumar | 19 Tests Passed |
-| Additional Test Execution | Project Developer | Partially Covered |
+| Automated Test Execution | Prajit D. Sukumar | 22 Tests Passed |
+| Additional Test Execution | Project Developer | Reported; evidence review pending |
 | Performance Validation | Project Developer | Completed (Local) |
 | Data Accuracy Validation | Project Developer | Completed (Local) |
-| Remaining Test Execution | Project Developer | Pending |
+| TC-080 and TC-081 follow-up | Project Developer | Pending |
 | Technical Review | Assigned Reviewer | Pending |
 | Final Approval | Authorized Reviewer | Pending |
 

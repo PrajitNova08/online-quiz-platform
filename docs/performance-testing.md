@@ -13,7 +13,10 @@
 | Document ID | EVALORA-PTR-001 |
 | Document Name | Performance and Concurrent User Testing Report |
 | Project Name | Evalora — Online Quiz Platform |
-| Version | 1.0 |
+| Version | 1.1 |
+| Revision Date | 24 December 2026 |
+| Current application reference | `aac7493` — not benchmarked |
+| Measured build | Before teacher authentication and CSRF protection; exact commit not recorded in this report |
 | Author | Prajit D. Sukumar |
 | Created Date | 23 December 2026 |
 | Testing Date | 23 December 2026 |
@@ -28,6 +31,7 @@
 | Version | Date | Author | Description |
 |---|---|---|---|
 | 1.0 | 23 December 2026 | Prajit D. Sukumar | Initial performance testing report |
+| 1.1 | 24 December 2026 | Editorial revision | Separate historical measurements from secured-build validation and record analytics checks |
 
 ### 1.2 Document Purpose
 
@@ -75,9 +79,15 @@ when multiple participants submit assessments simultaneously.
 20. Conclusion
 21. Review and Approval
 
+Appendices: A. Volume and warm pages · B. Analytics accuracy · C. Secured-build retest
+
 ---
 
 ## 2. Executive Summary
+
+**Historical local results only.** All performance PASS entries, including TC-091 through TC-100, refer to the 23 December runs. No performance measurements are available here for `aac7493`.
+
+The two runs recorded 235 successful requests: 85 submissions and 150 sequential page reads. At 50 simultaneous submissions, P95 was 1.197 seconds. With 1,000 stored attempts, the slowest page by P95 was Results at 43.7 ms. These workloads measure different operations and should not share a latency target.
 
 Performance testing was conducted to evaluate the ability
 of Evalora to process concurrent assessment submissions
@@ -792,7 +802,9 @@ performance acceptance remain pending.
 | Maximum Tested Concurrency | 50 |
 | Execution Status | Completed |
 
-### 11.2 Execution Command
+### 11.2 Historical execution command
+
+Do not use this command unchanged to assess the secured build. See Appendix C.
 
 The performance testing script was executed from the
 project root directory using the following command:
@@ -1465,7 +1477,7 @@ current testing evidence:
 
 | Recommendation ID | Recommendation | Priority |
 |---|---|---|
-| REC-001 | Complete remaining performance test cases | High |
+| REC-001 | Repeat TC-091–TC-100 with security enabled | High |
 | REC-002 | Document measured performance results | High |
 | REC-003 | Update test case execution statuses | High |
 | REC-004 | Update requirements traceability records | High |
@@ -1495,7 +1507,7 @@ current testing evidence:
 | REC-018 | Implement structured application logging | Medium |
 | REC-019 | Profile database-intensive routes | Medium |
 | REC-020 | Improve server-side duplicate submission handling | High |
-| REC-021 | Introduce authentication and authorization | High |
+| REC-021 | Extend shared teacher access to individual accounts and scoped permissions | High |
 | REC-022 | Improve application error recovery | High |
 | REC-023 | Evaluate production worker configuration | Medium |
 | REC-024 | Introduce automated performance regression testing | Medium |
@@ -1506,7 +1518,7 @@ Before real-world institutional deployment, the following
 activities should be completed:
 
 1. Implement persistent database storage.
-2. Establish secure authentication and authorization.
+2. Verify individual authorization and require HTTPS for teacher access.
 3. Configure production monitoring.
 4. Establish backup and recovery procedures.
 5. Conduct authorized production-equivalent load testing.
@@ -1695,7 +1707,7 @@ supported application capacity.
 
 ### 21.3 Document Status
 
-This document represents the initial performance testing
+This document represents the revised performance testing
 report for Evalora.
 
 The report remains subject to additional performance
@@ -1761,6 +1773,8 @@ duration not exceeding three seconds with zero failed
 measured requests.
 
 ### A.4 Performance Results
+
+Create Quiz measures GET only. Saving a quiz by POST remains unmeasured (NFR-003).
 
 All response durations are expressed in milliseconds.
 
@@ -1828,7 +1842,7 @@ The following limitations apply:
 - Requests were executed sequentially.
 - Browser rendering performance was not measured.
 - External network latency was excluded.
-- Response content accuracy was not independently verified.
+- The timing run did not verify content. See Appendix B for a separate check.
 - Production infrastructure was not tested.
 - The dataset represents 1,000 stored attempts rather
   than 1,000 concurrent participants.
@@ -1855,6 +1869,29 @@ measurement statuses for TC-096, TC-097 and TC-099.
 Formal production performance acceptance remains pending.
 
 ---
+## Appendix B — Analytics accuracy
+
+The separate local check below comes from project testing notes, not the timing logs. It adds no requests to the 235 measured requests.
+
+| Check | Reported observation |
+|---|---|
+| Fixture | One five-question MCQ quiz, 1,000 synthetic attempts and 5,000 answer rows |
+| Score pattern | Attempt index modulo six, producing scores from zero to five |
+| Dashboard | One quiz, 1,000 attempts, displayed average 50%, highest 100%, lowest 0% |
+| Results | 1,000 distinct participant names; quiz, answer summary, score, timestamp presence and detail links checked |
+
+The displayed average is rounded. Link presence does not establish that each detail page rendered correctly. This check did not measure browser performance or verify every timestamp.
+
+## Appendix C — Secured-build retest
+
+**Status: pending.** The [security controls](security.md) change the request prerequisites. A rejected request is not a successful performance sample.
+
+1. Record the exact commit and environment. Use a temporary application copy and verify the database path before seeding synthetic records.
+2. Give each participant an independent session. Fetch the quiz form, retain its cookie and submit its `_csrf` value in that same session. Synchronize workers after setup to keep POST timing comparable.
+3. Authenticate teacher requests to Create, Dashboard and Results with temporary test credentials. Keep controls enabled and credentials out of reports. Confirm expected page content before timing.
+4. Repeat the three bursts and five warm-page runs. Record setup separately, count all failures and report each run’s P95, throughput and database checks. Investigate 401 or 403 responses before comparing timings.
+5. Measure quiz creation POST separately for NFR-003. Archive sanitized evidence and update the test cases and RTM without overwriting the historical results.
+
 **End of Performance and Concurrent User Testing Report**
 
 **Evalora — Online Quiz Platform**

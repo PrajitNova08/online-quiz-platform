@@ -14,7 +14,7 @@
 | Document ID | EVALORA-TRD-001 |
 | Project Name | Evalora |
 | Project Category | Online Assessment Platform |
-| Document Version | 1.0 |
+| Document Version | 1.1 |
 | Document Status | Draft – Pending Review |
 | Author | Prajit D. Sukumar |
 | Created Date | 23 December 2026 |
@@ -25,7 +25,7 @@
 | Version Control | Git |
 | Repository Hosting | GitHub |
 | Deployment Platform | Render |
-| Application Baseline | d94bab6 |
+| Application Baseline | aac7493 |
 | Parent Business Document | EVALORA-BRD-001 |
 | Parent Product Document | EVALORA-PRD-001 |
 
@@ -36,6 +36,7 @@
 | Version | Date | Author | Description | Status |
 |---|---|---|---|---|
 | 1.0 | 23 December 2026 | Prajit D. Sukumar | Initial technical documentation based on implementation review | Draft |
+| 1.1 | 24 December 2026 | Prajit D. Sukumar | Security, deployment, validation and storage limitations | Pending review |
 
 ---
 
@@ -154,14 +155,14 @@ approach supported by the following verification activities.
 | VA-008 | Local Foreign Key Violation Check | Passed |
 | VA-009 | Frontend Source Code Review | Completed |
 | VA-010 | Automated Test Suite Review | Completed |
-| VA-011 | Local Automated Test Execution | 19 Tests Passed |
+| VA-011 | Local Automated Test Execution | 22 Tests Passed |
 | VA-012 | Continuous Integration Configuration Review | Completed |
 | VA-013 | Deployment Documentation Review | Completed – Update Required |
 | VA-014 | Git Commit History Review | Completed |
 | VA-015 | Concurrent User Load Testing | Completed (Local) |
-| VA-016 | Hosted Data Persistence Verification | Pending |
+| VA-016 | Hosted persistence | Records disappeared; durability not established |
 | VA-017 | Comprehensive Security Testing | Pending |
-| VA-018 | Cross-Browser Compatibility Testing | Pending |
+| VA-018 | Browser compatibility | Selected workflows tested; Chrome desktop unresolved |
 
 Completion of a source code review does not establish
 production readiness or guarantee the absence of defects.
@@ -246,9 +247,9 @@ WSGI application server.
 | TO-014 | Maintain source code using version control | Implemented |
 | TO-015 | Configure automated continuous integration | Implemented |
 | TO-016 | Deploy the application to a cloud hosting platform | Implemented |
-| TO-017 | Validate simultaneous user capacity | Pending Validation |
+| TO-017 | Validate simultaneous submissions | Validated locally up to 50 before security changes |
 | TO-018 | Ensure durable hosted data storage | Planned |
-| TO-019 | Implement authentication and role-based authorization | Planned |
+| TO-019 | Implement authentication and role-based authorization | Partially Implemented |
 | TO-020 | Establish backup and disaster recovery mechanisms | Planned |
 
 ---
@@ -324,9 +325,9 @@ technical boundaries.
 | TB-009 | Theoretical Answer Threshold | 60% Keyword Match |
 | TB-010 | Maximum Request Size | 1 MiB |
 | TB-011 | Database Storage | SQLite File |
-| TB-012 | User Authentication | Not Implemented |
-| TB-013 | Role-Based Authorization | Not Implemented |
-| TB-014 | Concurrent User Capacity | Not Yet Measured |
+| TB-012 | User Authentication | Partially Implemented |
+| TB-013 | Role-Based Authorization | Partially Implemented |
+| TB-014 | Concurrent submissions | 50 locally; maximum unknown |
 | TB-015 | Hosted Data Persistence | Not Guaranteed |
 | TB-016 | Semantic Answer Evaluation | Not Implemented |
 | TB-017 | Automated Database Backup | Not Implemented |
@@ -517,7 +518,8 @@ flowchart TD
 
             H <--> I[Flask Application]
             I --> J[Request Routing]
-            J --> K[Input Validation]
+            J --> SEC[Teacher and POST token checks as applicable]
+            SEC --> K[Input Validation]
             K --> L[Business Logic]
 
             L --> M[Quiz Management]
@@ -651,8 +653,8 @@ constitute formally approved architectural decisions.
 | ARC-CON-004 | Free-tier hosting | Infrastructure resources are limited |
 | ARC-CON-005 | Non-persistent hosted filesystem | Potential data loss during restarts and redeployments |
 | ARC-CON-006 | Synchronous request processing | Long-running operations occupy request workers |
-| ARC-CON-007 | No authentication layer | User identities cannot be verified |
-| ARC-CON-008 | No authorization layer | Role-specific access cannot be enforced |
+| ARC-CON-007 | Shared teacher identity | No individual attribution |
+| ARC-CON-008 | Route-level checks | No ownership enforcement |
 | ARC-CON-009 | External frontend dependencies | Some visual resources depend on external availability |
 | ARC-CON-010 | No dedicated caching layer | Repeated requests may require repeated database queries |
 | ARC-CON-011 | No background task processing | Evaluation occurs within the submission request |
@@ -985,7 +987,7 @@ integration with development services.
 | Repository Name | online-quiz-platform |
 | Repository Owner | PrajitNova08 |
 | Primary Branch | main |
-| Documentation Branch | docs/project-documentation |
+| Documentation Branch | docs/final-project-closure |
 | Version Control | Git |
 | CI Integration | GitHub Actions |
 | Deployment Integration | Render |
@@ -1153,7 +1155,7 @@ and do not constitute minimum hardware requirements.
 | Version Control | Git |
 | Repository Hosting | GitHub |
 | Default Branch | main |
-| Documentation Branch | docs/project-documentation |
+| Documentation Branch | docs/final-project-closure |
 | Dependency File | requirements.txt |
 | Application Entry Point | run.py |
 | Database File | quiz.db |
@@ -1237,6 +1239,8 @@ environment rather than native Windows execution.
 #### 5.7.1 Application Startup
 
 ```powershell
+$env:EVALORA_PASSWORD = [System.Net.NetworkCredential]::new("", (Read-Host "Teacher password" -AsSecureString)).Password
+$env:EVALORA_SECRET = python -c "import secrets; print(secrets.token_hex(32))"
 python run.py
 ```
 
@@ -1310,10 +1314,10 @@ and Flask's test client for automated functional testing.
 | Test File | test_app.py |
 | Test Database | Temporary SQLite Database |
 | Test Discovery | Automatic |
-| Total Automated Tests | 19 |
-| Passed Tests | 19 |
+| Total Automated Tests | 22 |
+| Passed Tests | 22 |
 | Failed Tests | 0 |
-| Execution Time | 1.011 seconds |
+| Execution Time | 1.758 seconds |
 | Test Status | Passed |
 
 #### 5.9.1 Test Execution Command
@@ -1381,7 +1385,7 @@ execution, database initialization, automated testing,
 version control and technical documentation.
 
 The verified environment successfully executed all
-19 existing automated tests.
+22 reported automated tests.
 
 Further improvements are required in dependency isolation,
 environment reproducibility, staging infrastructure and
@@ -1389,112 +1393,6 @@ production readiness.
 
 ---
 
-## 6. Project Directory Structure
-
-### 6.1 Overview
-
-Evalora follows a modular Flask project directory structure
-that separates application logic, presentation templates,
-static resources, automated tests, technical documentation
-and continuous integration configurations.
-
-### 6.2 Current Project Directory Tree
-
-The following directory structure represents the inspected
-repository and the technical documentation currently
-under development.
-
-```text
-online-quiz-platform/
-│
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-│
-├── app/
-│   ├── __init__.py
-│   ├── project.py
-│   │
-│   ├── static/
-│   │   ├── css/
-│   │   │   └── style.css
-│   │   └── js/
-│   │       └── script.js
-│   │
-│   ├── templates/
-│   │   ├── .gitignore
-│   │   ├── attempt_detail.html
-│   │   ├── base.html
-│   │   ├── create.html
-│   │   ├── dashboard.html
-│   │   ├── index.html
-│   │   ├── quiz.html
-│   │   ├── quiz_list.html
-│   │   ├── result.html
-│   │   ├── results.html
-│   │   └── take_quiz.html
-│   │
-│   └── tests/
-│       └── test_app.py
-│
-├── docs/
-│   ├── BRD.md
-│   ├── PRD.md
-│   ├── TRD.md
-│   ├── architecture.md
-│   ├── deployment.md
-│   ├── requirements.md
-│   ├── testing.md
-│   └── user-guide.md
-│
-├── .gitignore
-├── CHANGELOG.md
-├── README.md
-├── requirements.txt
-├── run.py
-└── quiz.db
-```
-
-The `quiz.db` file is generated locally and excluded from
-version control. The `TRD.md` file is currently under
-development. Generated Python cache directories are omitted.
-
-### 6.3 Directory Classification
-
-| ID | Directory | Responsibility |
-|---|---|---|
-| DIR-001 | `/` | Project root and execution configuration |
-| DIR-002 | `.github/` | GitHub-specific configurations |
-| DIR-003 | `.github/workflows/` | Continuous integration workflows |
-| DIR-004 | `app/` | Flask application implementation |
-| DIR-005 | `app/static/` | Frontend static resources |
-| DIR-006 | `app/static/css/` | Stylesheets and visual presentation |
-| DIR-007 | `app/static/js/` | Client-side scripting |
-| DIR-008 | `app/templates/` | HTML and Jinja2 templates |
-| DIR-009 | `app/tests/` | Automated application tests |
-| DIR-010 | `docs/` | Project and technical documentation |
-
-### 6.4 Root-Level File Responsibilities
-
-| File ID | Filename | Responsibility |
-|---|---|---|
-| FILE-001 | `.gitignore` | Excludes generated and unnecessary files from version control |
-| FILE-002 | `CHANGELOG.md` | Records project changes |
-| FILE-003 | `README.md` | Provides project overview and usage information |
-| FILE-004 | `requirements.txt` | Defines direct Python package dependencies |
-| FILE-005 | `run.py` | Starts the local Flask development server |
-| FILE-006 | `quiz.db` | Stores application data locally using SQLite |
-
-### 6.5 Application Package Responsibilities
-
-| File ID | Filename | Responsibility |
-|---|---|---|
-| FILE-007 | `app/__init__.py` | Creates the Flask application instance and imports application routes |
-| FILE-008 | `app/project.py` | Implements routing, validation, database operations, evaluation, scoring and reporting |
-| FILE-009 | `app/static/css/style.css` | Defines shared application styling |
-| FILE-010 | `app/static/js/script.js` | Implements theme management, animations and client-side submission protection |
-
----
 
 ## 6. Project Directory Structure
 
@@ -1521,6 +1419,7 @@ online-quiz-platform/
 ├── app/
 │   ├── __init__.py
 │   ├── project.py
+│   ├── security.py
 │   │
 │   ├── static/
 │   │   ├── css/
@@ -1950,11 +1849,7 @@ routing and Jinja2 URL generation.
 Navigation visibility is not restricted by authenticated
 user roles.
 
-Teacher-oriented and student-oriented interfaces remain
-publicly accessible within the current prototype.
-
-Role-based navigation and server-side authorization are
-proposed future enhancements.
+Teacher links may be visible, but the server checks credentials before serving protected pages. Individual role-based navigation remains planned.
 
 ---
 
@@ -2330,7 +2225,7 @@ and does not represent verified compliance.
 | FEL-006 | Unverified physical device compatibility | Potential responsive layout issues |
 | FEL-007 | Incomplete accessibility validation | Potential accessibility barriers |
 | FEL-008 | Legacy standalone template | Interface inconsistency |
-| FEL-009 | Unrestricted navigation access | Exposure of teacher-oriented interfaces |
+| FEL-009 | Visible teacher links | Server checks remain necessary |
 | FEL-010 | Unmeasured frontend performance | Unknown rendering and loading efficiency |
 
 ### 7.18 Recommended Frontend Improvements
@@ -3310,7 +3205,7 @@ and recovery recommendations are documented in Section 16.
 | ID | Limitation | Potential Impact |
 |---|---|---|
 | BEL-001 | Centralized backend implementation | Increased maintenance complexity |
-| BEL-002 | Absence of user authentication | Unrestricted application access |
+| BEL-002 | Shared teacher access | No individual accounts |
 | BEL-003 | Absence of role-based authorization | Unauthorized access to assessment information |
 | BEL-004 | Limited database exception handling | Reduced application reliability |
 | BEL-005 | Unverified concurrent processing capacity | Unknown performance under simultaneous requests |
@@ -3366,8 +3261,8 @@ commitments.
 | Dashboard Analytics | Implemented |
 | Custom Error Handling | Partially Implemented |
 | Backend Modularization | Partially Implemented |
-| Authentication | Not Implemented |
-| Role-Based Authorization | Not Implemented |
+| Authentication | Partially Implemented |
+| Role-Based Authorization | Partially Implemented |
 | Concurrent User Capacity | Validated (Local - up to 50 concurrent users) |
 | Production Readiness | Not Established |
 
@@ -5065,7 +4960,7 @@ primary assessment functionality of Evalora.
 | Request Format | HTML Form Data |
 | Database Access | Required for successful creation |
 | Database Tables | quizzes, questions |
-| Authentication | Not Enforced |
+| Authentication | Required — shared teacher |
 | Minimum Questions | 1 |
 | Maximum Processed Questions | 5 |
 
@@ -5161,7 +5056,7 @@ number ranging from 1 to 5.
 
 #### 11.9.9 Technical Limitations
 
-- Quiz creation does not require authentication.
+- Quiz creation requires teacher credentials and a valid POST token.
 - Quiz ownership is not recorded.
 - Question processing is limited to five slots.
 - Additional question slots are not explicitly rejected.
@@ -5562,7 +5457,7 @@ are documented in Sections 13 and 14.
 | Request Parameters | None |
 | Database Access | Required |
 | Database Tables | attempts, quizzes, attempt_answers |
-| Authentication | Not Enforced |
+| Authentication | Required — shared teacher |
 | Successful Response | HTTP 200 OK |
 
 #### 11.13.2 Functional Responsibilities
@@ -5649,7 +5544,7 @@ the application falls back to displaying the raw score.
 
 #### 11.13.8 Technical Limitations
 
-- Assessment results are accessible without authentication.
+- Results history requires teacher credentials.
 - Participant-specific result restrictions are not enforced.
 - Result pagination is not implemented.
 - Search and filtering are not implemented.
@@ -5677,7 +5572,7 @@ the application falls back to displaying the raw score.
 | Request Type | Dynamic URL Request |
 | Database Access | Required |
 | Database Tables | attempts, quizzes, questions, attempt_answers |
-| Authentication | Not Enforced |
+| Authentication | Required — shared teacher |
 | Successful Response | HTTP 200 OK |
 
 #### 11.14.2 URL Parameter Specification
@@ -5763,11 +5658,7 @@ the application falls back to displaying the raw score.
 The current implementation retrieves assessment reports
 through numeric attempt identifiers.
 
-Authentication and ownership-based authorization are
-not enforced.
-
-Consequently, users who obtain valid attempt identifiers
-may access other participants' assessment reports.
+A valid attempt ID alone is insufficient. The shared teacher credential grants access across attempts; individual ownership is not checked.
 
 Access restrictions must be established before processing
 real participant information in a production environment.
@@ -5800,7 +5691,7 @@ real participant information in a production environment.
 | Request Parameters | None |
 | Database Access | Required |
 | Database Tables | quizzes, questions, attempts |
-| Authentication | Not Enforced |
+| Authentication | Required — shared teacher |
 | Successful Response | HTTP 200 OK |
 
 #### 11.15.2 Functional Responsibilities
@@ -5887,7 +5778,7 @@ in Section 14.
 
 #### 11.15.9 Technical Limitations
 
-- Teacher authentication is not enforced.
+- Dashboard access requires teacher credentials.
 - Role-based dashboard access is not implemented.
 - Date-range filtering is unavailable.
 - Historical performance trends are not implemented.
@@ -5907,13 +5798,13 @@ in Section 14.
 | RT-001 | All Users | No | No |
 | RT-002 | Participants | No | No |
 | RT-003 | Participants | No | No |
-| RT-004 | Assessment Creators | No | No |
+| RT-004 | Assessment Creators | Yes | Teacher gate only |
 | RT-005 | All Users | No | No |
 | RT-006 | Participants | No | No |
 | RT-007 | Participants | No | No |
-| RT-008 | Assessment Creators | No | No |
-| RT-009 | Authorized Report Viewers | No | No |
-| RT-010 | Assessment Creators | No | No |
+| RT-008 | Assessment Creators | Yes | Teacher gate only |
+| RT-009 | Authorized Report Viewers | Yes | Teacher gate only |
+| RT-010 | Assessment Creators | Yes | Teacher gate only |
 
 The intended user classifications describe functional
 responsibilities rather than enforced access permissions.
@@ -5963,8 +5854,8 @@ error rather than a dedicated custom error handler.
 | Database-Dependent Routes | 7 |
 | Database-Independent Routes | 3 |
 | Database-Modifying Routes | 2 |
-| Authentication-Protected Routes | 0 |
-| Authorization-Protected Routes | 0 |
+| Authentication-Protected Routes | 4 |
+| Authorization-Protected Routes | 4 |
 | Routing Framework | Flask |
 | Rendering Architecture | Server-Side Rendering |
 | Primary Submission Mechanism | HTML Forms |
@@ -6245,13 +6136,13 @@ the view function associated with the requested endpoint.
 #### 12.9.2 Validation Limitations
 
 - Request validation does not establish user identity.
-- Authorization checks are not implemented.
+- Teacher routes require shared credentials.
 - Unknown fields may lack individual length restrictions.
 - Duplicate field detection does not prevent separate
   repeated HTTP submissions.
 - Request validation does not independently guarantee
   database-level integrity.
-- Explicit CSRF protection is not established.
+- POST requests require a valid CSRF token.
 
 ---
 
@@ -6679,7 +6570,7 @@ in Section 16.
 |---|---|
 | RLL-001 | Synchronous application request processing |
 | RLL-002 | Absence of application-level request rate limiting |
-| RLL-003 | Absence of authenticated request processing |
+| RLL-003 | No individual user authentication |
 | RLL-004 | Absence of role-based request authorization |
 | RLL-005 | Limited server-side duplicate submission protection |
 | RLL-006 | Absence of dedicated request tracing |
@@ -6688,7 +6579,7 @@ in Section 16.
 | RLL-009 | Limited transaction exception handling |
 | RLL-010 | Absence of dedicated performance instrumentation |
 | RLL-011 | Incomplete individual field length restrictions |
-| RLL-012 | Absence of explicit CSRF protection |
+| RLL-012 | Session token renewal needed after secret changes |
 
 ### 12.22 Request and Response Lifecycle Summary
 
@@ -6707,7 +6598,7 @@ in Section 16.
 | Primary Response Format | HTML |
 | Maximum Request Payload | 1 MiB |
 | Custom Error Handlers | HTTP 404 and 413 |
-| Request Authentication | Not Implemented |
+| Request Authentication | Partially Implemented |
 | Concurrent Capacity | Validated (Local - up to 50 concurrent users) |
 | Response Time Benchmarks | Pending Validation |
 
@@ -8548,7 +8439,9 @@ flowchart TD
 
     N --> O[Return Successful Response]
 
- ## 16. Error and Exception Handling
+```
+
+## 16. Error and Exception Handling
 
 Evalora implements centralized error handling using
 Flask error handlers and application-level validation.
@@ -8556,6 +8449,8 @@ Flask error handlers and application-level validation.
 | HTTP Status | Error | Handling Mechanism |
 |---|---|---|
 | 400 | Bad Request | Input validation feedback |
+| 401 | Unauthorized | Teacher credential challenge |
+| 403 | Forbidden | Invalid or missing CSRF token |
 | 404 | Not Found | Custom error page |
 | 413 | Request Too Large | Custom error page |
 | 500 | Internal Server Error | Default Flask handling |
@@ -8590,21 +8485,23 @@ controls through Flask and SQLite.
 | Request Size Restrictions | Implemented |
 | Jinja2 Automatic HTML Escaping | Implemented |
 | HTTPS Deployment | Implemented |
-| User Authentication | Not Implemented |
-| Role-Based Access Control | Not Implemented |
-| CSRF Protection | Not Implemented |
+| User Authentication | Partially Implemented |
+| Role-Based Access Control | Partially Implemented |
+| CSRF Protection | Implemented |
 | Rate Limiting | Not Implemented |
 
 ### 17.2 Security Limitations
 
-Assessment creation, results and dashboard access
-are currently unrestricted. Only fictional participant
-data should be used during prototype demonstrations.
+`app/security.py` checks HTTP Basic credentials for creation, results, attempt details and the dashboard. The username is `teacher`. An empty or absent `EVALORA_PASSWORD` denies access. Use HTTPS on Render and configure a separate, stable `EVALORA_SECRET` for signing Flask sessions. A randomly generated fallback can invalidate tokens across workers or restarts.
+
+Forms send a session-bound CSRF token on POST. A missing or invalid token returns 403. This check also applies to anonymous participation; it does not verify student identity. Cookies use HttpOnly and SameSite=Lax, with Secure enabled on Render. Non-static responses use `no-store`.
+
+One shared credential cannot establish ownership or provide individual audit trails. Use fictional records only.
 
 ### 17.3 Future Improvements
 
 - User authentication and authorization.
-- CSRF protection and rate limiting.
+- Add rate limiting and extend CSRF regression testing.
 - Secure session management.
 - Security testing and vulnerability monitoring.
 
@@ -8624,8 +8521,7 @@ assessment requests and generate results.
 | Concurrent Participants | 50 |
 | Request Success Rate | ≥ 99% |
 
-These targets are proposed and have not yet been
-validated through load testing.
+Local evidence appears in §19.2. Hosted performance remains unverified.
 
 ### 18.2 Scalability Limitations
 
@@ -8655,14 +8551,17 @@ Gunicorn and Flask.
 - Transaction-based assessment storage.
 - Frontend duplicate submission protection.
 
-### 19.2 Proposed Load Testing
+### 19.2 Local burst results — 23 December 2026
 
-| Test Level | Concurrent Users |
-|---|---:|
-| Basic Load | 10 |
-| Moderate Load | 25 |
-| Target Load | 50 |
+| Concurrent POSTs | Successful | P95 (seconds) |
+|---:|---:|---:|
+| 10 | 10 | 0.243 |
+| 25 | 25 | 0.591 |
+| 50 | 50 | 1.197 |
 
+All 85 submissions were recorded. Integrity and foreign-key checks reported no errors. These single bursts preceded security changes. Repeat with fresh session tokens and authenticated teacher requests before applying the figures to the new build.
+
+A separate dataset held 1,000 attempts and 5,000 answers, not 1,000 simultaneous users. Across 30 measured GETs per page after warm-up, P95 was 7.0 ms (home), 9.6 ms (library), 6.6 ms (creation form), 34.1 ms (dashboard) and 43.7 ms (results). All 150 succeeded. Creation POST latency was not measured.
 ### 19.3 Limitations
 
 SQLite permits only one active writer at a time.
@@ -8697,6 +8596,9 @@ https://online-quiz-platform-im2n.onrender.com
 
 ### 20.3 Hosting Limitations
 
+After the reported successful CI run and merge of PR #2, Render deployed `aac7493` from `main`. Temporary HTTP 429 and 502 responses were observed. Service resumed without manual intervention, but previously visible quizzes and attempts were missing. The cause was not established. Preserve needed records before redeployment; a local SQLite backup cannot restore unrelated hosted records.
+
+
 - Cold starts after inactivity.
 - Limited computing resources.
 - Non-persistent local database storage.
@@ -8717,7 +8619,7 @@ Evalora uses GitHub Actions to automate testing.
 | Execution Environment | Ubuntu Latest |
 | Python Version | 3.11 |
 | Testing Framework | unittest |
-| Automated Test Cases | 19 |
+| Automated Test Cases | 22 |
 
 ### 21.2 Continuous Deployment
 
@@ -8746,7 +8648,7 @@ for remote repository management.
 | Version Control | Git |
 | Repository Hosting | GitHub |
 | Primary Branch | main |
-| Documentation Branch | docs/project-documentation |
+| Documentation Branch | docs/final-project-closure |
 
 ### 22.2 Version Control Practices
 
@@ -8777,10 +8679,10 @@ test client for automated application testing.
 | Testing Framework | unittest |
 | Test File | app/tests/test_app.py |
 | Test Database | Temporary SQLite Database |
-| Total Automated Tests | 19 |
-| Tests Passed | 19 |
+| Total Automated Tests | 22 |
+| Tests Passed | 22 |
 | Tests Failed | 0 |
-| Last Local Execution Time | 1.011 seconds |
+| Last Local Execution Time | 1.758 seconds |
 | CI Integration | GitHub Actions |
 
 ### 23.2 Test Execution Command
@@ -8795,9 +8697,14 @@ test client for automated application testing.
 - Dashboard and results accessibility.
 - Invalid resource handling.
 
-### 23.4 Pending Testing
+### 23.4 Validation evidence and remaining work
 
-- Concurrent user load testing.
+The reported local suite grew from 19 to 22 passing tests. Separately, [the test inventory](test-cases.md) records 88 passes, 10 historical local passes and two partial checks. TC-080 covered theory page source only. TC-081 remains open after a desktop Chrome sign-in prompt disappeared. Selected Edge, Firefox, Android, iPhone Safari and tablet workflows succeeded. TC-078 and TC-079 passed on security retest.
+
+Remaining work:
+
+
+- Repeat load testing with security enabled and measure sustained capacity.
 - Security testing.
 - Cross-browser compatibility testing.
 - Code coverage measurement.
@@ -8861,7 +8768,7 @@ technical limitations.
 |---|---|---|
 | TL-001 | SQLite concurrent write restrictions | Limited scalability |
 | TL-002 | Non-persistent hosted storage | Potential data loss |
-| TL-003 | No user authentication | Unrestricted access |
+| TL-003 | Shared teacher credential | No individual attribution |
 | TL-004 | Keyword-based evaluation | Limited contextual accuracy |
 | TL-005 | Five-question creation limit | Restricted assessment length |
 | TL-006 | Fixed scoring mechanism | Limited customization |
@@ -8908,7 +8815,7 @@ and have not yet been formally approved.
 | TRT-010 | Continuous Integration | GitHub Actions | Implemented |
 | TRT-011 | Concurrent User Capacity | Load Testing | Validated (Local - up to 50 concurrent users) |
 | TRT-012 | Persistent Storage | Cloud Database | Planned |
-| TRT-013 | User Authentication | Authentication Module | Planned |
+| TRT-013 | User Authentication | app/security.py | Partially Implemented |
 
 Detailed requirement-to-test mapping will be maintained
 in the Requirements Traceability Matrix (RTM).
@@ -8922,10 +8829,10 @@ in the Requirements Traceability Matrix (RTM).
 | Property | Details |
 |---|---|
 | Document ID | EVALORA-TRD-001 |
-| Version | 1.0 |
+| Version | 1.1 |
 | Prepared By | Prajit D. Sukumar |
 | Preparation Date | 23 December 2026 |
-| Document Status | Draft Completed |
+| Document Status | Draft – Pending Review |
 | Technical Review | Pending |
 | Final Approval | Pending |
 

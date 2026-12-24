@@ -213,7 +213,7 @@ flowchart TD
 - These diagrams represent logical application workflows.
 - Retry paths represent user-initiated corrections.
 - Database failure scenarios are not exhaustively illustrated.
-- Authentication and role-based access are not implemented.
+- Quiz creation, dashboard, results history and detailed reports require shared teacher credentials. Students can submit without an account. POST requests require a CSRF token. Individual role-based permissions are not implemented.
 - Theoretical evaluation is keyword-based, not semantic AI.
 - The legacy sample quiz is excluded from these workflows.
 - Validation identifiers are local to this document.

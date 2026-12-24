@@ -121,7 +121,7 @@ flowchart LR
 
 - Teacher and Student represent logical usage roles.
 - Role-based access control is not implemented.
-- User authentication is not implemented.
+- Quiz creation, dashboard, results history and detailed reports require shared teacher credentials. Students can submit without an account. POST requests require a CSRF token. Individual role-based permissions are not implemented.
 - Theoretical evaluation uses keyword matching,
   not semantic artificial intelligence.
 - Automated operations are internal system

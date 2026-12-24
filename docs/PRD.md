@@ -14,11 +14,12 @@
 | Document ID | EVALORA-PRD-001 |
 | Product Name | Evalora |
 | Project Name | Online Quiz Platform |
-| Document Version | 1.0 |
+| Document Version | 1.1 |
 | Document Status | Draft – Pending Review |
 | Author | Prajit D. Sukumar |
 | Created Date | 23 December 2026 |
-| Last Updated | 23 December 2026 |
+| Last Updated | 24 December 2026 |
+| Deployment Baseline | aac7493 |
 | Project Duration | 1 Week |
 | Project Type | Internship Project |
 | Development Methodology | Agile-inspired Iterative Development |
@@ -32,6 +33,7 @@
 | Version | Date | Author | Description | Status |
 |---|---|---|---|---|
 | 1.0 | 23 December 2026 | Prajit D. Sukumar | Initial product requirements documentation | Draft |
+| 1.1 | 24 December 2026 | Prajit D. Sukumar | Updated access controls, test evidence and deployment risks | Draft |
 
 ### 1.2 Document Purpose
 
@@ -107,6 +109,7 @@ requirements.
 | Pending Validation | Functionality or capability requiring further verification |
 | Planned | Functionality proposed for future development |
 | Out of Scope | Functionality excluded from the current project scope |
+| Validated (Local) | Historical local workload only, before the security changes |
 
 Implementation status does not independently establish
 production readiness, security, scalability or successful
@@ -234,7 +237,7 @@ user studies or comparative performance measurements.
 | CAP-018 | Browser-based Cloud Access | Implemented |
 | CAP-019 | Concurrent User Capacity | Validated (Local) |
 | CAP-020 | Durable Cloud Data Storage | Planned |
-| CAP-021 | User Authentication | Planned |
+| CAP-021 | User Authentication | Partially Implemented |
 | CAP-022 | Role-based Access Control | Planned |
 | CAP-023 | Semantic Answer Evaluation | Planned |
 
@@ -317,9 +320,7 @@ The current prototype operates under the following
 limitations:
 
 - A maximum of five questions per created quiz.
-- No user registration or authentication.
-- No enforced separation of teacher and student access.
-- No restricted access to assessment reports.
+- One shared teacher credential protects creation and reporting. There are no individual accounts, ownership checks or student identity verification.
 - Keyword-based evaluation without semantic analysis.
 - No partial marking mechanism.
 - No verified maximum concurrent user capacity.
@@ -423,9 +424,9 @@ Status: Implemented at Prototype Level
 
 #### Phase 3 — Security and Reliability
 
-Status: Proposed
+Status: Partially implemented. Remaining work:
 
-- User registration and authentication.
+- Individual accounts and authentication.
 - Role-based access control.
 - Secure assessment access.
 - Persistent cloud database.
@@ -585,7 +586,7 @@ The current free-tier deployment may experience
 cold starts, resource limitations and service
 interruptions.
 
-Concurrent participant capacity and availability
+Production capacity and monthly availability
 targets remain unverified.
 
 Automated evaluation rule accuracy refers to
@@ -685,7 +686,7 @@ be measured and reported separately.
 | PSC-014 | Concurrent participation meets proposed targets | Validated (Local) |
 | PSC-015 | Application performance meets proposed targets | Pending Validation |
 | PSC-016 | Assessment records survive deployment changes | Planned |
-| PSC-017 | User access is restricted by authenticated roles | Planned |
+| PSC-017 | User access is restricted by authenticated roles | Partially Implemented |
 | PSC-018 | Product usability meets satisfaction targets | Pending Validation |
 
 ### 4.5 Product Goal Validation Strategy
@@ -709,6 +710,27 @@ through a combination of:
 Validation results should be documented separately
 with the corresponding test environment, execution
 date, expected outcome, actual outcome and status.
+
+### 4.6 Reported evidence and open checks
+
+The [test inventory](test-cases.md) records 98 passes (including 10 local performance cases) and two partial checks. The 22 passing unit tests overlap with this inventory. Do not add them to the total. See the [traceability matrix](RTM.md) for requirement mappings.
+
+| Check | Reported observation | Remaining work |
+|---|---|---|
+| TC-078 and TC-079 | Anonymous access to stored results and submissions without valid CSRF tokens were blocked on retest. | Test individual permissions after accounts are introduced. |
+| TC-080 and TC-081 | Source inspection covered theory only. The Chrome private-window login prompt disappeared. | Inspect MCQ source and repeat private-window login. |
+| Compatibility | Selected Edge, Firefox, Android Chrome, iPhone Safari and tablet workflows worked. Keyboard navigation and 200% zoom were exercised. | Record versions and viewport sizes and repeat across all primary workflows. Desktop Safari remains unverified. |
+| Hosted service | HTTP 429 and 502 responses were observed. After access returned, earlier quizzes and attempts were missing. | The cause is unconfirmed. Use fictional data only. Verify durable storage and recovery before relying on historical reports. |
+
+The local tests below ran before teacher authentication and CSRF protection. They do not establish current deployment capacity.
+
+| Concurrent submissions in one burst | Successful submissions | P95 |
+|---:|---:|---:|
+| 10 | 10 | 0.243 s |
+| 25 | 25 | 0.591 s |
+| 50 | 50 | 1.197 s |
+
+All 85 submissions were recorded. A separate volume check used 1,000 stored attempts and 5,000 answers, not 1,000 concurrent users. Across 30 warm requests per page, P95 was 7.0 ms for home, 9.6 ms for the library, 6.6 ms for the creation form, 34.1 ms for the dashboard and 43.7 ms for results. Loading the creation form did not measure saving a quiz (NFR-003). Repeat with authentication and valid tokens before applying these figures to the revised build.
 
 ---
 
@@ -865,7 +887,7 @@ interviews or surveys.
 - Secure assessment access.
 - Exportable assessment reports.
 
-Secure access and report export are future
+Individual account access and report export are future
 requirements rather than current capabilities.
 
 #### 5.4.4 Persona 04 — Independent Tutor
@@ -935,8 +957,7 @@ assessment-related responsibilities and interactions.
 The current prototype supports assessment creation,
 participation and reporting workflows.
 
-These workflows are not protected by authentication
-or role-based authorisation mechanisms.
+Teachers authenticate with HTTP Basic before creating quizzes, opening the dashboard, listing results or viewing attempt details. Students can browse quizzes, submit answers and see their immediate score without signing in.
 
 ### 6.2 Defined User Roles
 
@@ -1074,20 +1095,15 @@ documented operational requirement.
 The current prototype does not implement:
 
 - User registration.
-- User authentication.
+- Individual account authentication.
 - Password management.
 - Identity verification.
 - Role-based authorisation.
 - Assessment ownership enforcement.
-- Restricted result visibility.
+- Per-student result permissions.
 - Individual assessment access permissions.
 
-Application interfaces are accessible through
-their respective public routes.
-
-Teacher and student roles currently describe
-functional workflows rather than enforced
-security boundaries.
+The shared teacher credential grants access to all stored reports. It cannot distinguish educators or limit access by class.
 
 ### 6.9 Future Access Control Principles
 
@@ -1169,6 +1185,8 @@ the current MVP scope.
 IS-027 through IS-030 represent engineering and
 delivery capabilities rather than end-user features.
 
+The MVP also includes shared teacher authentication and session-bound CSRF tokens on form submissions.
+
 ### 7.3 Out-of-Scope Requirements
 
 The following capabilities are excluded from the
@@ -1177,7 +1195,7 @@ current MVP release.
 | Scope ID | Excluded Functionality | Reason |
 |---|---|---|
 | OS-001 | User registration | Development scope limitation |
-| OS-002 | User authentication | Additional security implementation |
+| OS-002 | Individual account authentication | Additional security implementation |
 | OS-003 | Role-based access control | Additional authorisation requirements |
 | OS-004 | Online payment integration | Not required for the MVP |
 | OS-005 | Native Android application | Web-first development approach |
@@ -1261,8 +1279,8 @@ and resource availability.
 | PC-004 | Database | File-based SQLite database |
 | PC-005 | Assessment Size | Maximum five questions per quiz |
 | PC-006 | Evaluation | Rule-based theoretical evaluation |
-| PC-007 | Authentication | No authenticated user accounts |
-| PC-008 | Scalability | Concurrent capacity not yet established |
+| PC-007 | Authentication | Shared teacher access only; no individual accounts |
+| PC-008 | Scalability | Production capacity unknown |
 | PC-009 | Data Persistence | No guaranteed durable cloud storage |
 | PC-010 | Security | Prototype-level access restrictions |
 | PC-011 | Connectivity | Internet required for remote access |
@@ -1420,9 +1438,9 @@ development planning and traceability.
 | Story ID | User Story | Priority | Status |
 |---|---|---|---|
 | US-041 | As a user, I want to register an account so that I can maintain my identity securely. | High | Planned |
-| US-042 | As a user, I want to authenticate securely so that unauthorised access is prevented. | High | Planned |
+| US-042 | As a user, I want to authenticate securely so that unauthorised access is prevented. | High | Partially Implemented |
 | US-043 | As a teacher, I want assessment ownership restrictions so that other users cannot modify my quizzes. | High | Planned |
-| US-044 | As a student, I want my results to remain private so that other participants cannot access them. | High | Planned |
+| US-044 | As a student, I want my results to remain private so that other participants cannot access them. | High | Partially Implemented |
 | US-045 | As an administrator, I want to manage permissions so that access is appropriately controlled. | High | Planned |
 | US-046 | As a teacher, I want assessment records stored persistently so that deployment changes do not erase them. | High | Planned |
 
@@ -1445,7 +1463,8 @@ development planning and traceability.
 | Total User Stories | 52 |
 | Implemented | 37 |
 | Pending Validation | 1 |
-| Planned | 14 |
+| Partially Implemented | 2 |
+| Planned | 12 |
 
 Implementation classifications describe the current
 documented functionality and do not constitute
@@ -1478,7 +1497,7 @@ Each user journey identifies the following:
 | Journey ID | UJ-001 |
 | Actor | Teacher |
 | Objective | Create a new assessment |
-| Precondition | Application is accessible |
+| Precondition | Application is accessible; valid teacher credentials required |
 | Related Stories | US-004 to US-012 |
 | Outcome | Quiz is created and available in the Quiz Library |
 
@@ -1599,7 +1618,7 @@ the conceptual correctness of an answer.
 | Journey ID | UJ-004 |
 | Actor | Teacher |
 | Objective | Review participant assessment results |
-| Precondition | Assessment attempts are available |
+| Precondition | Assessment attempts are available; valid teacher credentials required |
 | Related Stories | US-028 to US-031 |
 | Outcome | Individual assessment performance is reviewed |
 
@@ -1634,7 +1653,7 @@ at both overall and question-specific levels.
 | Journey ID | UJ-005 |
 | Actor | Teacher |
 | Objective | Analyse assessment performance |
-| Precondition | Application is accessible |
+| Precondition | Application is accessible; valid teacher credentials required |
 | Related Stories | US-032 to US-036 |
 | Outcome | Aggregate assessment statistics are displayed |
 
@@ -1928,19 +1947,17 @@ priority and implementation status.
 | FR-087 | The system shall provide visual feedback for user interactions. | Medium | Implemented |
 | FR-088 | The system shall provide form validation feedback for invalid submissions. | High | Implemented |
 
-### 10.14 Future Functional Requirements
+### 10.14 Functional backlog and partial controls
 
-The following requirements are proposed for
-subsequent product releases and are not part
-of the current implementation.
+The original backlog contains 17 requirements. Three now have limited teacher-facing controls. Their full acceptance criteria remain open.
 
 | Requirement ID | Functional Requirement | Priority | Status |
 |---|---|---|---|
 | FR-089 | The system shall support user registration. | High | Planned |
-| FR-090 | The system shall support secure user authentication. | High | Planned |
-| FR-091 | The system shall enforce role-based access control. | High | Planned |
+| FR-090 | The system shall support secure user authentication. | High | Partially Implemented |
+| FR-091 | The system shall enforce role-based access control. | High | Partially Implemented |
 | FR-092 | The system shall enforce assessment ownership restrictions. | High | Planned |
-| FR-093 | The system shall restrict access to participant results. | High | Planned |
+| FR-093 | The system shall restrict access to participant results. | High | Partially Implemented |
 | FR-094 | The system shall support quiz editing. | High | Planned |
 | FR-095 | The system shall support quiz deletion. | High | Planned |
 | FR-096 | The system shall support configurable assessment durations. | Medium | Planned |
@@ -1958,8 +1975,9 @@ of the current implementation.
 
 | Classification | Count |
 |---|---:|
-| Current Prototype Requirements | 88 |
-| Future Functional Requirements | 17 |
+| Implemented | 88 |
+| Partially Implemented | 3 |
+| Planned | 14 |
 | Total Functional Requirements | 105 |
 
 The implementation classifications are based on
@@ -2039,16 +2057,16 @@ guarantee server-side duplicate prevention.
 
 | Requirement ID | Requirement | Proposed Target | Status |
 |---|---|---|---|
-| NFR-021 | User authentication | Require verified identity for protected functions | Planned |
-| NFR-022 | User authorisation | Enforce server-side role permissions | Planned |
+| NFR-021 | User authentication | Require verified identity for protected functions | Partially Implemented |
+| NFR-022 | User authorisation | Enforce server-side role permissions | Partially Implemented |
 | NFR-023 | Password protection | Store passwords using approved adaptive password hashing | Planned |
 | NFR-024 | Transport security | Require HTTPS for public application access | Pending Validation |
 | NFR-025 | Input security | Validate untrusted inputs at the server | Partially Implemented |
 | NFR-026 | Database query security | Use parameterised database queries for user-supplied values | Pending Validation |
 | NFR-027 | Cross-site scripting protection | Safely encode untrusted output | Pending Validation |
-| NFR-028 | Cross-site request forgery protection | Validate anti-CSRF tokens for relevant state-changing requests | Planned |
-| NFR-029 | Session management | Implement secure session handling | Planned |
-| NFR-030 | Sensitive information protection | Prevent unauthorised disclosure of personal information | Planned |
+| NFR-028 | Cross-site request forgery protection | Validate anti-CSRF tokens for relevant state-changing requests | Implemented |
+| NFR-029 | Session management | Implement secure session handling | Partially Implemented |
+| NFR-030 | Sensitive information protection | Prevent unauthorised disclosure of personal information | Partially Implemented |
 | NFR-031 | Error confidentiality | Prevent exposure of stack traces and sensitive internal information to public users | Pending Validation |
 | NFR-032 | Audit logging | Record relevant security and administrative events | Planned |
 
@@ -2100,7 +2118,7 @@ objectives and do not establish WCAG compliance.
 | NFR-056 | Automated testing | Maintain executable automated tests | Implemented |
 | NFR-057 | Continuous integration | Execute automated tests through the configured CI workflow | Implemented |
 | NFR-058 | Application documentation | Maintain setup, architecture and operational documentation | Implemented |
-| NFR-059 | Requirement traceability | Maintain a requirement-to-test mapping | Planned |
+| NFR-059 | Requirement traceability | Maintain a requirement-to-test mapping | Implemented |
 | NFR-060 | Code review | Require documented review before production changes | Planned |
 
 ### 11.10 Data Management Requirements
@@ -2747,8 +2765,7 @@ or redeployments.
 
 **Security Limitation**
 
-The current prototype does not restrict report
-access through authenticated teacher accounts.
+The shared teacher credential protects reports. Individual teacher accounts and record ownership checks are still required.
 
 ### 12.15 FTR-013 — Teacher Dashboard
 
@@ -3665,8 +3682,7 @@ constraint enforcement.
 These classifications describe recommended
 information-handling requirements.
 
-They do not represent access restrictions currently
-enforced by the prototype.
+These classifications describe target policy. Shared teacher access does not enforce record-level permissions.
 
 ### 15.7 Data Validation Requirements
 
@@ -3917,8 +3933,8 @@ implemented or tested.
 | 302 | Found | Temporary navigation redirection |
 | 303 | See Other | Redirect following a successful form submission |
 | 400 | Bad Request | Invalid request information |
-| 401 | Unauthorized | Authentication required in future protected workflows |
-| 403 | Forbidden | Insufficient access permissions |
+| 401 | Unauthorized | Missing or invalid teacher credentials |
+| 403 | Forbidden | Missing or invalid CSRF token on form submission |
 | 404 | Not Found | Requested resource unavailable |
 | 405 | Method Not Allowed | Unsupported HTTP method |
 | 409 | Conflict | Conflicting operation or resource state |
@@ -4825,10 +4841,10 @@ essential assessment operations when unavailable.
 | CON-P05 | Persistence | Temporary deployment filesystem | Potential loss of stored records |
 | CON-P06 | Question Count | Maximum five questions | Limited assessment size |
 | CON-P07 | Evaluation | Keyword-based scoring | Limited conceptual interpretation |
-| CON-P08 | Authentication | No authenticated user accounts | Unrestricted workflow access |
+| CON-P08 | Authentication | Shared teacher credential | No individual accountability |
 | CON-P09 | Authorisation | No enforced role permissions | Restricted suitability for confidential data |
 | CON-P10 | Performance | Load testing pending | Maximum participant capacity unknown |
-| CON-P11 | Compatibility | Comprehensive device testing pending | Unverified cross-device behaviour |
+| CON-P11 | Compatibility | Comprehensive device testing pending | Selected workflows tested; coverage incomplete |
 | CON-P12 | Monitoring | Limited operational monitoring | Limited availability evidence |
 | CON-P13 | Connectivity | Remote access requires internet | No supported offline assessment mode |
 | CON-P14 | Security | Formal security testing pending | Production readiness not established |
@@ -4997,15 +5013,13 @@ Additional security objectives include:
 | AST-013 | Session information | Critical |
 | AST-014 | Database backups | High |
 
-Authentication credentials, session information
-and database backups represent future protected
-assets where applicable.
+Protect the shared credential, session secret and any database backups. Never commit them to source control.
 
 ### 20.4 Authentication Requirements
 
 | Requirement ID | Requirement | Status |
 |---|---|---|
-| SEC-001 | The system shall authenticate users before granting protected access. | Planned |
+| SEC-001 | The system shall authenticate users before granting protected access. | Partially Implemented |
 | SEC-002 | The system shall support secure account registration where required. | Planned |
 | SEC-003 | The system shall protect stored passwords using approved adaptive hashing. | Planned |
 | SEC-004 | The system shall support secure account recovery. | Planned |
@@ -5017,13 +5031,13 @@ assets where applicable.
 
 | Requirement ID | Requirement | Status |
 |---|---|---|
-| SEC-008 | The system shall enforce role-based permissions. | Planned |
+| SEC-008 | The system shall enforce role-based permissions. | Partially Implemented |
 | SEC-009 | Teachers shall access only authorised assessment records. | Planned |
 | SEC-010 | Students shall access only their authorised results. | Planned |
 | SEC-011 | Administrative operations shall require appropriate privileges. | Planned |
 | SEC-012 | Resource ownership shall be validated on the server. | Planned |
-| SEC-013 | Access shall be denied by default unless explicitly authorised. | Planned |
-| SEC-014 | Direct resource requests shall undergo authorisation checks. | Planned |
+| SEC-013 | Access shall be denied by default unless explicitly authorised. | Partially Implemented |
+| SEC-014 | Direct resource requests shall undergo authorisation checks. | Partially Implemented |
 
 ### 20.6 Input and Application Security
 
@@ -5032,7 +5046,7 @@ assets where applicable.
 | SEC-015 | User-supplied input shall be validated on the server. | Partially Implemented |
 | SEC-016 | Database access shall use parameterised queries for user-supplied values. | Pending Validation |
 | SEC-017 | User-generated content shall be safely encoded when displayed. | Pending Validation |
-| SEC-018 | Relevant state-changing requests shall include CSRF protection. | Planned |
+| SEC-018 | Relevant state-changing requests shall include CSRF protection. | Implemented |
 | SEC-019 | Application input lengths shall be appropriately restricted. | Planned |
 | SEC-020 | Unsupported question types shall be rejected. | Pending Validation |
 | SEC-021 | Invalid resource identifiers shall be handled safely. | Pending Validation |
@@ -5152,10 +5166,10 @@ production security controls.
 
 Known limitations include:
 
-- No authenticated user accounts.
+- Shared teacher access only; no individual accounts.
 - No enforced role-based authorisation.
 - No verified participant identity.
-- Publicly accessible reporting workflows.
+- All teachers using the shared credential can read all reports.
 - No assessment ownership enforcement.
 - No guaranteed persistent cloud storage.
 - No formal data retention policy.
@@ -5169,7 +5183,7 @@ Before the application is used with actual
 participant information, the following conditions
 should be satisfied:
 
-1. Implement secure authentication.
+1. Replace shared credentials with individual authentication.
 2. Implement server-side authorisation.
 3. Restrict assessment ownership and report access.
 4. Establish persistent database storage.
@@ -5555,7 +5569,7 @@ development duration.
 
 **Current Limitations**
 
-- No authenticated user accounts.
+- Shared teacher access only; no individual accounts.
 - No enforced role-based access control.
 - Maximum five questions per quiz.
 - No guaranteed durable cloud database.
@@ -6119,7 +6133,7 @@ future development.
 | Document Identifier | EVALORA-PRD-001 |
 | Product Name | Evalora |
 | Project Title | Online Quiz Platform |
-| Document Version | 1.0 |
+| Document Version | 1.1 |
 | Document Author | Prajit D. Sukumar |
 | Document Format | Markdown |
 | Document Status | Draft – Pending Review |
