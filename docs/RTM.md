@@ -11,11 +11,12 @@
 | Document ID | EVALORA-RTM-001 |
 | Project Name | Evalora |
 | Document Type | Requirements Traceability Matrix |
-| Version | 1.0 |
+| Version | 1.1 |
+| Revised | 24 December 2026 |
 | Author | Prajit D. Sukumar |
 | Created Date | 23 December 2026 |
 | Status | Draft — Pending Review |
-| Application Baseline | d94bab6 |
+| Application Baseline | aac7493 (deployment reference; evidence spans builds) |
 
 ## 2. Purpose
 
@@ -85,6 +86,8 @@ and requirements awaiting validation.
 | BLOCKED | Verification prevented by a dependency |
 | NOT APPLICABLE | Verification outside current scope |
 
+PASS and Validated (Scoped) apply only to recorded scenarios. PASS (Local) and Validated (Local) refer to historical local benchmarks. Partial Evidence indicates that the complete target remains unverified.
+
 ## 7. Traceability Methodology
 
 The following traceability sequence is adopted:
@@ -111,21 +114,21 @@ classified as successfully tested.
 
 | Trace ID | Business ID | Requirement | Technical Component | Test Cases | Implementation | Verification |
 |---|---|---|---|---|---|---|
-| TR-001 | BR-001 | Quiz creation | create() | TC-002, TC-008, TC-009, TC-020–023 | Implemented | PARTIAL |
-| TR-002 | BR-002 | MCQ support | create(), take_quiz() | TC-002, TC-003, TC-010, TC-011 | Implemented | PARTIAL |
-| TR-003 | BR-003 | Theoretical assessments | create(), take_quiz() | TC-004, TC-012, TC-018, TC-023 | Implemented | PARTIAL |
-| TR-004 | BR-004 | Automatic MCQ evaluation | submit_created_quiz() | TC-003, TC-024–026 | Implemented | PARTIAL |
-| TR-005 | BR-005 | Keyword-based evaluation | grade_theory() | TC-004, TC-018, TC-056–070 | Implemented | PARTIAL |
-| TR-006 | BR-006 | Automatic score calculation | submit_created_quiz() | TC-003, TC-024–026 | Implemented | PARTIAL |
-| TR-007 | BR-007 | Immediate result publication | result.html | TC-003, TC-098 | Implemented | PARTIAL |
-| TR-008 | BR-008 | Centralized quiz library | quiz_list() | TC-006, TC-039 | Implemented | PARTIAL |
-| TR-009 | BR-009 | Student response recording | attempts, attempt_answers | TC-003, TC-028 | Implemented | PARTIAL |
-| TR-010 | BR-010 | Individual assessment reports | attempt_detail() | TC-016, TC-029 | Implemented | PENDING |
-| TR-011 | BR-011 | Performance analytics | teacher_dashboard() | TC-005, TC-030–034, TC-040 | Implemented | PARTIAL |
-| TR-012 | BR-012 | Historical attempt review | view_results() | TC-007, TC-029, TC-035 | Implemented | PARTIAL |
+| TR-001 | BR-001 | Quiz creation | create() | TC-002, TC-008, TC-009, TC-020–023 | Implemented | PASS |
+| TR-002 | BR-002 | MCQ support | create(), take_quiz() | TC-002, TC-003, TC-010, TC-011 | Implemented | PASS |
+| TR-003 | BR-003 | Theoretical assessments | create(), take_quiz() | TC-004, TC-012, TC-018, TC-023 | Implemented | PASS |
+| TR-004 | BR-004 | Automatic MCQ evaluation | submit_created_quiz() | TC-003, TC-024–026 | Implemented | PASS |
+| TR-005 | BR-005 | Keyword-based evaluation | grade_theory() | TC-004, TC-018, TC-056–070 | Implemented | PASS |
+| TR-006 | BR-006 | Automatic score calculation | submit_created_quiz() | TC-003, TC-024–026 | Implemented | PASS |
+| TR-007 | BR-007 | Immediate result publication | result.html | TC-003, TC-098 | Implemented | PASS (Local) |
+| TR-008 | BR-008 | Centralized quiz library | quiz_list() | TC-006, TC-039 | Implemented | PASS |
+| TR-009 | BR-009 | Student response recording | attempts, attempt_answers | TC-003, TC-028 | Implemented | PASS |
+| TR-010 | BR-010 | Individual assessment reports | attempt_detail() | TC-016, TC-029 | Implemented | PASS |
+| TR-011 | BR-011 | Performance analytics | teacher_dashboard() | TC-005, TC-030–034, TC-040 | Implemented | PASS |
+| TR-012 | BR-012 | Historical attempt review | view_results() | TC-007, TC-029, TC-035 | Implemented | PASS |
 | TR-013 | BR-013 | Browser-based access | Flask, Jinja2, HTML | TC-001, TC-081–090 | Implemented | PARTIAL |
-| TR-014 | BR-014 | Mandatory input validation | validate_fields(), application routes | TC-008–014, TC-017, TC-041–055 | Implemented | PARTIAL |
-| TR-015 | BR-015 | Light and dark themes | script.js, style.css | TC-036–038 | Implemented | PENDING |
+| TR-014 | BR-014 | Mandatory input validation | validate_fields(), application routes | TC-008–014, TC-017, TC-041–055 | Implemented | PASS |
+| TR-015 | BR-015 | Light and dark themes | script.js, style.css | TC-036–038 | Implemented | PASS |
 
 ### 8.2 Scalability and Future Requirements
 
@@ -133,7 +136,7 @@ classified as successfully tested.
 |---|---|---|---|---|---|---|
 | TR-016 | BR-016 | Simultaneous participation | Flask, Gunicorn, SQLite | TC-092–095, TC-100 | Validated (Local) | PASS (Local) |
 | TR-017 | BR-017 | Durable cloud storage | Persistent database infrastructure | Not yet defined | Planned | PENDING |
-| TR-018 | BR-018 | Access control | Authentication and authorization | TC-078 | Planned | PENDING |
+| TR-018 | BR-018 | Access control | app/security.py: shared teacher credential | TC-078 | Partially Implemented | PARTIAL |
 
 ### 8.3 Business Requirement Coverage Summary
 
@@ -142,20 +145,21 @@ classified as successfully tested.
 | Total Business Requirements | 18 |
 | Implemented Requirements | 15 |
 | Validated Locally | 1 |
-| Future Enhancements | 2 |
+| Partially Implemented | 1 |
+| Planned | 1 |
 | Requirements with Assigned Test Cases | 17 |
 | Requirements without Assigned Test Cases | 1 |
-| Partially Verified Requirements | 13 |
-| Pending Verification | 4 |
-| Verified Within Local Test Scope | 1 |
-| Fully Verified Without Scope Limitations | 0 |
+| PASS within documented scenarios | 13 |
+| PASS (Local) | 2 |
+| PARTIAL | 2 |
+| PENDING | 1 |
 
 ### 8.4 Traceability Observations
 
 - All 18 business requirements have traceability records.
 - BR-017 requires dedicated persistence and recovery tests.
 - BR-016 passed controlled local testing with up to 50 concurrent users.
-- BR-018 requires authentication and authorization implementation.
+- BR-018 restricts teacher routes but does not separate individual teachers.
 - Partial verification does not establish complete compliance.
 - Test case assignment does not imply successful execution.
 - Verification classifications are preliminary and subject
@@ -183,15 +187,15 @@ classified as successfully tested.
 | TR-025 | FR-007 | BR-001 | Create quiz | create() | TC-002 | PASS |
 | TR-026 | FR-008 | BR-001 | Enter quiz title | create.html | TC-002 | PARTIAL |
 | TR-027 | FR-009 | BR-014 | Reject blank title | create() | TC-008 | PASS |
-| TR-028 | FR-010 | BR-001 | Minimum one question | create() | TC-009, TC-020 | PARTIAL |
-| TR-029 | FR-011 | BR-001 | Maximum five questions | create() | TC-021, TC-022 | PENDING |
+| TR-028 | FR-010 | BR-001 | Minimum one question | create() | TC-009, TC-020 | PASS |
+| TR-029 | FR-011 | BR-001 | Maximum five questions | create() | TC-021, TC-022 | PASS |
 | TR-030 | FR-012 | BR-001 | Question descriptions | create.html | TC-002 | PARTIAL |
-| TR-031 | FR-013 | BR-002 | MCQ support | create() | TC-002, TC-003 | PARTIAL |
-| TR-032 | FR-014 | BR-003 | Theory support | create() | TC-004, TC-018 | PARTIAL |
-| TR-033 | FR-015 | BR-001 | Mixed assessments | create() | TC-023 | PENDING |
-| TR-034 | FR-016 | BR-001 | Question type selection | create.html | TC-023, TC-074 | PENDING |
+| TR-031 | FR-013 | BR-002 | MCQ support | create() | TC-002, TC-003 | PASS |
+| TR-032 | FR-014 | BR-003 | Theory support | create() | TC-004, TC-018 | PASS |
+| TR-033 | FR-015 | BR-001 | Mixed assessments | create() | TC-023 | PASS |
+| TR-034 | FR-016 | BR-001 | Question type selection | create.html | TC-023, TC-074 | PARTIAL |
 | TR-035 | FR-017 | BR-014 | Quiz validation | create(), validate_fields() | TC-008–012, TC-017 | PARTIAL |
-| TR-036 | FR-018 | BR-001 | Store valid quizzes | quizzes, questions | TC-002, TC-020–023 | PARTIAL |
+| TR-036 | FR-018 | BR-001 | Store valid quizzes | quizzes, questions | TC-002, TC-020–023 | PASS |
 
 ### 9.3 Multiple-Choice Questions
 
@@ -210,13 +214,13 @@ classified as successfully tested.
 | Trace ID | FR ID | BR ID | Requirement | Technical Component | Test Cases | Verification |
 |---|---|---|---|---|---|---|
 | TR-044 | FR-026 | BR-003 | Create theory questions | create() | TC-004, TC-018 | PARTIAL |
-| TR-045 | FR-027 | BR-003 | Expected answer entry | create.html | TC-049, TC-050 | PENDING |
+| TR-045 | FR-027 | BR-003 | Expected answer entry | create.html | TC-049, TC-050 | PASS |
 | TR-046 | FR-028 | BR-005 | Configure keywords | create() | TC-004, TC-012 | PARTIAL |
-| TR-047 | FR-029 | BR-005 | Comma-separated keywords | create() | TC-004, TC-065 | PARTIAL |
+| TR-047 | FR-029 | BR-005 | Comma-separated keywords | create() | TC-004, TC-065 | PASS |
 | TR-048 | FR-030 | BR-014 | Reject missing keywords | create() | TC-012 | PASS |
 | TR-049 | FR-031 | BR-003 | Written response entry | take_quiz.html | TC-004, TC-018 | PARTIAL |
-| TR-050 | FR-032 | BR-009 | Store written responses | attempt_answers | TC-028 | PENDING |
-| TR-051 | FR-033 | BR-010 | Expected answer review | attempt_detail() | TC-029 | PENDING |
+| TR-050 | FR-032 | BR-009 | Store written responses | attempt_answers | TC-028 | PASS |
+| TR-051 | FR-033 | BR-010 | Expected answer review | attempt_detail() | TC-029 | PARTIAL |
 
 ### 9.5 Quiz Library
 
@@ -227,7 +231,7 @@ classified as successfully tested.
 | TR-054 | FR-036 | BR-008 | Display question count | quiz_list() | Not defined | PENDING |
 | TR-055 | FR-037 | BR-008 | Select quiz | quiz_list.html | Not defined | PENDING |
 | TR-056 | FR-038 | BR-008 | Retrieve quiz questions | take_quiz() | TC-015 | PENDING |
-| TR-057 | FR-039 | BR-008 | Empty library message | quiz_list.html | TC-039 | PENDING |
+| TR-057 | FR-039 | BR-008 | Empty library message | quiz_list.html | TC-039 | PASS |
 
 ---
 
@@ -239,9 +243,9 @@ classified as successfully tested.
 | TR-059 | FR-041 | BR-014 | Reject blank names | submit_created_quiz() | TC-013, TC-014 | PASS |
 | TR-060 | FR-042 | BR-013 | Display assessment title | take_quiz.html | Not defined | PENDING |
 | TR-061 | FR-043 | BR-013 | Display assessment questions | take_quiz.html | Not defined | PENDING |
-| TR-062 | FR-044 | BR-002, BR-003 | Appropriate answer controls | take_quiz.html | TC-023 | PENDING |
-| TR-063 | FR-045 | BR-009 | Submit responses | submit_created_quiz() | TC-003, TC-004 | PARTIAL |
-| TR-064 | FR-046 | BR-009 | Associate responses with quiz | attempts | TC-028 | PENDING |
+| TR-062 | FR-044 | BR-002, BR-003 | Appropriate answer controls | take_quiz.html | TC-023 | PARTIAL |
+| TR-063 | FR-045 | BR-009 | Submit responses | submit_created_quiz() | TC-003, TC-004 | PASS |
+| TR-064 | FR-046 | BR-009 | Associate responses with quiz | attempts | TC-028 | PASS |
 | TR-065 | FR-047 | BR-009 | Associate participant name | attempts | TC-003 | PARTIAL |
 
 ### 9.7 Automated Evaluation and Scoring
@@ -249,53 +253,53 @@ classified as successfully tested.
 | Trace ID | FR ID | BR ID | Requirement | Technical Component | Test Cases | Verification |
 |---|---|---|---|---|---|---|
 | TR-066 | FR-048 | BR-004, BR-005 | Identify question type | submit_created_quiz() | TC-003, TC-004 | PARTIAL |
-| TR-067 | FR-049 | BR-004 | Compare MCQ answers | submit_created_quiz() | TC-003, TC-025 | PARTIAL |
+| TR-067 | FR-049 | BR-004 | Compare MCQ answers | submit_created_quiz() | TC-003, TC-025 | PASS |
 | TR-068 | FR-050 | BR-005 | Retrieve keywords | questions | TC-004 | PARTIAL |
-| TR-069 | FR-051 | BR-005 | Keyword matching | grade_theory() | TC-004, TC-018, TC-056–070 | PARTIAL |
-| TR-070 | FR-052 | BR-005 | Calculate matching proportion | grade_theory() | TC-056–061 | PENDING |
-| TR-071 | FR-053 | BR-005 | Apply 60% threshold | grade_theory() | TC-004, TC-018, TC-058–059, TC-070 | PARTIAL |
-| TR-072 | FR-054 | BR-006 | Award one mark | submit_created_quiz() | TC-003, TC-004 | PARTIAL |
-| TR-073 | FR-055 | BR-006 | Award zero marks | submit_created_quiz() | TC-018, TC-025 | PARTIAL |
-| TR-074 | FR-056 | BR-006 | Calculate total score | submit_created_quiz() | TC-003, TC-024–026 | PARTIAL |
-| TR-075 | FR-057 | BR-006 | Determine maximum score | submit_created_quiz() | TC-024 | PENDING |
-| TR-076 | FR-058 | BR-009 | Record question outcomes | attempt_answers | TC-028, TC-029 | PENDING |
+| TR-069 | FR-051 | BR-005 | Keyword matching | grade_theory() | TC-004, TC-018, TC-056–070 | PASS |
+| TR-070 | FR-052 | BR-005 | Calculate matching proportion | grade_theory() | TC-056–061 | PASS |
+| TR-071 | FR-053 | BR-005 | Apply 60% threshold | grade_theory() | TC-004, TC-018, TC-058–059, TC-070 | PASS |
+| TR-072 | FR-054 | BR-006 | Award one mark | submit_created_quiz() | TC-003, TC-004 | PASS |
+| TR-073 | FR-055 | BR-006 | Award zero marks | submit_created_quiz() | TC-018, TC-025 | PASS |
+| TR-074 | FR-056 | BR-006 | Calculate total score | submit_created_quiz() | TC-003, TC-024–026 | PASS |
+| TR-075 | FR-057 | BR-006 | Determine maximum score | submit_created_quiz() | TC-024 | PASS |
+| TR-076 | FR-058 | BR-009 | Record question outcomes | attempt_answers | TC-028, TC-029 | PASS |
 
 ### 9.8 Results Management
 
 | Trace ID | FR ID | BR ID | Requirement | Technical Component | Test Cases | Verification |
 |---|---|---|---|---|---|---|
-| TR-077 | FR-059 | BR-007 | Display calculated score | result.html | TC-003 | PARTIAL |
-| TR-078 | FR-060 | BR-007 | Display maximum score | result.html | TC-024 | PENDING |
+| TR-077 | FR-059 | BR-007 | Display calculated score | result.html | TC-003 | PASS |
+| TR-078 | FR-060 | BR-007 | Display maximum score | result.html | TC-024 | PASS |
 | TR-079 | FR-061 | BR-009 | Record assessment attempts | attempts | TC-003 | PASS |
-| TR-080 | FR-062 | BR-009 | Record timestamps | attempts | TC-035 | PENDING |
+| TR-080 | FR-062 | BR-009 | Record timestamps | attempts | TC-035 | PASS |
 | TR-081 | FR-063 | BR-012 | Display recorded attempts | view_results() | TC-007 | PARTIAL |
-| TR-082 | FR-064 | BR-012 | Display participant names | results.html | Not defined | PENDING |
-| TR-083 | FR-065 | BR-012 | Display corresponding quiz title | results.html | Not defined | PENDING |
-| TR-084 | FR-066 | BR-012 | Display recorded scores | results.html | Not defined | PENDING |
-| TR-085 | FR-067 | BR-010 | Access attempt details | results.html | TC-029 | PENDING |
-| TR-086 | FR-068 | BR-012 | Display IST timestamps | view_results(), attempt_detail() | TC-035 | PENDING |
+| TR-082 | FR-064 | BR-012 | Display participant names | results.html | TC-097 | PASS (Local) |
+| TR-083 | FR-065 | BR-012 | Display corresponding quiz title | results.html | TC-097 | PASS (Local) |
+| TR-084 | FR-066 | BR-012 | Display recorded scores | results.html | TC-097 | PASS (Local) |
+| TR-085 | FR-067 | BR-010 | Access attempt details | results.html | TC-029 | PASS |
+| TR-086 | FR-068 | BR-012 | Display IST timestamps | view_results(), attempt_detail() | TC-035 | PASS |
 
 ### 9.9 Individual Assessment Reports
 
 | Trace ID | FR ID | BR ID | Requirement | Technical Component | Test Cases | Verification |
 |---|---|---|---|---|---|---|
-| TR-087 | FR-069 | BR-010 | Retrieve attempt details | attempt_detail() | TC-016, TC-029 | PENDING |
-| TR-088 | FR-070 | BR-010 | Display assessment questions | attempt_detail.html | TC-029 | PENDING |
-| TR-089 | FR-071 | BR-010 | Display submitted responses | attempt_detail.html | TC-028, TC-029 | PENDING |
-| TR-090 | FR-072 | BR-010 | Display reference answers | attempt_detail.html | TC-029 | PENDING |
-| TR-091 | FR-073 | BR-010 | Display evaluation outcomes | attempt_detail.html | TC-029 | PENDING |
-| TR-092 | FR-074 | BR-010 | Display overall score | attempt_detail.html | TC-029 | PENDING |
+| TR-087 | FR-069 | BR-010 | Retrieve attempt details | attempt_detail() | TC-016, TC-029 | PASS |
+| TR-088 | FR-070 | BR-010 | Display assessment questions | attempt_detail.html | TC-029 | PASS |
+| TR-089 | FR-071 | BR-010 | Display submitted responses | attempt_detail.html | TC-028, TC-029 | PASS |
+| TR-090 | FR-072 | BR-010 | Display reference answers | attempt_detail.html | TC-029 | PARTIAL |
+| TR-091 | FR-073 | BR-010 | Display evaluation outcomes | attempt_detail.html | TC-029 | PASS |
+| TR-092 | FR-074 | BR-010 | Display overall score | attempt_detail.html | TC-029 | PASS |
 
 ### 9.10 Dashboard and Analytics
 
 | Trace ID | FR ID | BR ID | Requirement | Technical Component | Test Cases | Verification |
 |---|---|---|---|---|---|---|
-| TR-093 | FR-075 | BR-011 | Total quiz count | teacher_dashboard() | TC-030 | PENDING |
-| TR-094 | FR-076 | BR-011 | Total attempt count | teacher_dashboard() | TC-031 | PENDING |
-| TR-095 | FR-077 | BR-011 | Average percentage | teacher_dashboard() | TC-032 | PENDING |
-| TR-096 | FR-078 | BR-011 | Highest percentage | teacher_dashboard() | TC-033 | PENDING |
-| TR-097 | FR-079 | BR-011 | Lowest percentage | teacher_dashboard() | TC-034 | PENDING |
-| TR-098 | FR-080 | BR-011 | Quiz-specific statistics | teacher_dashboard() | TC-096 | PASS (Local) |
+| TR-093 | FR-075 | BR-011 | Total quiz count | teacher_dashboard() | TC-030 | PASS |
+| TR-094 | FR-076 | BR-011 | Total attempt count | teacher_dashboard() | TC-031 | PASS |
+| TR-095 | FR-077 | BR-011 | Average percentage | teacher_dashboard() | TC-032 | PASS |
+| TR-096 | FR-078 | BR-011 | Highest percentage | teacher_dashboard() | TC-033 | PASS |
+| TR-097 | FR-079 | BR-011 | Lowest percentage | teacher_dashboard() | TC-034 | PASS |
+| TR-098 | FR-080 | BR-011 | Quiz-specific statistics | teacher_dashboard() | TC-096 | PARTIAL |
 | TR-099 | FR-081 | BR-011 | Per-quiz attempt count | teacher_dashboard() | Not defined | PENDING |
 | TR-100 | FR-082 | BR-011 | Visual analytics | dashboard.html | Not defined | PENDING |
 
@@ -303,22 +307,22 @@ classified as successfully tested.
 
 | Trace ID | FR ID | BR ID | Requirement | Technical Component | Test Cases | Verification |
 |---|---|---|---|---|---|---|
-| TR-101 | FR-083 | BR-015 | Light theme | style.css | TC-037 | PENDING |
-| TR-102 | FR-084 | BR-015 | Dark theme | style.css | TC-036 | PENDING |
-| TR-103 | FR-085 | BR-015 | Theme switching | script.js | TC-036, TC-037 | PENDING |
-| TR-104 | FR-086 | BR-015 | Theme persistence | localStorage | TC-038 | PENDING |
+| TR-101 | FR-083 | BR-015 | Light theme | style.css | TC-037 | PASS |
+| TR-102 | FR-084 | BR-015 | Dark theme | style.css | TC-036 | PASS |
+| TR-103 | FR-085 | BR-015 | Theme switching | script.js | TC-036, TC-037 | PASS |
+| TR-104 | FR-086 | BR-015 | Theme persistence | localStorage | TC-038 | PASS |
 | TR-105 | FR-087 | BR-013 | Interaction feedback | script.js, style.css | Not defined | PENDING |
 | TR-106 | FR-088 | BR-014 | Validation feedback | problem(), HTML forms | TC-008–014 | PARTIAL |
 
-### 9.12 Planned Functional Requirements
+### 9.12 Security enhancements and planned functions
 
-| Trace ID | FR ID | BR ID | Requirement | Proposed Component | Test Cases | Implementation |
+| Trace ID | FR ID | BR ID | Requirement | Component | Test Cases | Implementation |
 |---|---|---|---|---|---|---|
 | TR-107 | FR-089 | BR-018 | User registration | User management | Not defined | Planned |
-| TR-108 | FR-090 | BR-018 | Secure authentication | Authentication service | Not defined | Planned |
-| TR-109 | FR-091 | BR-018 | Role-based access | Authorization service | TC-078 | Planned |
+| TR-108 | FR-090 | BR-018 | Secure authentication | app/security.py: shared teacher access | TC-078 | Partially Implemented |
+| TR-109 | FR-091 | BR-018 | Role-based access | app/security.py: shared teacher access | TC-078 | Partially Implemented |
 | TR-110 | FR-092 | BR-018 | Assessment ownership | Ownership validation | Not defined | Planned |
-| TR-111 | FR-093 | BR-018 | Results privacy | Access control | TC-078 | Planned |
+| TR-111 | FR-093 | BR-018 | Results privacy | app/security.py: shared teacher access | TC-078 | Partially Implemented |
 | TR-112 | FR-094 | BR-001 | Quiz editing | Quiz management | Not defined | Planned |
 | TR-113 | FR-095 | BR-008 | Quiz deletion | Quiz management | Not defined | Planned |
 | TR-114 | FR-096 | BR-001 | Assessment duration | Timer module | Not defined | Planned |
@@ -347,7 +351,7 @@ classified as successfully tested.
 | Individual Assessment Reports | 6 |
 | Dashboard and Analytics | 8 |
 | User Interface and Experience | 6 |
-| Planned Functional Requirements | 17 |
+| Security enhancements and planned functions | 17 |
 | **Total** | **105** |
 
 ### 9.14 Implementation Summary
@@ -356,15 +360,16 @@ classified as successfully tested.
 |---|---:|
 | Total Functional Requirements | 105 |
 | Requirements Marked Implemented | 88 |
-| Planned Requirements | 17 |
+| Partially implemented | 3 |
+| Planned | 14 |
 | Requirements Mapped | 105 |
 | Mapping Coverage | 100% |
-| PRD Implementation Percentage | 83.81% |
+| Fully implemented share (88/105, partial excluded) | 83.81% |
 
 ### 9.15 Traceability Limitations
 
 - Mapping coverage does not represent testing coverage.
-- Implementation percentages reflect PRD classifications.
+- The original 88 implemented functions are retained; security changes await PRD reconciliation.
 - Verification statuses remain subject to evidence review.
 - Requirements without dedicated test cases require
   additional test case preparation.
@@ -376,12 +381,11 @@ classified as successfully tested.
 
 ---
 
-
 ## 10. Non-Functional Requirements Traceability Matrix
 
 ### 10.1 Performance Requirements
 
-| Trace ID | NFR ID | Requirement | Target | Test Cases | PRD Status |
+| Trace ID | NFR ID | Requirement | Target | Test Cases | RTM Status |
 |---|---|---|---|---|---|
 | TR-124 | NFR-001 | Homepage response | P95 ≤ 3s | TC-091, TC-099 | Validated (Local) |
 | TR-125 | NFR-002 | Quiz Library response | P95 ≤ 3s | TC-099 | Validated (Local) |
@@ -394,7 +398,7 @@ classified as successfully tested.
 
 ### 10.2 Scalability Requirements
 
-| Trace ID | NFR ID | Requirement | Technical Component | Test Cases | PRD Status |
+| Trace ID | NFR ID | Requirement | Technical Component | Test Cases | RTM Status |
 |---|---|---|---|---|---|
 | TR-132 | NFR-009 | Progressive concurrent workloads | Flask, SQLite | TC-092–094 | Validated (Local) |
 | TR-133 | NFR-010 | 1000 recorded attempts | SQLite | TC-096, TC-097 | Validated (Local) |
@@ -404,71 +408,71 @@ classified as successfully tested.
 
 ### 10.3 Reliability Requirements
 
-| Trace ID | NFR ID | Requirement | Technical Component | Test Cases | PRD Status |
+| Trace ID | NFR ID | Requirement | Technical Component | Test Cases | RTM Status |
 |---|---|---|---|---|---|
 | TR-137 | NFR-014 | Monthly availability ≥ 99% | Hosting infrastructure | Not defined | Pending Validation |
-| TR-138 | NFR-015 | Scoring consistency | Evaluation logic | TC-024–026, TC-056–070 | Pending Validation |
-| TR-139 | NFR-016 | Response integrity | SQLite transactions | TC-028, TC-095 | Pending Validation |
-| TR-140 | NFR-017 | Invalid input handling | validate_fields() | TC-008–017, TC-041–055 | Pending Validation |
+| TR-138 | NFR-015 | Scoring consistency | Evaluation logic | TC-024–026, TC-056–070 | Validated (Scoped) |
+| TR-139 | NFR-016 | Response integrity | SQLite transactions | TC-028, TC-095 | Validated (Scoped) |
+| TR-140 | NFR-017 | Invalid input handling | validate_fields() | TC-008–017, TC-041–055 | Validated (Scoped) |
 | TR-141 | NFR-018 | Database failure handling | Database operations | Not defined | Pending Validation |
 | TR-142 | NFR-019 | Duplicate submission protection | script.js | Not defined | Partially Implemented |
 | TR-143 | NFR-020 | Data recovery | Backup infrastructure | Not defined | Planned |
 
 ### 10.4 Security Requirements
 
-| Trace ID | NFR ID | Requirement | Technical Component | Test Cases | PRD Status |
+| Trace ID | NFR ID | Requirement | Technical Component | Test Cases | RTM Status |
 |---|---|---|---|---|---|
-| TR-144 | NFR-021 | Authentication | Identity management | Not defined | Planned |
-| TR-145 | NFR-022 | Authorisation | Role-based access control | TC-078 | Planned |
+| TR-144 | NFR-021 | Authentication | app/security.py | TC-078 | Partially Implemented |
+| TR-145 | NFR-022 | Authorisation | app/security.py | TC-078 | Partially Implemented |
 | TR-146 | NFR-023 | Password protection | Password hashing | Not defined | Planned |
 | TR-147 | NFR-024 | HTTPS enforcement | Hosting configuration | Not defined | Pending Validation |
 | TR-148 | NFR-025 | Server-side input validation | validate_fields(), routes | TC-008–017, TC-073–077 | Partially Implemented |
-| TR-149 | NFR-026 | Database query security | Parameterised SQL | TC-071 | Pending Validation |
-| TR-150 | NFR-027 | XSS protection | Jinja2 output encoding | TC-072 | Pending Validation |
-| TR-151 | NFR-028 | CSRF protection | Anti-CSRF tokens | TC-079 | Planned |
-| TR-152 | NFR-029 | Session management | Secure session configuration | Not defined | Planned |
-| TR-153 | NFR-030 | Sensitive information protection | Access restrictions | TC-078 | Planned |
+| TR-149 | NFR-026 | Database query security | Parameterised SQL | TC-071 | Validated (Scoped) |
+| TR-150 | NFR-027 | XSS protection | Jinja2 output encoding | TC-072 | Validated (Scoped) |
+| TR-151 | NFR-028 | CSRF protection | Anti-CSRF tokens | TC-079 | Implemented |
+| TR-152 | NFR-029 | Session management | app/security.py | TC-079 (indirect) | Partially Implemented |
+| TR-153 | NFR-030 | Sensitive information protection | app/security.py | TC-078, TC-080 | Partially Implemented |
 | TR-154 | NFR-031 | Error confidentiality | Error handlers | Not defined | Pending Validation |
 | TR-155 | NFR-032 | Audit logging | Security event logging | Not defined | Planned |
 
 ### 10.5 Usability Requirements
 
-| Trace ID | NFR ID | Requirement | Target | Test Cases | PRD Status |
+| Trace ID | NFR ID | Requirement | Target | Test Cases | RTM Status |
 |---|---|---|---|---|---|
 | TR-156 | NFR-033 | Navigation usability | ≥ 90% task completion | Not defined | Pending Validation |
 | TR-157 | NFR-034 | Quiz creation usability | ≥ 95% task completion | Not defined | Pending Validation |
 | TR-158 | NFR-035 | User satisfaction | ≥ 4/5 | Not defined | Pending Validation |
 | TR-159 | NFR-036 | Interface consistency | Consistent visual conventions | Not defined | Pending Validation |
-| TR-160 | NFR-037 | Validation feedback | Clear error messages | TC-008–014 | Pending Validation |
-| TR-161 | NFR-038 | Theme readability | Readable light and dark themes | TC-036, TC-037 | Pending Validation |
+| TR-160 | NFR-037 | Validation feedback | Clear error messages | TC-008–014 | Partial Evidence |
+| TR-161 | NFR-038 | Theme readability | Readable light and dark themes | TC-036, TC-037 | Partial Evidence |
 | TR-162 | NFR-039 | Participation usability | ≥ 90% task completion | Not defined | Pending Validation |
 
 ### 10.6 Compatibility Requirements
 
-| Trace ID | NFR ID | Requirement | Target Environment | Test Cases | PRD Status |
+| Trace ID | NFR ID | Requirement | Target Environment | Test Cases | RTM Status |
 |---|---|---|---|---|---|
-| TR-163 | NFR-040 | Chrome compatibility | Latest stable Chrome | TC-081 | Pending Validation |
-| TR-164 | NFR-041 | Edge compatibility | Latest stable Edge | TC-082 | Pending Validation |
-| TR-165 | NFR-042 | Firefox compatibility | Latest stable Firefox | TC-083 | Pending Validation |
-| TR-166 | NFR-043 | Safari compatibility | Latest stable Safari | TC-084 | Pending Validation |
-| TR-167 | NFR-044 | Mobile compatibility | 360px and 390px | TC-085, TC-086 | Pending Validation |
-| TR-168 | NFR-045 | Tablet compatibility | 768px | TC-087 | Pending Validation |
-| TR-169 | NFR-046 | Desktop compatibility | 1366px and 1920px | TC-088 | Pending Validation |
+| TR-163 | NFR-040 | Chrome compatibility | Latest stable Chrome | TC-081 | Partial Evidence |
+| TR-164 | NFR-041 | Edge compatibility | Latest stable Edge | TC-082 | Validated (Scoped) |
+| TR-165 | NFR-042 | Firefox compatibility | Latest stable Firefox | TC-083 | Validated (Scoped) |
+| TR-166 | NFR-043 | Safari compatibility | Latest stable Safari | TC-084 | Partial Evidence |
+| TR-167 | NFR-044 | Mobile compatibility | 360px and 390px | TC-085, TC-086 | Partial Evidence |
+| TR-168 | NFR-045 | Tablet compatibility | 768px | TC-087 | Partial Evidence |
+| TR-169 | NFR-046 | Desktop compatibility | 1366px and 1920px | TC-088 | Partial Evidence |
 
 ### 10.7 Accessibility Requirements
 
-| Trace ID | NFR ID | Requirement | Target | Test Cases | PRD Status |
+| Trace ID | NFR ID | Requirement | Target | Test Cases | RTM Status |
 |---|---|---|---|---|---|
-| TR-170 | NFR-047 | Keyboard navigation | Mouse-independent workflows | TC-090 | Pending Validation |
+| TR-170 | NFR-047 | Keyboard navigation | Mouse-independent workflows | TC-090 | Validated (Scoped) |
 | TR-171 | NFR-048 | Text contrast | WCAG 2.2 AA | Not defined | Pending Validation |
 | TR-172 | NFR-049 | Form accessibility | Associated labels | Not defined | Pending Validation |
-| TR-173 | NFR-050 | Focus visibility | Visible keyboard focus | TC-090 | Pending Validation |
+| TR-173 | NFR-050 | Focus visibility | Visible keyboard focus | TC-090 | Partial Evidence |
 | TR-174 | NFR-051 | Screen reader support | Accessible names and structure | Not defined | Pending Validation |
-| TR-175 | NFR-052 | Text resizing | 200% text zoom | TC-089 | Pending Validation |
+| TR-175 | NFR-052 | Text resizing | 200% text zoom | TC-089 | Validated (Scoped) |
 
 ### 10.8 Maintainability Requirements
 
-| Trace ID | NFR ID | Requirement | Evidence or Component | PRD Status |
+| Trace ID | NFR ID | Requirement | Evidence or Component | RTM Status |
 |---|---|---|---|---|
 | TR-176 | NFR-053 | Source code management | Git repository and commit history | Implemented |
 | TR-177 | NFR-054 | Remote repository | GitHub repository | Implemented |
@@ -476,24 +480,24 @@ classified as successfully tested.
 | TR-179 | NFR-056 | Automated testing | app/tests/test_app.py | Implemented |
 | TR-180 | NFR-057 | Continuous integration | .github/workflows/ci.yml | Implemented |
 | TR-181 | NFR-058 | Application documentation | docs/ | Implemented |
-| TR-182 | NFR-059 | Requirement traceability | docs/RTM.md — Draft in progress | Planned |
+| TR-182 | NFR-059 | Requirement traceability | docs/RTM.md — review pending | Implemented |
 | TR-183 | NFR-060 | Documented code review | Review and approval process | Planned |
 
 ### 10.9 Data Management Requirements
 
-| Trace ID | NFR ID | Requirement | Technical Component | Test Cases | PRD Status |
+| Trace ID | NFR ID | Requirement | Technical Component | Test Cases | RTM Status |
 |---|---|---|---|---|---|
-| TR-184 | NFR-061 | Data integrity | SQLite relationships | TC-028, TC-100 | Pending Validation |
+| TR-184 | NFR-061 | Data integrity | SQLite relationships | TC-028, TC-100 | Partial Evidence |
 | TR-185 | NFR-062 | Data persistence | Persistent cloud database | Not defined | Planned |
 | TR-186 | NFR-063 | Scheduled backups | Backup scheduler | Not defined | Planned |
 | TR-187 | NFR-064 | Data restoration | Recovery procedures | Not defined | Planned |
 | TR-188 | NFR-065 | Data retention | Retention and deletion policy | Not defined | Planned |
 | TR-189 | NFR-066 | Data minimisation | Data collection review | Not defined | Pending Validation |
-| TR-190 | NFR-067 | Timestamp consistency | SQLite UTC and IST conversion | TC-035 | Pending Validation |
+| TR-190 | NFR-067 | Timestamp consistency | SQLite UTC and IST conversion | TC-035 | Validated (Scoped) |
 
 ### 10.10 Deployment and Operational Requirements
 
-| Trace ID | NFR ID | Requirement | Evidence or Component | PRD Status |
+| Trace ID | NFR ID | Requirement | Evidence or Component | RTM Status |
 |---|---|---|---|---|
 | TR-191 | NFR-068 | Cloud deployment | Render hosted prototype | Implemented |
 | TR-192 | NFR-069 | Deployment automation | Render deployment configuration | Implemented |
@@ -524,11 +528,14 @@ classified as successfully tested.
 
 | Status | Count |
 |---|---:|
-| Implemented | 9 |
-| Partially Implemented | 3 |
-| Pending Validation | 33 |
 | Validated (Local) | 10 |
-| Planned | 20 |
+| Pending Validation | 14 |
+| Planned | 14 |
+| Validated (Scoped) | 10 |
+| Partially Implemented | 7 |
+| Implemented | 11 |
+| Partial Evidence | 9 |
+
 | **Total** | **75** |
 
 ### 10.13 Non-Functional Traceability Observations
@@ -539,11 +546,11 @@ classified as successfully tested.
   complete verification of the specified target.
 - Some requirements require dedicated additional tests.
 - Selected performance and scalability targets passed local testing; production capacity remains unverified.
-- Security enhancements require implementation and testing.
+- TC-071 and TC-072 cover specific inputs only. Teacher authentication and POST token checks do not constitute a full security audit.
 - Accessibility compliance has not been established.
 - Infrastructure evidence requires operational review.
 - Planned technical components are proposed solutions.
-- NFR-059 is currently being addressed through this RTM.
+- NFR-059 has a draft matrix; approval remains pending.
 - Mapping coverage does not establish operational readiness.
 
 ---
@@ -573,23 +580,24 @@ classified as successfully tested.
 | Metric | Value |
 |---|---|
 | Documented Test Case Entries | 100 |
-| Distinct Automated Tests Executed | 19 |
-| Automated Tests Passed | 19 |
-| Automated Tests Failed | 0 |
-| Automated Test Pass Rate | 100% |
-| Code Coverage | Not Measured |
-| Performance Validation | Completed (Local Test Scope) |
-| Performance Test Cases Passed | 10/10 |
-| Maximum Concurrent Users Tested | 50 |
-| Concurrent Submission Success Rate | 100% |
-| Student Records Verified | 1,000 |
-| Data Accuracy Validation | PASS (Local) |
-| Test Case Entries Covered | 30/100 |
-| Test Case Evidence Coverage | 30% |
-| Remaining Test Cases | 70 |
-| Security Validation | Pending |
-| Compatibility Validation | Pending |
-| Accessibility Validation | Pending |
+| Latest reported unit suite | 22 passed, 0 failed (earlier suite: 19) |
+| PASS | 88 |
+| PASS (Local) | 10 |
+| PARTIAL | 2: TC-080 and TC-081 |
+| FAIL / NOT EXECUTED | 0 / 0 |
+| Code coverage | Not measured |
+
+### Evidence and limits
+
+The counts above reflect the reported inventory in [test-cases.md](test-cases.md), not a fresh run. Unit tests overlap with the inventory and are not added to it. The extended retest reported 53 passes, 4 partial and 13 manual cases before follow-up checks.
+
+**Security.** Teacher credentials protect creation, dashboard, results and attempt details. Students can submit without a teacher account. TC-078 and TC-079 passed after the access and CSRF fixes. TC-080 remains partial: theory source was checked, but MCQ answer exposure still needs review. The shared teacher password does not provide per-user ownership.
+
+**Compatibility.** Edge and Firefox workflows passed in tested environments. Safari evidence is from iPhone only. Android, iPhone, tablet, desktop, keyboard and 200% zoom checks do not certify exact viewport sizes or accessibility compliance. TC-081 remains partial because the desktop Chrome private login prompt disappeared before entry.
+
+**Performance.** Before the security changes, local bursts of 10, 25 and 50 submissions completed 85/85 requests with P95 times of 0.243, 0.591 and 1.197 seconds respectively. A separate 1,000-attempt dataset contained 5,000 answers, not 1,000 concurrent users. The single-quiz dataset cannot establish correct grouping across quizzes (FR-080). Creation GET timing does not verify POST processing. Repeat the benchmarks with authentication and CSRF before applying them to the current build.
+
+**Hosting.** Render returned temporary 429 and 502 responses. Access resumed, but previously visible records were missing. The cause remains unconfirmed. SQLite on ephemeral storage cannot guarantee retention across restarts or deployments. A local backup does not establish live recovery.
 
 ### 11.4 Coverage Calculation
 
@@ -612,10 +620,10 @@ test coverage or production readiness.
 |---|---|---|---|
 | GAP-001 | Local concurrency verified up to 50 users; maximum capacity unknown | High | Partially Resolved |
 | GAP-002 | Persistent cloud storage unavailable | High | Open |
-| GAP-003 | Authentication unavailable | High | Open |
+| GAP-003 | Shared teacher password only; individual accounts absent | High | Partially Resolved |
 | GAP-004 | Role-based access control unavailable | High | Open |
-| GAP-005 | CSRF protection unavailable | High | Open |
-| GAP-006 | Database backup process unavailable | High | Open |
+| GAP-005 | POST token checks implemented; TC-079 passed | High | Resolved within tested scope |
+| GAP-006 | Scheduled live backups unavailable | High | Open |
 | GAP-007 | Recovery procedures unverified | High | Open |
 | GAP-008 | Selected local benchmarks verified; remaining benchmarks pending | High | Partially Resolved |
 | GAP-009 | Cross-browser testing incomplete | Medium | Open |
@@ -637,9 +645,9 @@ test coverage or production readiness.
 | CA-002 | Introduce persistent database storage | GAP-002 |
 | CA-003 | Implement secure identity management | GAP-003 |
 | CA-004 | Implement server-side authorisation | GAP-004 |
-| CA-005 | Introduce CSRF protection | GAP-005 |
+| CA-005 | Retain CSRF regression checks on all POST forms | GAP-005 |
 | CA-006 | Establish backup and restoration procedures | GAP-006, GAP-007 |
-| CA-007 | Execute browser compatibility tests | GAP-009 |
+| CA-007 | Retest Chrome private login and desktop Safari | GAP-009 |
 | CA-008 | Conduct accessibility assessment | GAP-010 |
 | CA-009 | Expand automated test coverage | GAP-011, GAP-014 |
 | CA-010 | Implement submission idempotency | GAP-012 |
@@ -673,6 +681,7 @@ test coverage or production readiness.
 | CHG-002 | Local performance and concurrency validation | Completed |
 | CHG-003 | Dashboard and response accuracy verification | Completed |
 | CHG-004 | Performance-related traceability updates | Draft Updated |
+| CHG-005 | Reconciled security, test outcomes and hosting limitations | Pending review |
 
 ## 14. Traceability Maintenance
 

@@ -14,10 +14,12 @@
 | Project Name | Evalora |
 | Project Title | Online Quiz Platform |
 | Document Type | Business Requirements Document |
-| Version | 1.0 |
+| Version | 1.1 |
 | Document Status | Draft – Pending Review |
 | Author | Prajit D. Sukumar |
 | Created Date | 23 December 2026 |
+| Last revised | 24 December 2026 |
+| Deployment reference | `aac7493` (evidence spans builds) |
 | Project Duration | 1 Week |
 | Development Methodology | Agile-inspired Iterative Development |
 | Deployment Approach | DevOps Practices |
@@ -28,6 +30,7 @@
 | Version | Date | Author | Description | Status |
 |---------|------|--------|-------------|--------|
 | 1.0 | 23 December 2026 | Prajit D. Sukumar | Initial documentation of business requirements for the developed prototype | Draft |
+| 1.1 | 24 December 2026 | Prajit D. Sukumar | Updated access controls, deployment risks and validation evidence | Pending review |
 
 ### 1.2 Document Purpose
 
@@ -130,6 +133,8 @@ matching rather than semantic understanding. The current version
 does not implement authenticated user roles, guaranteed persistent
 cloud storage or verified large-scale concurrent user support.
 
+Use fictional data only. Render’s free service stores the SQLite file on temporary storage. Restarts and deployments can erase quizzes and attempts. Keep a separate copy of demonstration questions and recreate the quiz if needed.
+
 These limitations must be addressed before production use with
 real student information.
 
@@ -171,7 +176,7 @@ A typical manual assessment process involves the following steps:
 
 Evalora provides a digital alternative through the following workflow:
 
-1. Educator creates an online quiz.
+1. Educator signs in and creates an online quiz.
 2. Educator defines questions and evaluation criteria.
 3. The quiz becomes available in the Quiz Library.
 4. Students access and attempt the quiz.
@@ -304,9 +309,9 @@ development, evaluation, operation or usage of Evalora.
 The stakeholder roles represent intended business
 responsibilities and potential usage scenarios.
 
-The current prototype does not enforce separate user
-permissions through authentication or role-based access
-control.
+The teacher signs in with a shared credential. Students can attempt quizzes without signing in. A submitted name does not verify identity, and teachers cannot restrict records to their own quizzes.
+
+
 
 Stakeholder expectations are subject to further validation
 and review.
@@ -340,13 +345,15 @@ prototype:
 - Light and dark mode support.
 - Web-based application deployment.
 - Automated testing and continuous integration.
+- Shared teacher authentication for quiz creation, dashboard, results and individual reports.
+- Cross-site request forgery (CSRF) checks on form submissions.
 
 ### 7.2 Out-of-Scope Features
 
 The following capabilities are excluded from the current
 prototype and may be considered for future development:
 
-- User registration and authentication.
+- Individual accounts, registration and student authentication.
 - Role-based access control.
 - Artificial intelligence-based semantic evaluation.
 - Automated plagiarism detection.
@@ -436,7 +443,7 @@ to support documentation, validation and traceability.
 | BR-015 | Support light and dark display preferences | Low | Implemented |
 | BR-016 | Support simultaneous assessment participation | High | Validated (Local) |
 | BR-017 | Provide durable cloud-based assessment storage | High | Future Enhancement |
-| BR-018 | Protect assessment information through access control | High | Future Enhancement |
+| BR-018 | Protect assessment information through access control | High | Partially Implemented |
 
 ### 8.3 Business Requirement Traceability
 
@@ -456,7 +463,8 @@ to support documentation, validation and traceability.
 | Status | Description |
 |--------|-------------|
 | Implemented | Capability exists in the current prototype |
-| Validated (Local) | Successfully tested with up to 50 concurrent users locally. Production capacity remains unverified. |
+| Validated (Local) | Submission bursts passed locally before security changes. Hosted capacity remains unverified. |
+| Partially Implemented | Shared teacher access exists without individual permissions. |
 | Future Enhancement | Capability proposed for a subsequent release |
 | Planned | Activity identified but not yet completed |
 
@@ -509,7 +517,7 @@ evaluation policies governing the operation of Evalora.
 
 Keyword Match Percentage =
 
-(Number of Matched Keywords / Total Configured Keywords) × 100
+(Distinct configured keywords matched / Total distinct configured keywords) × 100
 
 | Keyword Match | Assessment Decision |
 |---------------|---------------------|
@@ -564,8 +572,8 @@ conceptual understanding or factual accuracy.
 | CON-005 | Evaluation Method | Rule-based keyword matching |
 | CON-006 | Database | SQLite-based local database storage |
 | CON-007 | Hosting | Free-tier cloud hosting limitations |
-| CON-008 | Authentication | No authenticated user accounts |
-| CON-009 | Scalability | Concurrent user capacity not yet established |
+| CON-008 | Authentication | Shared teacher credential; no individual accounts |
+| CON-009 | Scalability | Local bursts tested up to 50 submissions; maximum capacity unknown |
 | CON-010 | Data Persistence | Cloud database records may be lost during service lifecycle events |
 | CON-011 | Privacy | Fictional assessment data only |
 | CON-012 | Availability | Free hosting may introduce cold-start delays |
@@ -598,9 +606,9 @@ assessments and are subject to stakeholder review.
 | Risk ID | Risk Description | Impact | Likelihood | Proposed Mitigation |
 |---------|------------------|--------|------------|---------------------|
 | R-001 | Loss of stored assessment data | High | High | Implement persistent database storage and backups |
-| R-002 | Unauthorized access to assessment results | High | High | Introduce authentication and role-based access control |
+| R-002 | Unauthorized access to assessment results | High | High | Protect the shared credential and introduce individual accounts and record-level permissions |
 | R-003 | Incorrect theoretical evaluation | High | Medium | Implement teacher review and improved evaluation methods |
-| R-004 | Application slowdown under concurrent usage | High | Medium | Conduct load testing and optimize infrastructure |
+| R-004 | Application slowdown under concurrent usage | High | Medium | Repeat load tests with security enabled and assess sustained usage |
 | R-005 | Cloud hosting downtime | Medium | Medium | Introduce availability monitoring |
 | R-006 | Invalid assessment inputs | Medium | Medium | Maintain server-side input validation |
 | R-007 | Incorrect keyword configuration | Medium | Medium | Introduce keyword validation and educator guidance |
@@ -691,6 +699,18 @@ evidence, including:
 Successful prototype development does not constitute
 production readiness or formal stakeholder acceptance.
 
+### 12.5 Reported evidence as of 24 December 2026
+
+| Area | Evidence | Remaining limitation |
+|---|---|---|
+| Functional coverage | The [test register](test-cases.md) records 88 passes, 10 local passes and 2 partial checks. | TC-080 needs an MCQ answer exposure check. TC-081 needs a Chrome private-window sign-in retest. |
+| Regression testing | The latest reported unit run passed 22 of 22 tests. GitHub Actions passed for the merged changes. | Unit tests overlap with the register and do not increase its total. |
+| Deployment | An Android submission and its report were checked across devices on Render. | The service later returned HTTP 502 and 429. Access resumed, but earlier records were no longer visible. The cause remains unconfirmed. |
+| Simultaneous submissions | All 85 requests succeeded across local bursts of 10, 25 and 50. In the largest burst, the 95th percentile response time was 1.197 seconds. | These [local tests](performance-testing.md) preceded authentication and CSRF changes. They do not establish sustained or hosted capacity. |
+| Record volume | Local reporting checks used 1,000 attempts with 5,000 answer records. | This measures stored volume, not 1,000 concurrent users or durable storage. |
+
+The [traceability matrix](RTM.md) maps requirements to evidence. Before using real records, verify recovery after redeployment, test access boundaries with separate accounts and repeat load testing on the secured build. Stakeholder approval remains pending.
+
 ---
 
 ## 13. Future Enhancements
@@ -703,7 +723,7 @@ requirements and available resources.
 
 | Enhancement ID | Feature | Priority |
 |----------------|---------|----------|
-| FE-001 | User registration and authentication | High |
+| FE-001 | Individual account registration and authentication | High |
 | FE-002 | Role-based access control | High |
 | FE-003 | Persistent cloud database integration | High |
 | FE-004 | Database backup and recovery | High |
@@ -728,8 +748,8 @@ requirements and available resources.
 
 #### Phase 1 — Security and Data Reliability
 
-- Authentication.
-- Authorization.
+- Individual teacher and student accounts.
+- Role and quiz ownership permissions.
 - Persistent database storage.
 - Data privacy improvements.
 - Backup and recovery mechanisms.
@@ -781,7 +801,7 @@ and expected outcomes of Evalora.
 
 | Role | Name | Status | Approval Date |
 |------|------|--------|---------------|
-| Prepared By | Prajit D. Sukumar | Draft Prepared | 23 December 2026 |
+| Prepared By | Prajit D. Sukumar | Revised draft | 24 December 2026 |
 | Project Reviewer | Pending Confirmation | Pending Review | Pending |
 | Approving Authority | Pending Confirmation | Pending Approval | Pending |
 
@@ -805,7 +825,7 @@ The revision process should include:
 | Attribute | Details |
 |-----------|---------|
 | Document Owner | Prajit D. Sukumar |
-| Document Version | 1.0 |
+| Document Version | 1.1 |
 | Document Status | Draft – Pending Review |
 | Project | Evalora — Online Quiz Platform |
 
