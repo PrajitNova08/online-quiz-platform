@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
-{% block title %}Teacher Dashboard | Evalora{% endblock %}
+{% block title %}Teacher Dashboard | lessyouknow{% endblock %}
 {% block extra_css %}
 <style>
 .dash{width:min(92%,1160px);margin:48px auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 .dash header,.dash .tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .dash h1{font-size:clamp(30px,4vw,46px);margin-bottom:7px}.dash h2{font-size:21px;margin-bottom:8px}.dash p{font-size:14px}.dash svg{width:19px;height:19px}
-.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.metrics article{padding:20px;border-radius:22px}.metrics strong{display:block;font:700 29px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px}.metrics span{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;margin-bottom:14px;background:var(--tint);color:#282448}
-.dash section{padding:clamp(16px,3vw,32px);min-width:0}.plot{position:relative;margin-top:18px;max-height:440px;overflow:auto}.dash .scroll{overflow:auto;margin-top:16px}.dash table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.dash :is(th,td){padding:16px 12px;text-align:right;border-bottom:1px solid #8585ad38;white-space:nowrap}.dash th{color:var(--text-secondary);font-size:13px}.dash :is(th,td):first-child{text-align:left;white-space:normal;min-width:160px;overflow-wrap:anywhere}.dash tbody tr:hover{background:#9586ff12}.dash td:first-child{font-weight:600}.dash .tools select{width:auto;font-size:14px;padding:9px 14px}.dash .tools label{margin:0}.dash .back{justify-self:start;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.metrics article{padding:20px;border-radius:22px}.metrics strong{display:block;font:700 29px/1.4 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px}.metrics span{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;margin-bottom:14px;background:var(--tint);color:#28282a}
+.dash section{padding:clamp(16px,3vw,32px);min-width:0}.plot{position:relative;margin-top:18px;max-height:440px;overflow:auto}.dash .scroll{overflow:auto;margin-top:16px}.dash table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.dash :is(th,td){padding:16px 12px;text-align:right;border-bottom:1px solid #8585ad38;white-space:nowrap}.dash th{color:var(--text-secondary);font-size:13px}.dash :is(th,td):first-child{text-align:left;white-space:normal;min-width:160px;overflow-wrap:anywhere}.dash tbody tr:hover{background:#88888812}.dash td:first-child{font-weight:600}.dash .tools select{width:auto;font-size:14px;padding:9px 14px}.dash .tools label{margin:0}.dash .back{justify-self:start;font-size:14px}
 @media(max-width:950px){.metrics{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.metrics{grid-template-columns:repeat(2,1fr);gap:10px}.metrics article{padding:14px}.metrics article:last-child{grid-column:1/-1}.dash{margin:28px auto}.dash .tools{justify-content:flex-start}.metrics strong{font-size:24px}}
-.metrics article span.metric-1{--tint:#e3dbff}
-.metrics article span.metric-2{--tint:#cceaff}
-.metrics article span.metric-3{--tint:#ffdbee}
+.metrics article span.metric-1{--tint:#e3e3e3}
+.metrics article span.metric-2{--tint:#e6e6e6}
+.metrics article span.metric-3{--tint:#dddddd}
 .metrics article span.metric-4{--tint:#c3f4df}
 .metrics article span.metric-5{--tint:#ffe5bf}
 </style>
@@ -23,7 +23,7 @@
 <header><div><h1>Teacher Dashboard</h1><p>Compare quiz scores and see how many attempts students submitted.</p></div>
 <div class="tools"><a class="btn btn-secondary" href="{{ url_for('view_results') }}">View Results</a><a class="btn btn-primary" href="{{ url_for('create') }}"><i data-lucide="plus"></i>Create Quiz</a></div></header>
 <div class="metrics">
-{% for label,value,icon,tint in [('Total Quizzes',total_quizzes,'layers','#e3dbff'),('Student Attempts',n,'clipboard-list','#cceaff'),('Average Score',pct(stats.average_percentage,n),'chart-column','#ffdbee'),('Highest Score',pct(stats.highest_percentage,n),'trending-up','#c3f4df'),('Lowest Score',pct(stats.lowest_percentage,n),'trending-down','#ffe5bf')] %}
+{% for label,value,icon,tint in [('Total Quizzes',total_quizzes,'layers','#e3e3e3'),('Student Attempts',n,'clipboard-list','#e6e6e6'),('Average Score',pct(stats.average_percentage,n),'chart-column','#dddddd'),('Highest Score',pct(stats.highest_percentage,n),'trending-up','#c3f4df'),('Lowest Score',pct(stats.lowest_percentage,n),'trending-down','#ffe5bf')] %}
 <article class="glass"><span class="metric-{{ loop.index }}" aria-hidden="true"><i data-lucide="{{ icon }}"></i></span><p>{{ label }}</p><strong>{{ value }}</strong></article>
 {% endfor %}</div>
 <section class="glass"><header><div><h2>Quiz comparison</h2><p id="chart-note">Average scores include only quizzes with submitted attempts.</p></div>
@@ -51,7 +51,7 @@ const frame=get('frame');frame.hidden=!data.length;get('fallback').hidden=!!data
 if(!data.length){get('fallback').textContent='No scores yet. Switch to Attempts to see all quizzes.';return;}
 frame.style.height=Math.max(155,data.length*48+45)+'px';
 const color=getComputedStyle(document.body).getPropertyValue('--text-secondary').trim();
-chart=new Chart(get('comparison'),{type:'bar',data:{labels:data.map(r=>r.name.length>20?r.name.slice(0,18)+'…':r.name),datasets:[{label:scores?'Average score':'Attempts',data:data.map(r=>scores?r.score:r.count),backgroundColor:scores?'#8965ed':'#459ce3',borderRadius:8,maxBarThickness:26}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>data[items[0].dataIndex].name,label:item=>item.formattedValue+(scores?'%':' attempts')}}},scales:{x:{beginAtZero:true,max:scores?100:undefined,suggestedMax:scores?100:1,grid:{color:'#8888aa30'},ticks:{color,precision:0,callback:v=>v+(scores?'%':'')}},y:{grid:{display:false},ticks:{color,autoSkip:false}}}}});
+chart=new Chart(get('comparison'),{type:'bar',data:{labels:data.map(r=>r.name.length>20?r.name.slice(0,18)+'…':r.name),datasets:[{label:scores?'Average score':'Attempts',data:data.map(r=>scores?r.score:r.count),backgroundColor:scores?'#777777':'#a0a0a0',borderRadius:8,maxBarThickness:26}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>data[items[0].dataIndex].name,label:item=>item.formattedValue+(scores?'%':' attempts')}}},scales:{x:{beginAtZero:true,max:scores?100:undefined,suggestedMax:scores?100:1,grid:{color:'#8888aa30'},ticks:{color,precision:0,callback:v=>v+(scores?'%':'')}},y:{grid:{display:false},ticks:{color,autoSkip:false}}}}});
 }
 mode.addEventListener('change',draw);new MutationObserver(draw).observe(document.body,{attributes:true,attributeFilter:['class']});draw();
 });

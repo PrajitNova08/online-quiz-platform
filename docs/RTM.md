@@ -1,15 +1,15 @@
 # Requirements Traceability Matrix (RTM)
 
-# Evalora — Online Quiz Platform
+# lessyouknow — Online Quiz Platform
 
-**Create. Assess. Improve.**
+**find out how much.**
 
 ## 1. Document Control
 
 | Field | Details |
 |---|---|
 | Document ID | EVALORA-RTM-001 |
-| Project Name | Evalora |
+| Project Name | lessyouknow |
 | Document Type | Requirements Traceability Matrix |
 | Version | 1.1 |
 | Revised | 24 December 2026 |
@@ -725,7 +725,7 @@ The RTM should be updated whenever:
 
 ## 17. Conclusion
 
-The Evalora Requirements Traceability Matrix establishes
+The lessyouknow Requirements Traceability Matrix establishes
 a structured relationship between business requirements,
 functional requirements, non-functional requirements,
 technical components and available test cases.

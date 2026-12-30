@@ -1,14 +1,16 @@
 {% extends 'base.html' %}
-{% block title %}Evalora | Online Quiz Platform{% endblock %}
+{% block title %}lessyouknow | Online Quiz Platform{% endblock %}
 {% block extra_css %}
 <style>
 .intro {text-align:center;padding:clamp(48px,7vw,96px) 0 44px}
 .intro h1 {line-height:1.09;letter-spacing:-.055em;font-size:clamp(1.85rem,6vw,5.4rem);margin:20px auto}
 .intro p {max-width:540px;margin:auto;font-size:clamp(1rem,1.6vw,1.18rem)}
-.intro .badge {padding:7px 16px}
+.intro-label {font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--text-secondary)}
+.intro h1 {font-size:clamp(2.8rem,10vw,7.7rem);letter-spacing:-.085em;font-weight:800;overflow-wrap:anywhere}
+.intro p.intro-tagline {font-size:clamp(1.25rem,3vw,2rem);font-weight:600;letter-spacing:-.04em;color:var(--text-primary);margin-bottom:16px}
 .actions {display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:28px auto 0}
 .actions svg,.intro svg {width:18px;height:18px}
-.preview {max-width:900px;margin:auto;padding:clamp(16px,3vw,34px);box-shadow:0 26px 68px #4936ac20,inset 0 1px 1px #ffffff80}
+.preview {max-width:900px;margin:auto;padding:clamp(16px,3vw,34px);box-shadow:0 26px 68px #00000012,inset 0 1px 1px #ffffff80}
 .preview header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}
 .preview h2 {font-size:1.25rem}
 .metrics,.shortcuts {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -16,12 +18,12 @@
 .metrics strong {display:block;font-size:1.85rem;letter-spacing:-.04em}
 .metrics span {font-size:.88rem;color:var(--text-secondary)}
 .plot {display:flex;gap:12px;align-items:end;height:108px;margin:14px 0;background:repeating-linear-gradient(to top,#8384a722 0 1px,transparent 1px 27px)}
-.plot i {flex:1;height:var(--height);background:linear-gradient(#a18aff,#7854e5);border-radius:10px 10px 0 0}
-.plot i:nth-child(even){background:linear-gradient(#85d6ff,#6493ed)}
+.plot i {flex:1;height:var(--height);background:linear-gradient(#737373,#353535);border-radius:10px 10px 0 0}
+.plot i:nth-child(even){background:linear-gradient(#b0b0b0,#777777)}
 .preview small {color:var(--text-secondary)}
 .shortcuts {margin:36px auto 60px;max-width:1000px}
-.shortcuts svg {color:#7952ef;margin-bottom:16px}
-.dark-mode .shortcuts svg {color:#baaaff}
+.shortcuts svg {color:#303030;margin-bottom:16px}
+.dark-mode .shortcuts svg {color:#d6d6d6}
 .shortcuts h2 {font-size:1.18rem;margin-bottom:10px}
 .shortcuts p {font-size:.94rem}
 @media(max-width:700px){.shortcuts,.metrics{grid-template-columns:1fr}.metrics div{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}.metrics strong{font-size:1.3rem}.plot{gap:6px}}
@@ -37,9 +39,10 @@
 {% block content %}
 <div class="container">
   <section class="intro fade-up">
-    <span class="badge glass"><i data-lucide="sparkles"></i> Online Quiz Platform</span>
-    <h1>Create Tests.<br>Assess Learners.<br><span class="gradient-text">Drive Improvement.</span></h1>
-    <p>Build a quiz with multiple-choice and written questions. Get instant scores and see which answers need another look.</p>
+    <span class="intro-label">Online Quiz Platform</span>
+    <h1>lessyouknow<span class="brand-dot">.</span></h1>
+    <p class="intro-tagline">find out how much.</p>
+    <p>Create quizzes, import questions, assign unique question sets and get instant results.</p>
     <div class="actions">
       <a class="btn btn-primary" href="{{ url_for('create') }}">Create a Quiz <i data-lucide="arrow-right"></i></a>
       <a class="btn btn-secondary" href="{{ url_for('quiz') }}"><i data-lucide="play"></i> Take a Quiz</a>

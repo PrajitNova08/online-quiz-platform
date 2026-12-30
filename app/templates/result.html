@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Quiz Results | Evalora{% endblock %}
+{% block title %}Quiz Results | lessyouknow{% endblock %}
 {% block extra_css %}
 <style>
 .er{max-width:740px;margin:clamp(24px,5vw,64px) auto;text-align:center;padding:clamp(20px,5vw,52px);border-radius:32px;overflow-wrap:anywhere;color:var(--text-primary)}
@@ -15,9 +15,9 @@
 <div class="er-kicker">{% if perfect %}<span class="er-stars" aria-hidden="true">✦ ✧</span>{% endif %}Quiz Completed!{% if perfect %}<span class="er-stars" aria-hidden="true">✧ ✦</span>{% endif %}</div>
 <h1 id="er-title">{% if perfect %}Excellent work{% elif not total %}Quiz submitted{% elif pct >= 75 %}Well done{% else %}Keep practising{% endif %}{% if student_name %}, {{ student_name }}{% endif %}!</h1>
 <p>{% if not total %}There were no questions to grade.{% elif perfect %}You got every question right.{% elif score == 0 %}Review the topic{% if not allocated %} and try again when you’re ready{% endif %}.{% else %}You missed {{ total-score }} {{ 'question' if total-score == 1 else 'questions' }}. {% if not allocated %}Try again to improve your score.{% endif %}{% endif %}</p>
-<div class="er-ring"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="8"><defs><linearGradient id="erGrad" x2="100%" y2="100%"><stop stop-color="#6456ed"/><stop offset="1" stop-color="#c381ed"/></linearGradient></defs><circle cx="60" cy="60" r="53" stroke="currentColor" opacity=".09"/>{% if score and total %}<circle class="er-arc" cx="60" cy="60" r="53" pathLength="100" stroke="url(#erGrad)" stroke-linecap="round" stroke-dasharray="{{ pct }} 100"/>{% endif %}</svg>
+<div class="er-ring"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="8"><defs><linearGradient id="erGrad" x2="100%" y2="100%"><stop stop-color="#888888"/><stop offset="1" stop-color="#bbbbbb"/></linearGradient></defs><circle cx="60" cy="60" r="53" stroke="currentColor" opacity=".09"/>{% if score and total %}<circle class="er-arc" cx="60" cy="60" r="53" pathLength="100" stroke="url(#erGrad)" stroke-linecap="round" stroke-dasharray="{{ pct }} 100"/>{% endif %}</svg>
 <div><strong>{{ '%g'|format(pct) ~ '%' if total else '—' }}</strong><small>Your Score: {{ score }}/{{ total }}</small></div></div>
-<div class="er-grid"><div style="--tone:#2ab68b"><b>{{ score }}</b>Correct</div><div style="--tone:#ef7181"><b>{{ total-score }}</b>Incorrect</div><div style="--tone:#8875fa"><b>{{ total }}</b>Total</div></div>
+<div class="er-grid"><div style="--tone:#2ab68b"><b>{{ score }}</b>Correct</div><div style="--tone:#ef7181"><b>{{ total-score }}</b>Incorrect</div><div style="--tone:#888888"><b>{{ total }}</b>Total</div></div>
 {% if quiz_id %}<p>Your response has been recorded successfully.</p>{% endif %}
 <div class="er-actions">{% if not allocated %}<a class="btn btn-primary" href="{% if quiz_id %}/take/{{ quiz_id }}{% else %}/quiz{% endif %}">Retry Quiz</a>{% endif %}<a class="btn btn-secondary" href="/quizzes">Explore Quizzes</a></div>
 <a class="er-home" href="/">Back to Homepage</a>

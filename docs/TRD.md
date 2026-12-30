@@ -1,8 +1,8 @@
 ﻿# Technical Requirements Document (TRD)
 
-# Evalora — Online Quiz Platform
+# lessyouknow — Online Quiz Platform
 
-**Create. Assess. Improve.**
+**find out how much.**
 
 ---
 
@@ -12,7 +12,7 @@
 |---|---|
 | Document Title | Technical Requirements Document |
 | Document ID | EVALORA-TRD-001 |
-| Project Name | Evalora |
+| Project Name | lessyouknow |
 | Project Category | Online Assessment Platform |
 | Document Version | 1.1 |
 | Document Status | Draft – Pending Review |
@@ -46,7 +46,7 @@ The Technical Requirements Document (TRD) defines the
 technical architecture, implementation details, technology
 stack, database design, application behaviour, infrastructure
 requirements, testing strategy and deployment configuration
-of Evalora.
+of lessyouknow.
 
 This document has been prepared retrospectively using the
 existing application source code, database structure,
@@ -207,7 +207,7 @@ production readiness or guarantee the absence of defects.
 
 ### 2.1 System Introduction
 
-Evalora is a web-based online assessment platform designed
+lessyouknow is a web-based online assessment platform designed
 to simplify quiz creation, assessment participation,
 automated answer evaluation, result generation and
 performance analysis.
@@ -258,7 +258,7 @@ WSGI application server.
 
 | Attribute | Description |
 |---|---|
-| Application Name | Evalora |
+| Application Name | lessyouknow |
 | Application Type | Web Application |
 | Application Domain | Educational Technology |
 | Product Category | Online Assessment System |
@@ -358,7 +358,7 @@ intelligence-based semantic understanding.
 
 ### 3.1 Architectural Overview
 
-Evalora follows a monolithic, client-server web application
+lessyouknow follows a monolithic, client-server web application
 architecture with server-side rendering.
 
 The application is logically divided into three layers:
@@ -400,7 +400,7 @@ and HTML response generation.
 #### 3.3.1 Presentation Layer
 
 The presentation layer provides the interface through
-which users interact with Evalora.
+which users interact with lessyouknow.
 
 Responsibilities include:
 
@@ -555,7 +555,7 @@ flowchart TD
     end
 ```
 
-**Figure 3.1 — Evalora High-Level System Architecture**
+**Figure 3.1 — lessyouknow High-Level System Architecture**
 
 The diagram represents the logical relationships between
 the browser, application components, hosting environment
@@ -687,7 +687,7 @@ or implemented.
 
 ### 3.10 Architectural Summary
 
-Evalora uses a lightweight monolithic architecture that
+lessyouknow uses a lightweight monolithic architecture that
 supports the functional requirements of the current
 assessment platform prototype.
 
@@ -706,7 +706,7 @@ data durability, monitoring and operational reliability.
 
 ### 4.1 Technology Stack Overview
 
-Evalora is developed using a combination of open-source
+lessyouknow is developed using a combination of open-source
 technologies and freely available development services.
 
 The technology stack supports frontend development,
@@ -772,7 +772,7 @@ have not been independently verified.
 #### 4.4.1 Python
 
 Python serves as the primary backend programming language
-for Evalora.
+for lessyouknow.
 
 Its responsibilities include:
 
@@ -889,7 +889,7 @@ Responsibilities include:
 #### 4.6.1 SQLite
 
 SQLite serves as the relational database engine for
-Evalora. It provides file-based data storage without
+lessyouknow. It provides file-based data storage without
 requiring a separate database server.
 
 | Attribute | Implementation |
@@ -931,7 +931,7 @@ enabled by the application connection function.
 #### 4.7.1 Gunicorn
 
 Gunicorn serves as the WSGI application server for
-the hosted deployment of Evalora.
+the hosted deployment of lessyouknow.
 
 | Attribute | Implementation |
 |---|---|
@@ -1092,7 +1092,7 @@ pre-development decisions.
 ### 4.11 Technology Stack Summary
 
 The selected technology stack supports the development,
-testing, deployment and documentation of Evalora using
+testing, deployment and documentation of lessyouknow using
 freely available development resources.
 
 The existing stack satisfies the fundamental requirements
@@ -1108,7 +1108,7 @@ monitoring and scalability.
 
 ### 5.1 Overview
 
-Evalora was developed using a Windows-based local development
+lessyouknow was developed using a Windows-based local development
 environment with Visual Studio Code, Python, Flask, SQLite,
 Git and GitHub.
 
@@ -1146,7 +1146,7 @@ and do not constitute minimum hardware requirements.
 
 | Property | Configuration |
 |---|---|
-| Project Name | Evalora |
+| Project Name | lessyouknow |
 | Repository Name | online-quiz-platform |
 | Working Directory | `E:\online-quiz-platform` |
 | Code Editor | Visual Studio Code |
@@ -1398,7 +1398,7 @@ production readiness.
 
 ### 6.1 Overview
 
-Evalora follows a modular Flask project directory structure
+lessyouknow follows a modular Flask project directory structure
 that separates application logic, presentation templates,
 static resources, automated tests, technical documentation
 and continuous integration configurations.
@@ -1640,7 +1640,7 @@ scalability and long-term development efficiency.
 
 ### 7.1 Overview
 
-Evalora uses a server-side rendered frontend architecture
+lessyouknow uses a server-side rendered frontend architecture
 built using HTML5, CSS, JavaScript and the Jinja2
 templating engine.
 
@@ -1718,7 +1718,7 @@ components and page-specific templates.
 |---|---|---|
 | FEC-001 | Base Layout | Provides shared HTML document structure |
 | FEC-002 | Navigation Bar | Provides application navigation |
-| FEC-003 | Brand Identity | Displays Evalora branding |
+| FEC-003 | Brand Identity | Displays lessyouknow branding |
 | FEC-004 | Theme Controller | Manages light and dark appearance |
 | FEC-005 | Landing Page | Introduces application functionality |
 | FEC-006 | Quiz Builder | Collects quiz creation inputs |
@@ -1734,7 +1734,7 @@ components and page-specific templates.
 
 ### 7.6 Template Inheritance Architecture
 
-Evalora uses Jinja2 template inheritance to maintain
+lessyouknow uses Jinja2 template inheritance to maintain
 a consistent application layout and reduce duplicated
 HTML implementation.
 
@@ -1811,7 +1811,7 @@ application pages.
 | ID | Component | Implementation |
 |---|---|---|
 | SLC-001 | Document Head | Metadata and external resources |
-| SLC-002 | Application Logo | Evalora brand identity |
+| SLC-002 | Application Logo | lessyouknow brand identity |
 | SLC-003 | Navigation Bar | Shared navigation links |
 | SLC-004 | Active Page Indicator | Flask request endpoint comparison |
 | SLC-005 | Theme Toggle | Light and dark mode control |
@@ -1822,7 +1822,7 @@ application pages.
 
 ### 7.8 Navigation Architecture
 
-Evalora implements URL-based navigation using Flask
+lessyouknow implements URL-based navigation using Flask
 routing and Jinja2 URL generation.
 
 #### 7.8.1 Primary Navigation Mapping
@@ -1855,7 +1855,7 @@ Teacher links may be visible, but the server checks credentials before serving p
 
 ### 7.9 CSS Architecture
 
-Evalora uses a shared CSS stylesheet to maintain visual
+lessyouknow uses a shared CSS stylesheet to maintain visual
 consistency across application pages.
 
 The primary stylesheet is located at:
@@ -1908,7 +1908,7 @@ This approach supports:
 
 ### 7.10 Responsive Design Architecture
 
-Evalora incorporates CSS media queries to adapt
+lessyouknow incorporates CSS media queries to adapt
 interface presentation across different viewport sizes.
 
 #### 7.10.1 Responsive Breakpoints
@@ -1950,7 +1950,7 @@ cross-browser compatibility verification remain pending.
 
 ### 7.11 JavaScript Architecture
 
-Evalora uses native JavaScript to implement client-side
+lessyouknow uses native JavaScript to implement client-side
 interactivity without a dedicated JavaScript framework.
 
 The primary JavaScript file is located at:
@@ -1990,7 +1990,7 @@ The primary JavaScript file is located at:
 
 ### 7.12 Theme Management Architecture
 
-Evalora provides light and dark appearance modes with
+lessyouknow provides light and dark appearance modes with
 browser-based preference persistence.
 
 #### 7.12.1 Theme Configuration
@@ -1999,7 +1999,7 @@ browser-based preference persistence.
 |---|---|
 | Supported Themes | Light and Dark |
 | Storage Mechanism | Browser localStorage |
-| Storage Key | `evalora-theme` |
+| Storage Key | `lessyouknow-theme` (legacy `evalora-theme` read fallback) |
 | Theme Class | `dark-mode` |
 | Target Element | Document Body |
 | System Preference | prefers-color-scheme |
@@ -2051,7 +2051,7 @@ external icon library is unavailable.
 
 ### 7.13 Animation Architecture
 
-Evalora uses CSS animations and native JavaScript APIs
+lessyouknow uses CSS animations and native JavaScript APIs
 to provide visual feedback and interface transitions.
 
 #### 7.13.1 Animation Configuration
@@ -2090,7 +2090,7 @@ Complete accessibility compliance remains unverified.
 
 ### 7.14 Form Submission Architecture
 
-Evalora uses standard HTML forms and HTTP POST requests
+lessyouknow uses standard HTML forms and HTTP POST requests
 to transmit assessment and quiz creation data.
 
 #### 7.14.1 Form Configuration
@@ -2141,7 +2141,7 @@ for future implementation.
 
 ### 7.15 Frontend Resource Management
 
-Evalora uses locally hosted static resources and
+lessyouknow uses locally hosted static resources and
 externally hosted frontend dependencies.
 
 #### 7.15.1 Resource Inventory
@@ -2176,7 +2176,7 @@ externally hosted frontend dependencies.
 
 ### 7.16 Frontend Accessibility Architecture
 
-Evalora incorporates selected accessibility features
+lessyouknow incorporates selected accessibility features
 to improve interface usability.
 
 #### 7.16.1 Accessibility Feature Inventory
@@ -2270,7 +2270,7 @@ and have not been formally approved.
 | Automated Browser Testing | Not Established |
 
 The frontend architecture supports the functional
-requirements of the current Evalora prototype.
+requirements of the current lessyouknow prototype.
 
 The combination of Flask, Jinja2, HTML5, CSS and
 JavaScript provides a lightweight application interface
@@ -2285,7 +2285,7 @@ performance validation is required before production use.
 
 ### 8.1 Overview
 
-Evalora uses a Python-based backend architecture built
+lessyouknow uses a Python-based backend architecture built
 using the Flask web framework.
 
 The backend manages HTTP requests, application routing,
@@ -2541,7 +2541,7 @@ within a single implementation.
 
 ### 8.11 Backend Request Processing Architecture
 
-Evalora processes incoming HTTP requests through Flask's
+lessyouknow processes incoming HTTP requests through Flask's
 request handling mechanism.
 
 The application uses a centralized validation hook,
@@ -2648,7 +2648,7 @@ documented in Section 15.
 
 ### 8.11 Backend Request Processing Architecture
 
-Evalora processes incoming HTTP requests through Flask's
+lessyouknow processes incoming HTTP requests through Flask's
 request handling mechanism.
 
 The application uses a centralized validation hook,
@@ -2755,7 +2755,7 @@ documented in Section 15.
 
 ### 8.13 Backend Database Interaction Architecture
 
-Evalora uses Python's built-in sqlite3 module to
+lessyouknow uses Python's built-in sqlite3 module to
 communicate with the SQLite database.
 
 Database operations are performed through direct SQL
@@ -2845,7 +2845,7 @@ are documented in Sections 9 and 10.
 
 ### 8.14 Backend Business Logic Architecture
 
-Evalora implements its business logic through Python
+lessyouknow implements its business logic through Python
 functions within the primary backend module.
 
 The business logic governs quiz creation, assessment
@@ -2976,7 +2976,7 @@ submitted answers and records assessment results.
 
 ### 8.17 Automated Evaluation Business Logic
 
-Evalora implements deterministic rule-based evaluation
+lessyouknow implements deterministic rule-based evaluation
 for multiple-choice and theoretical questions.
 
 #### 8.17.1 Evaluation Configuration
@@ -3030,7 +3030,7 @@ specifications are documented in Sections 13 and 14.
 
 ### 8.18 Results and Reporting Architecture
 
-Evalora provides immediate assessment results,
+lessyouknow provides immediate assessment results,
 historical attempt records and detailed question-level
 evaluation reports.
 
@@ -3127,7 +3127,7 @@ are documented in Section 14.
 
 ### 8.20 Backend Error Handling Architecture
 
-Evalora implements centralized error response generation,
+lessyouknow implements centralized error response generation,
 custom HTTP error handlers and route-specific validation
 to manage supported application errors.
 
@@ -3267,7 +3267,7 @@ commitments.
 | Production Readiness | Not Established |
 
 The backend architecture supports the primary functional
-requirements of the Evalora prototype through Flask,
+requirements of the lessyouknow prototype through Flask,
 Python and SQLite.
 
 The existing implementation provides a foundation for
@@ -3284,7 +3284,7 @@ required before production use.
 
 ### 9.1 Overview
 
-Evalora uses SQLite as its relational database management
+lessyouknow uses SQLite as its relational database management
 system to store quizzes, questions, participant attempts
 and individual assessment responses.
 
@@ -3368,7 +3368,7 @@ table and column counts.
 
 ### 9.5 Logical Database Architecture
 
-The Evalora database consists of four application tables
+The lessyouknow database consists of four application tables
 connected through primary and foreign key relationships.
 
 The logical database architecture separates assessment
@@ -3427,7 +3427,7 @@ erDiagram
     }
 ```
 
-**Figure 9.1 — Evalora Logical Database Architecture**
+**Figure 9.1 — lessyouknow Logical Database Architecture**
 
 The diagram represents declared database relationships.
 Foreign key enforcement is not explicitly enabled by
@@ -3496,7 +3496,7 @@ to strengthen referential integrity.
 
 ### 9.8 Database Initialization Architecture
 
-Evalora initializes the database automatically through
+lessyouknow initializes the database automatically through
 the `init_db()` function defined in `app/project.py`.
 
 Database initialization occurs during application
@@ -3546,7 +3546,7 @@ path. Exception recovery paths are not represented.
 
 ### 9.9 Database Schema Migration
 
-Evalora implements conditional schema modification to
+lessyouknow implements conditional schema modification to
 support compatibility with earlier database structures.
 
 The application inspects existing columns before adding
@@ -3701,7 +3701,7 @@ improvements and have not been implemented.
 
 ### 9.13 Database Transaction Management
 
-Evalora uses SQLite transactions to group related database
+lessyouknow uses SQLite transactions to group related database
 write operations and commit changes upon successful processing.
 
 #### 9.13.1 Transaction Management Configuration
@@ -3814,7 +3814,7 @@ execution plan analysis and performance benchmarking.
 
 ### 9.15 Database Storage Architecture
 
-Evalora stores application data within a file-based
+lessyouknow stores application data within a file-based
 SQLite database named `quiz.db`.
 
 The database file is located in the project root directory
@@ -3843,7 +3843,7 @@ SQLite supports multiple simultaneous readers while
 allowing only one active write transaction at a time
 for a database file.
 
-Evalora establishes database connections as required
+lessyouknow establishes database connections as required
 by individual application operations.
 
 #### 9.16.1 Concurrency Configuration
@@ -3995,7 +3995,7 @@ technical improvements and have not received formal approval.
 | Production Readiness | Not Established |
 
 The SQLite database architecture supports the primary
-functional requirements of the Evalora prototype.
+functional requirements of the lessyouknow prototype.
 
 The database provides structured storage for quizzes,
 questions, assessment attempts and individual responses.
@@ -4013,7 +4013,7 @@ performance are required before production deployment.
 This section documents the physical database schema,
 table definitions, column properties, data types,
 constraints, default values and relationships implemented
-within the Evalora application.
+within the lessyouknow application.
 
 The schema specifications are based on the inspected
 backend source code and local SQLite database structure.
@@ -4727,7 +4727,7 @@ must be evaluated before applying structural changes.
 
 ### 10.13 Conclusion
 
-The Evalora database schema consists of four application
+The lessyouknow database schema consists of four application
 tables containing thirty columns and four declared
 relational references.
 
@@ -4747,7 +4747,7 @@ and migration management remain areas for future development.
 
 ### 11.1 Overview
 
-Evalora uses Flask's routing mechanism to associate HTTP
+lessyouknow uses Flask's routing mechanism to associate HTTP
 requests with backend functions responsible for processing
 user interactions and generating responses.
 
@@ -4940,7 +4940,7 @@ HTTP methods such as HEAD and OPTIONS.
 - Submission results are excluded from dashboard analytics.
 
 The database-backed assessment workflow provides the
-primary assessment functionality of Evalora.
+primary assessment functionality of lessyouknow.
 
 ---
 
@@ -5864,7 +5864,7 @@ error rather than a dedicated custom error handler.
 
 ### 11.20 Conclusion
 
-The Evalora application implements ten application routes
+The lessyouknow application implements ten application routes
 supporting navigation, assessment creation, participation,
 automated evaluation, result management and analytics.
 
@@ -5881,7 +5881,7 @@ legacy route consolidation and standardized error handling.
 
 ### 12.1 Overview
 
-The request and response lifecycle describes how Evalora
+The request and response lifecycle describes how lessyouknow
 receives, processes, validates and responds to client
 requests.
 
@@ -6046,7 +6046,7 @@ validation, business logic and database operations.
 
 ### 12.8 Request-Level Validation
 
-Evalora implements centralized request validation through
+lessyouknow implements centralized request validation through
 Flask's before_request mechanism.
 
 The validate_fields() function performs request-level
@@ -6259,7 +6259,7 @@ Following successful request processing, the application
 generates an HTTP response containing the requested
 information or operation outcome.
 
-Evalora primarily uses server-side HTML rendering through
+lessyouknow primarily uses server-side HTML rendering through
 the Jinja2 template engine.
 
 #### 12.12.1 Response Generation Mechanisms
@@ -6604,7 +6604,7 @@ in Section 16.
 
 ### 12.23 Conclusion
 
-The Evalora request and response lifecycle coordinates
+The lessyouknow request and response lifecycle coordinates
 browser interactions, HTTP communication, backend
 validation, database operations, assessment evaluation
 and interface rendering.
@@ -6627,7 +6627,7 @@ assessing participant responses, determining individual
 answer correctness and calculating assessment scores
 without manual intervention.
 
-Evalora implements two rule-based evaluation mechanisms:
+lessyouknow implements two rule-based evaluation mechanisms:
 
 1. Exact option matching for multiple-choice questions.
 2. Keyword-based evaluation for theoretical questions.
@@ -7470,7 +7470,7 @@ Future evaluation reliability assessments should include:
 
 ### 13.14 Conclusion
 
-Evalora implements deterministic automated evaluation
+lessyouknow implements deterministic automated evaluation
 through exact option matching and keyword-based
 theoretical answer assessment.
 
@@ -7493,7 +7493,7 @@ assessment requirements.
 
 ### 14.1 Overview
 
-Evalora implements an automated scoring and analytics
+lessyouknow implements an automated scoring and analytics
 mechanism that converts individual question evaluation
 outcomes into assessment scores, performance percentages
 and aggregated assessment statistics.
@@ -7919,7 +7919,7 @@ application metrics.
 
 ### 14.10 Performance Analytics Architecture
 
-Evalora generates assessment analytics through SQLite
+lessyouknow generates assessment analytics through SQLite
 aggregation queries executed during dashboard requests.
 
 The analytics mechanism retrieves stored assessment
@@ -8348,7 +8348,7 @@ recommendations and have not received formal approval.
 
 ### 14.20 Conclusion
 
-Evalora implements an automated scoring and descriptive
+lessyouknow implements an automated scoring and descriptive
 analytics mechanism using Python and SQLite.
 
 The implementation supports individual response
@@ -8371,7 +8371,7 @@ institutional adoption.
 
 ### 15.1 Overview
 
-Evalora implements multiple validation mechanisms to
+lessyouknow implements multiple validation mechanisms to
 maintain application reliability, prevent invalid data
 submission and preserve assessment data integrity.
 
@@ -8443,7 +8443,7 @@ flowchart TD
 
 ## 16. Error and Exception Handling
 
-Evalora implements centralized error handling using
+lessyouknow implements centralized error handling using
 Flask error handlers and application-level validation.
 
 | HTTP Status | Error | Handling Mechanism |
@@ -8473,7 +8473,7 @@ Flask error handlers and application-level validation.
 
 ## 17. Security Architecture
 
-Evalora implements basic application-level security
+lessyouknow implements basic application-level security
 controls through Flask and SQLite.
 
 ### 17.1 Security Controls
@@ -8509,7 +8509,7 @@ One shared credential cannot establish ownership or provide individual audit tra
 
 ## 18. Performance and Scalability
 
-Evalora uses Flask, SQLite and Gunicorn to process
+lessyouknow uses Flask, SQLite and Gunicorn to process
 assessment requests and generate results.
 
 ### 18.1 Proposed Performance Targets
@@ -8541,7 +8541,7 @@ Local evidence appears in §19.2. Hosted performance remains unverified.
 
 ## 19. Concurrent User Management
 
-Evalora supports multiple user requests through
+lessyouknow supports multiple user requests through
 Gunicorn and Flask.
 
 ### 19.1 Concurrency Mechanisms
@@ -8572,7 +8572,7 @@ until controlled load testing is completed.
 
 ## 20. Hosting and Deployment Architecture
 
-Evalora is deployed on Render using GitHub repository
+lessyouknow is deployed on Render using GitHub repository
 integration and Gunicorn.
 
 ### 20.1 Deployment Configuration
@@ -8610,7 +8610,7 @@ After the reported successful CI run and merge of PR #2, Render deployed `aac749
 
 ### 21.1 Continuous Integration
 
-Evalora uses GitHub Actions to automate testing.
+lessyouknow uses GitHub Actions to automate testing.
 
 | Configuration | Value |
 |---|---|
@@ -8637,7 +8637,7 @@ and does not directly execute deployment.
 
 ## 22. Version Control Strategy
 
-Evalora uses Git for version control and GitHub
+lessyouknow uses Git for version control and GitHub
 for remote repository management.
 
 ### 22.1 Repository Configuration
@@ -8669,7 +8669,7 @@ for remote repository management.
 
 ## 23. Testing Architecture
 
-Evalora uses Python's unittest framework and Flask
+lessyouknow uses Python's unittest framework and Flask
 test client for automated application testing.
 
 ### 23.1 Testing Configuration
@@ -8713,7 +8713,7 @@ Remaining work:
 
 ## 24. Monitoring and Logging
 
-Evalora relies on Flask, Gunicorn and Render for
+lessyouknow relies on Flask, Gunicorn and Render for
 basic application logging and diagnostics.
 
 ### 24.1 Monitoring Mechanisms
@@ -8737,7 +8737,7 @@ basic application logging and diagnostics.
 
 ## 25. Backup and Recovery
 
-Evalora uses GitHub for source code recovery.
+lessyouknow uses GitHub for source code recovery.
 Database backup automation is not currently implemented.
 
 ### 25.1 Recovery Mechanisms
@@ -8761,7 +8761,7 @@ Database backup automation is not currently implemented.
 
 ## 26. Technical Limitations
 
-The current Evalora prototype has the following
+The current lessyouknow prototype has the following
 technical limitations.
 
 | ID | Limitation | Impact |
@@ -8848,7 +8848,7 @@ in the Requirements Traceability Matrix (RTM).
 
 This document describes the technical architecture,
 implementation, infrastructure, testing and limitations
-of the Evalora Online Quiz Platform.
+of the lessyouknow Online Quiz Platform.
 
 The document remains subject to technical review,
 validation and formal approval.
@@ -8857,7 +8857,7 @@ validation and formal approval.
 
 **End of Technical Requirements Document**
 
-**Evalora — Create. Assess. Improve.**
+**lessyouknow — find out how much.**
 
 ## Feature extension — Bulk import and question allocation
 

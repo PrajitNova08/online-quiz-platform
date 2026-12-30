@@ -1,10 +1,10 @@
-# Evalora user guide
+# lessyouknow user guide
 
 Version 1.1 · 24 December 2026
 
 ## 1. Get started
 
-Open [Evalora](https://online-quiz-platform-im2n.onrender.com) in a browser. Use fictional names and practice questions only. The hosted demo can lose saved quizzes and attempts after a restart or redeployment.
+Open [lessyouknow](https://online-quiz-platform-im2n.onrender.com) in a browser. Use fictional names and practice questions only. The hosted demo can lose saved quizzes and attempts after a restart or redeployment.
 
 - **Students:** Open **Quizzes** to take a quiz. You do not need the teacher password.
 - **Teachers:** Open **Create Quiz** to write questions, **Results** to review attempts or **Dashboard** to see summary statistics.

@@ -1,4 +1,4 @@
-# Evalora — Entity Relationship Diagram (ERD)
+# lessyouknow — Entity Relationship Diagram (ERD)
 
 ## Database Overview
 

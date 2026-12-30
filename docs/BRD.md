@@ -1,8 +1,8 @@
 ﻿# Business Requirements Document (BRD)
 
-# Evalora — Online Quiz Platform
+# lessyouknow — Online Quiz Platform
 
-**Create. Assess. Improve.**
+**find out how much.**
 
 ---
 
@@ -11,7 +11,7 @@
 | Attribute | Details |
 |-----------|---------|
 | Document ID | EVALORA-BRD-001 |
-| Project Name | Evalora |
+| Project Name | lessyouknow |
 | Project Title | Online Quiz Platform |
 | Document Type | Business Requirements Document |
 | Version | 1.1 |
@@ -36,7 +36,7 @@
 
 The purpose of this Business Requirements Document (BRD) is to
 define the business needs, objectives, scope, functional expectations,
-constraints, risks and success criteria of Evalora, an online quiz
+constraints, risks and success criteria of lessyouknow, an online quiz
 and assessment management platform.
 
 This document provides a common understanding of the project's
@@ -69,7 +69,7 @@ project brief and the capabilities of the developed prototype.
 
 ## 2. Executive Summary
 
-Evalora is a web-based online assessment platform developed to
+lessyouknow is a web-based online assessment platform developed to
 simplify quiz creation, assessment delivery, automated evaluation,
 response tracking and result publication.
 
@@ -79,7 +79,7 @@ scores and maintaining performance records. These activities can
 increase administrative workload, introduce calculation errors
 and delay feedback to learners.
 
-Evalora addresses these challenges by providing a centralized
+lessyouknow addresses these challenges by providing a centralized
 platform where educators can create assessments, students can
 participate in quizzes, and submitted responses can be evaluated
 automatically using predefined evaluation rules.
@@ -113,7 +113,7 @@ mechanism.
 
 | Parameter | Description |
 |-----------|-------------|
-| Product Name | Evalora |
+| Product Name | lessyouknow |
 | Product Category | Online Assessment Platform |
 | Industry Domain | Education Technology (EdTech) |
 | Target Users | Educators and Students |
@@ -125,7 +125,7 @@ mechanism.
 
 ### 2.4 Current Limitations
 
-The current version of Evalora is a functional prototype developed
+The current version of lessyouknow is a functional prototype developed
 within a one-week internship project timeline.
 
 Theoretical answer evaluation is based on predefined keyword
@@ -155,7 +155,7 @@ Although digital assessment platforms are available, some solutions
 may involve subscription costs, complex configurations or limited
 support for automated evaluation of theoretical responses.
 
-Evalora was developed as a cost-conscious prototype to demonstrate
+lessyouknow was developed as a cost-conscious prototype to demonstrate
 how these assessment activities can be consolidated within a
 single web-based application.
 
@@ -174,7 +174,7 @@ A typical manual assessment process involves the following steps:
 
 ### 3.2 Proposed Assessment Process
 
-Evalora provides a digital alternative through the following workflow:
+lessyouknow provides a digital alternative through the following workflow:
 
 1. Educator signs in and creates an online quiz.
 2. Educator defines questions and evaluation criteria.
@@ -198,7 +198,7 @@ The absence of centralized assessment management may also
 make it difficult to maintain records, monitor performance
 and provide timely feedback.
 
-Evalora aims to address these challenges through a centralized,
+lessyouknow aims to address these challenges through a centralized,
 automated and accessible online assessment platform.
 
 ### 4.1 Identified Business Problems
@@ -228,7 +228,7 @@ maintaining transparency in the evaluation process.
 
 ## 5. Business Objectives
 
-The primary objective of Evalora is to simplify and automate
+The primary objective of lessyouknow is to simplify and automate
 assessment management while improving the accessibility,
 consistency and efficiency of the evaluation process.
 
@@ -280,7 +280,7 @@ validation through real-world usage and stakeholder feedback.
 ## 6. Stakeholders
 
 Stakeholders are individuals or groups involved in the
-development, evaluation, operation or usage of Evalora.
+development, evaluation, operation or usage of lessyouknow.
 
 ### 6.1 Stakeholder Identification
 
@@ -321,7 +321,7 @@ and review.
 ## 7. Project Scope
 
 The project scope defines the functional boundaries,
-deliverables and exclusions of the Evalora prototype.
+deliverables and exclusions of the lessyouknow prototype.
 
 ### 7.1 In-Scope Features
 
@@ -408,7 +408,7 @@ privacy, storage and scalability improvements.
 ## 8. Business Requirements
 
 Business requirements define the capabilities that
-Evalora must provide to address identified business
+lessyouknow must provide to address identified business
 problems and achieve project objectives.
 
 Each requirement is assigned a unique identifier
@@ -476,7 +476,7 @@ stakeholder acceptance or production readiness.
 ## 9. Business Rules
 
 Business rules define the conditions, restrictions and
-evaluation policies governing the operation of Evalora.
+evaluation policies governing the operation of lessyouknow.
 
 ### 9.1 Quiz Creation Rules
 
@@ -795,7 +795,7 @@ delivery dates or approved project scope.
 This document is prepared for stakeholder review to
 establish a common understanding of the business
 requirements, project scope, operational limitations
-and expected outcomes of Evalora.
+and expected outcomes of lessyouknow.
 
 ### 14.2 Approval Register
 
@@ -827,7 +827,7 @@ The revision process should include:
 | Document Owner | Prajit D. Sukumar |
 | Document Version | 1.1 |
 | Document Status | Draft – Pending Review |
-| Project | Evalora — Online Quiz Platform |
+| Project | lessyouknow — Online Quiz Platform |
 
 ---
 

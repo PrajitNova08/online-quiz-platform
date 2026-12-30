@@ -1,8 +1,8 @@
 ﻿# Product Requirements Document (PRD)
 
-# Evalora — Online Quiz Platform
+# lessyouknow — Online Quiz Platform
 
-**Create. Assess. Improve.**
+**find out how much.**
 
 ---
 
@@ -12,7 +12,7 @@
 |---|---|
 | Document Title | Product Requirements Document |
 | Document ID | EVALORA-PRD-001 |
-| Product Name | Evalora |
+| Product Name | lessyouknow |
 | Project Name | Online Quiz Platform |
 | Document Version | 1.1 |
 | Document Status | Draft – Pending Review |
@@ -40,7 +40,7 @@
 The purpose of this Product Requirements Document (PRD)
 is to define the functional requirements, non-functional
 requirements, user expectations, product behaviour,
-feature specifications and acceptance criteria of Evalora,
+feature specifications and acceptance criteria of lessyouknow,
 a web-based online quiz and assessment platform.
 
 This document translates the business requirements
@@ -150,7 +150,7 @@ acceptance testing.
 
 ### 2.1 Product Introduction
 
-Evalora is a web-based online quiz and assessment
+lessyouknow is a web-based online quiz and assessment
 platform designed to simplify the creation, delivery,
 evaluation and management of digital assessments.
 
@@ -159,7 +159,7 @@ creators to create quizzes, collect participant responses,
 automatically evaluate submitted answers and analyse
 assessment performance through a centralised interface.
 
-Evalora supports both multiple-choice questions (MCQs)
+lessyouknow supports both multiple-choice questions (MCQs)
 and theoretical questions within a single assessment.
 
 The application provides automated scoring, immediate
@@ -167,7 +167,7 @@ result generation, detailed response reports and
 performance analytics to reduce repetitive administrative
 and evaluation activities.
 
-The current version of Evalora has been developed as
+The current version of lessyouknow has been developed as
 a functional Minimum Viable Product (MVP) within a
 one-week internship project using freely available
 development tools and resources.
@@ -176,8 +176,8 @@ development tools and resources.
 
 | Attribute | Description |
 |---|---|
-| Product Name | Evalora |
-| Product Tagline | Create. Assess. Improve. |
+| Product Name | lessyouknow |
+| Product Tagline | find out how much. |
 | Product Category | Educational Technology (EdTech) |
 | Product Type | Web-based Assessment Platform |
 | Product Stage | Functional MVP / Prototype |
@@ -191,7 +191,7 @@ development tools and resources.
 
 ### 2.3 Product Value Proposition
 
-Evalora aims to provide a simple and accessible digital
+lessyouknow aims to provide a simple and accessible digital
 assessment experience by combining quiz creation,
 automated evaluation, response tracking and performance
 analysis within a single platform.
@@ -243,7 +243,7 @@ user studies or comparative performance measurements.
 
 ### 2.5 Product Modules
 
-Evalora is organised into the following functional
+lessyouknow is organised into the following functional
 modules.
 
 #### 2.5.1 Home Module
@@ -347,19 +347,19 @@ to create, deliver and evaluate assessments efficiently
 while providing learners with timely and meaningful
 performance feedback.
 
-The long-term vision of Evalora is to support diverse
+The long-term vision of lessyouknow is to support diverse
 assessment requirements through automation,
 personalisation, secure data management and
 data-driven educational insights.
 
 ### 3.2 Product Mission
 
-The mission of Evalora is to simplify digital
+The mission of lessyouknow is to simplify digital
 assessment management by reducing repetitive
 evaluation activities and improving the accessibility,
 consistency and visibility of assessment outcomes.
 
-Evalora aims to achieve this mission through:
+lessyouknow aims to achieve this mission through:
 
 - Simple and intuitive assessment creation.
 - Automated and consistent evaluation mechanisms.
@@ -471,7 +471,7 @@ before educational deployment.
 
 ### 3.5 Product Positioning
 
-Evalora is positioned as a lightweight, browser-based
+lessyouknow is positioned as a lightweight, browser-based
 digital assessment platform intended to simplify
 the assessment lifecycle for educational and training
 environments.
@@ -494,7 +494,7 @@ have not yet been conducted.
 
 ### 3.6 Long-Term Product Direction
 
-The long-term direction of Evalora is to evolve
+The long-term direction of lessyouknow is to evolve
 from a functional assessment prototype into a
 secure, scalable and configurable educational
 assessment platform.
@@ -523,7 +523,7 @@ resource availability and future user research.
 
 ### 4.1 Product Goals
 
-The primary goal of Evalora is to simplify the digital
+The primary goal of lessyouknow is to simplify the digital
 assessment lifecycle by providing an accessible,
 efficient and automated assessment management platform.
 
@@ -738,7 +738,7 @@ All 85 submissions were recorded. A separate volume check used 1,000 stored atte
 
 ### 5.1 Target Audience
 
-Evalora is intended for individuals and organisations
+lessyouknow is intended for individuals and organisations
 that require a simple digital platform for creating,
 conducting and evaluating assessments.
 
@@ -773,7 +773,7 @@ in the current prototype.
 ### 5.4 User Personas
 
 The following personas are fictional representations
-of potential Evalora users.
+of potential lessyouknow users.
 
 They are based on assumed product use cases and
 have not been validated through formal user research,
@@ -951,7 +951,7 @@ requirements rather than current capabilities.
 
 ### 6.1 User Role Overview
 
-Evalora defines logical user roles based on
+lessyouknow defines logical user roles based on
 assessment-related responsibilities and interactions.
 
 The current prototype supports assessment creation,
@@ -1062,7 +1062,7 @@ according to configured evaluation rules.
 
 The following matrix represents the intended
 permission model for a future authenticated
-version of Evalora.
+version of lessyouknow.
 
 It does not represent permissions currently
 enforced by the application.
@@ -1129,7 +1129,7 @@ follow the following principles:
 
 The product scope defines the functional boundaries,
 capabilities, limitations and intended deliverables
-of Evalora.
+of lessyouknow.
 
 The current product scope focuses on delivering a
 functional web-based assessment platform within
@@ -1357,7 +1357,7 @@ development planning and traceability.
 
 | Story ID | User Story | Priority | Status |
 |---|---|---|---|
-| US-001 | As a user, I want to access Evalora through a web browser so that I can use the platform without installing software. | High | Implemented |
+| US-001 | As a user, I want to access lessyouknow through a web browser so that I can use the platform without installing software. | High | Implemented |
 | US-002 | As a user, I want a clear home page so that I can understand the purpose of the platform. | High | Implemented |
 | US-003 | As a user, I want consistent navigation so that I can move between application modules easily. | High | Implemented |
 
@@ -1503,7 +1503,7 @@ Each user journey identifies the following:
 
 #### Primary Workflow
 
-1. Teacher opens the Evalora home page.
+1. Teacher opens the lessyouknow home page.
 2. Teacher selects the Create Quiz option.
 3. The application displays the quiz creation interface.
 4. Teacher enters the quiz title.
@@ -1713,9 +1713,9 @@ according to the user's locally stored preference.
 ### 9.8 End-to-End Assessment Workflow
 
 The following sequence represents the main
-assessment lifecycle of Evalora.
+assessment lifecycle of lessyouknow.
 
-    Teacher Opens Evalora
+    Teacher Opens lessyouknow
              |
              v
         Create Quiz
@@ -1785,7 +1785,7 @@ case documentation.
 ### 10.1 Overview
 
 Functional requirements define the operations,
-behaviours and services that Evalora is expected
+behaviours and services that lessyouknow is expected
 to provide to its users.
 
 Each functional requirement is assigned a unique
@@ -1809,7 +1809,7 @@ priority and implementation status.
 | Requirement ID | Functional Requirement | Priority | Status |
 |---|---|---|---|
 | FR-001 | The system shall provide a browser-accessible home page. | Critical | Implemented |
-| FR-002 | The system shall display the Evalora product identity. | Medium | Implemented |
+| FR-002 | The system shall display the lessyouknow product identity. | Medium | Implemented |
 | FR-003 | The system shall provide navigation to the quiz creation module. | Critical | Implemented |
 | FR-004 | The system shall provide navigation to the Quiz Library. | Critical | Implemented |
 | FR-005 | The system shall provide navigation to the Results module. | High | Implemented |
@@ -1996,7 +1996,7 @@ and stakeholder acceptance.
 
 Non-functional requirements define the quality
 attributes, operational expectations and performance
-characteristics of Evalora.
+characteristics of lessyouknow.
 
 These requirements establish measurable expectations
 for product reliability, performance, security,
@@ -2253,7 +2253,7 @@ to support product development and testing.
 
 **Description**
 
-Provides the primary entry point to Evalora and
+Provides the primary entry point to lessyouknow and
 allows users to navigate between application modules.
 
 **Inputs**
@@ -2906,7 +2906,7 @@ through the Requirements Traceability Matrix (RTM).
 The user interface and user experience requirements
 define the visual appearance, interaction behaviour,
 navigation structure and usability expectations
-of Evalora.
+of lessyouknow.
 
 The application is designed to provide a modern,
 minimal, consistent and intuitive assessment
@@ -2932,7 +2932,7 @@ visual hierarchy and efficient task completion.
 
 ### 13.3 Design Philosophy
 
-Evalora follows a minimal and contemporary
+lessyouknow follows a minimal and contemporary
 interface design approach incorporating:
 
 - Clean visual layouts.
@@ -2954,8 +2954,8 @@ user actions.
 
 | Design Element | Specification |
 |---|---|
-| Product Identity | Evalora |
-| Tagline | Create. Assess. Improve. |
+| Product Identity | lessyouknow |
+| Tagline | find out how much. |
 | Primary Colour Family | Violet and purple |
 | Secondary Colour Family | Blue and lavender |
 | Background Style | Soft gradient and neutral backgrounds |
@@ -3011,7 +3011,7 @@ workflows of the current prototype.
 
 The home page should contain:
 
-- Evalora product identity.
+- lessyouknow product identity.
 - Product introduction.
 - Product tagline.
 - Primary call-to-action controls.
@@ -3184,7 +3184,7 @@ usability or accessibility compliance.
 
 Business and evaluation logic defines the operational
 rules, mathematical calculations and decision-making
-conditions governing Evalora.
+conditions governing lessyouknow.
 
 These rules support consistent quiz creation,
 assessment participation, automated evaluation,
@@ -3251,7 +3251,7 @@ correct answer.
 
 ### 14.5 Theoretical Answer Evaluation Logic
 
-Evalora uses a deterministic keyword-based
+lessyouknow uses a deterministic keyword-based
 evaluation mechanism for theoretical responses.
 
 The mechanism compares the submitted response
@@ -3513,7 +3513,7 @@ evaluation in high-stakes examinations.
 ### 15.1 Overview
 
 Data requirements define the information that
-Evalora must collect, process, store, retrieve
+lessyouknow must collect, process, store, retrieve
 and present during the assessment lifecycle.
 
 The current prototype uses SQLite as its
@@ -3800,7 +3800,7 @@ application-level validation.
 
 ### 16.1 Overview
 
-Error handling requirements define how Evalora
+Error handling requirements define how lessyouknow
 should respond to invalid inputs, unavailable
 resources, unexpected application failures and
 exceptional operating conditions.
@@ -4059,7 +4059,7 @@ Acceptance criteria define the conditions that
 must be satisfied for a product requirement or
 feature to be considered acceptable.
 
-Evalora uses scenario-based acceptance criteria
+lessyouknow uses scenario-based acceptance criteria
 to establish expected application behaviour.
 
 The Given-When-Then structure is adopted to
@@ -4089,7 +4089,7 @@ Related Requirements: FR-001, FR-002
     Given the application is running
     When a user accesses the application URL
     Then the home page shall be displayed
-    And the Evalora product identity shall be visible
+    And the lessyouknow product identity shall be visible
 
 #### AC-002 — Quiz Creation Navigation
 
@@ -4691,7 +4691,7 @@ requirements.
 
 ### 18.8 Production Release Priorities
 
-Before Evalora is considered suitable for actual
+Before lessyouknow is considered suitable for actual
 educational or organisational deployment, the
 following capabilities should be reassessed
 as mandatory production release requirements:
@@ -4741,7 +4741,7 @@ product backlog and traceability documentation.
 Dependencies and constraints identify the technical,
 operational and project-related factors that
 influence the development, deployment and
-maintenance of Evalora.
+maintenance of lessyouknow.
 
 This section expands the high-level dependencies
 and constraints identified in Section 7.
@@ -4964,7 +4964,7 @@ controls necessary to protect application users,
 assessment information, participant responses
 and operational resources.
 
-Evalora is currently a demonstration prototype
+lessyouknow is currently a demonstration prototype
 and does not implement all security controls
 required for production deployment.
 
@@ -4974,7 +4974,7 @@ validation and production readiness.
 
 ### 20.2 Security Objectives
 
-Evalora should follow the fundamental information
+lessyouknow should follow the fundamental information
 security principles of confidentiality, integrity
 and availability.
 
@@ -5196,7 +5196,7 @@ should be satisfied:
 
 ### 20.15 Security and Privacy Disclaimer
 
-Evalora is currently intended for educational,
+lessyouknow is currently intended for educational,
 development and demonstration purposes.
 
 The prototype must not be treated as a certified
@@ -5222,7 +5222,7 @@ the information required to evaluate assessment
 outcomes, monitor application usage and support
 future product improvement decisions.
 
-Evalora currently provides assessment-related
+lessyouknow currently provides assessment-related
 analytics through the Teacher Dashboard and
 Results interfaces.
 
@@ -5498,7 +5498,7 @@ not guaranteed.
 ### 22.1 Overview
 
 The product roadmap establishes a proposed
-direction for the continued development of Evalora.
+direction for the continued development of lessyouknow.
 
 The roadmap focuses on improving product security,
 reliability, assessment capabilities, usability
@@ -6117,7 +6117,7 @@ the complete Requirements Traceability Matrix.
 
 This section establishes the proposed review,
 approval, maintenance and change management
-process for the Evalora Product Requirements
+process for the lessyouknow Product Requirements
 Document.
 
 The document is intended to provide a common
@@ -6131,7 +6131,7 @@ future development.
 |---|---|
 | Document Title | Product Requirements Document |
 | Document Identifier | EVALORA-PRD-001 |
-| Product Name | Evalora |
+| Product Name | lessyouknow |
 | Project Title | Online Quiz Platform |
 | Document Version | 1.1 |
 | Document Author | Prajit D. Sukumar |
@@ -6296,7 +6296,7 @@ for formal product validation:
 ### 24.12 Document Conclusion
 
 This Product Requirements Document establishes
-a structured description of Evalora's product
+a structured description of lessyouknow's product
 objectives, user expectations, functional
 requirements, non-functional requirements,
 assessment rules, data requirements and future
@@ -6325,9 +6325,9 @@ validated assessment quality.
 
 **End of Product Requirements Document**
 
-**Evalora — Online Quiz Platform**
+**lessyouknow — Online Quiz Platform**
 
-**Create. Assess. Improve.**
+**find out how much.**
 
 Prepared by: Prajit D. Sukumar
 

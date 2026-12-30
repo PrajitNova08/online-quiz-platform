@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rebranded the application to **lessyouknow.**; refreshed the logo, monochrome palette, page titles, social metadata, and documentation without changing the quiz workflow.
+
 - Added CSV and XLSX question-bank import (up to 500 questions).
 - Added standard, randomized and non-overlapping per-student question allocation, private access codes and atomic single-submission grading.
 - Preserved existing SQLite records through additive migration; corrected dashboard percentages to use recorded answer counts.

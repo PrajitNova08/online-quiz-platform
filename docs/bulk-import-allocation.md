@@ -1,8 +1,8 @@
-# Evalora — Change request: bulk import and per-student question allocation
+# lessyouknow — Change request: bulk import and per-student question allocation
 
 **Revision:** Feature implementation following the initial project closure.
 **Baseline:** `1d3c12d` (existing SDLC documents and historical test evidence remain valid for their stated builds).
-**Status:** Implemented, local automated validation complete; Windows/browser verification, pull-request review and deployment confirmation pending.
+**Status:** Implemented and validated on the pre-rebrand release (merge `e07eeda`); user reported successful Windows, browser, CI and hosted checks.
 
 ## 1. Business change and requirements
 

@@ -1,4 +1,4 @@
-# Evalora — Application Flowchart
+# lessyouknow — Application Flowchart
 
 ## 1. Overview
 
@@ -11,7 +11,7 @@ result generation and performance analytics.
 ```mermaid
 flowchart TD
 
-    A([Start]) --> B[Open Evalora]
+    A([Start]) --> B[Open lessyouknow]
     B --> C[Home Page]
     C --> D{Select Action}
 

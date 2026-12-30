@@ -1,4 +1,4 @@
-# Evalora — Limitations and future enhancements
+# lessyouknow — Limitations and future enhancements
 
 Version 1.0 · 24 December 2026 · Draft for review
 Scope: internship demonstration. Use fictional records only. Keep SQLite for the demo; do not rely on hosted records for official grades.

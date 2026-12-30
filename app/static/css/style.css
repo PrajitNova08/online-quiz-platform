@@ -1,6 +1,6 @@
 /* ==========================================
-   EVALORA
-   Create. Assess. Improve.
+   LESSYOUKNOW
+   find out how much.
    Global Design System
    ========================================== */
 
@@ -35,31 +35,33 @@ body {
    ========================================== */
 
 :root {
-    --primary: #6C5CE7;
-    --primary-dark: #5038CB;
-    --secondary: #38BDF8;
-    --accent: #F472B6;
+    --primary: #353537;
+    --brand-fill: #1b1b1d;
+    --on-brand: #FFFFFF;
+    --primary-dark: #171719;
+    --secondary: #858587;
+    --accent: #777779;
 
     --success: #047857;
     --danger: #DC2626;
     --warning: #B45309;
 
-    --background: #F7F8FF;
+    --background: #F4F4F2;
 
-    --text-primary: #15152B;
-    --text-secondary: #51566F;
+    --text-primary: #18181A;
+    --text-secondary: #5C5C60;
 
     --glass: rgba(255, 255, 255, 0.62);
     --glass-hover: rgba(255, 255, 255, 0.82);
-    --glass-border: rgba(255, 255, 255, 0.90);
+    --glass-border: rgba(38, 38, 40, 0.12);
 
     --input-background: rgba(255, 255, 255, 0.72);
 
     --shadow:
-        0 8px 32px rgba(65, 54, 160, 0.09);
+        0 8px 32px rgba(0, 0, 0, 0.07);
 
     --shadow-hover:
-        0 16px 45px rgba(65, 54, 160, 0.15);
+        0 16px 45px rgba(0, 0, 0, 0.12);
 
     --radius-small: 12px;
     --radius-medium: 20px;
@@ -68,8 +70,8 @@ body {
     --gradient-primary:
         linear-gradient(
             135deg,
-            #7952F5,
-            #5824DE
+            #303032,
+            #1A1A1C
         );
 
     --transition: 0.3s ease;
@@ -82,14 +84,19 @@ body {
 
 body.dark-mode {
     color-scheme: dark;
+    --primary: #ECECEE;
+    --primary-dark: #FFFFFF;
+    --brand-fill: #F1F1EF;
+    --on-brand: #171719;
+    --gradient-primary: linear-gradient(135deg, #F5F5F3, #DEDEDC);
 
-    --background: #0D0D19;
+    --background: #121214;
 
-    --text-primary: #F5F5FF;
-    --text-secondary: #B7B8D0;
+    --text-primary: #F5F5F3;
+    --text-secondary: #B7B7BA;
 
-    --glass: rgba(27, 27, 48, 0.75);
-    --glass-hover: rgba(42, 42, 68, 0.85);
+    --glass: rgba(30, 30, 33, 0.88);
+    --glass-hover: rgba(43, 43, 47, 0.95);
     --glass-border: rgba(255, 255, 255, 0.13);
 
     --input-background: rgba(255, 255, 255, 0.07);
@@ -107,7 +114,7 @@ body.dark-mode {
 
 
 /* ==========================================
-   4. EVALORA BACKGROUND
+   4. LESSYOUKNOW BACKGROUND
    ========================================== */
 
 body {
@@ -124,22 +131,22 @@ body::before {
     background:
         radial-gradient(
             ellipse at 10% 15%,
-            rgba(148, 130, 255, 0.32),
+            rgba(170, 170, 170, 0.12),
             transparent 48%
         ),
         radial-gradient(
             ellipse at 90% 10%,
-            rgba(255, 160, 217, 0.30),
+            rgba(230, 230, 224, 0.10),
             transparent 45%
         ),
         radial-gradient(
             ellipse at 45% 95%,
-            rgba(117, 183, 255, 0.35),
+            rgba(170, 170, 170, 0.12),
             transparent 55%
         ),
         radial-gradient(
             ellipse at 95% 85%,
-            rgba(197, 166, 255, 0.28),
+            rgba(190, 190, 190, 0.07),
             transparent 45%
         );
 }
@@ -190,9 +197,9 @@ a {
 .gradient-text {
     background: linear-gradient(
         120deg,
-        #6941DF,
-        #7047D9,
-        #C13A91
+        #232325,
+        #3A3A3C,
+        #5C5C60
     );
 
     background-clip: text;
@@ -203,9 +210,9 @@ a {
 .dark-mode .gradient-text {
     background-image: linear-gradient(
         120deg,
-        #B8A7FF,
-        #81D8FF,
-        #FFACDD
+        #F5F5F5,
+        #D0D0D0,
+        #B0B0B0
     );
 }
 
@@ -319,17 +326,17 @@ button {
 
 .btn-primary {
     background: var(--gradient-primary);
-    color: #FFFFFF;
+    color: var(--on-brand);
 
     box-shadow:
-        0 8px 24px rgba(108, 60, 255, 0.28);
+        0 8px 24px rgba(0, 0, 0, 0.17);
 }
 
 .btn-primary:hover {
     transform: translateY(-3px);
 
     box-shadow:
-        0 12px 32px rgba(108, 60, 255, 0.40);
+        0 12px 32px rgba(0, 0, 0, 0.23);
 }
 
 .btn-secondary {
@@ -408,7 +415,7 @@ button {
 }
 
 .dark-mode .nav-links a:hover {
-    color: #C4B5FD;
+    color: #EDEDED;
 }
 
 .nav-actions {
@@ -456,7 +463,7 @@ select {
 
     padding: 14px 16px;
 
-    border: 1px solid rgba(125, 125, 165, 0.35);
+    border: 1px solid rgba(125, 125, 125, 0.40);
     border-radius: var(--radius-small);
 
     background: var(--input-background);
@@ -474,7 +481,7 @@ select:focus {
     border-color: var(--primary);
 
     box-shadow:
-        0 0 0 4px rgba(108, 92, 231, 0.14);
+        0 0 0 4px rgba(120, 120, 120, 0.22);
 }
 
 input[type="radio"],
@@ -569,7 +576,7 @@ label {
    ========================================== */
 
 :focus-visible {
-    outline: 3px solid #7952F5;
+    outline: 3px solid var(--primary);
     outline-offset: 4px;
 }
 
@@ -589,7 +596,7 @@ label {
    15. RESPONSIVE DESIGN
    ========================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
 
     .navbar {
         flex-wrap: wrap;
