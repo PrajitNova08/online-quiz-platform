@@ -34,9 +34,16 @@
 <div class="row"><strong>Quiz progress</strong><span class="meta" id="summary" aria-live="polite">0 of {{ questions|length }} answered</span></div>
 <progress aria-label="Questions answered" max="{{ questions|length }}" value="0"></progress>
 <nav aria-label="Jump to question">{% for q in questions %}<a href="#item-{{ loop.index }}" aria-label="Question {{ loop.index }}">{{ loop.index }}</a>{% endfor %}</nav>
-{% if allocation %}<p class="meta">Your assigned set is fixed. <a href="{{ url_for('take_quiz',quiz_id=quiz.id,change=1) }}">Use another access code</a></p>{% endif %}
+{% if allocation %}<p class="meta">Your question set has been assigned automatically.</p>{% endif %}
 <label for="student"><strong>Student name</strong></label>
-<input type="text" id="student" name="student_name" placeholder="Enter your name" autocomplete="name" maxlength="100" required pattern=".*\S.*">
+<input type="text" id="student"
+name="student_name"
+placeholder="Enter your name"
+autocomplete="name"
+maxlength="100"
+value="{{ allocation.student_name or '' if allocation else '' }}"
+{% if allocation and allocation.student_name %}readonly{% endif %}
+required pattern=".*\S.*">
 </section>
 {% for question in questions %}
 {% set theory = question.question_type == 'theory' %}

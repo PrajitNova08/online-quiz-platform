@@ -14,7 +14,7 @@
 <div class="ql-grid">
 {% for quiz in items %}
 <article class="glass-card"><span class="ql-icon" aria-hidden="true"><i data-lucide="clipboard-list"></i></span>
-<h2>{{ quiz.title }}</h2><p>{% if quiz.allocation_mode != 'standard' %}{{ quiz.questions_per_student }} questions per student · Access code required{% else %}{{ quiz.question_count }} {{ 'question' if quiz.question_count == 1 else 'questions' }}{% endif %}</p>
+<h2>{{ quiz.title }}</h2><p>{% if quiz.allocation_mode != 'standard' %}{{ quiz.questions_per_student }} questions per student · No login required{% else %}{{ quiz.question_count }} {{ 'question' if quiz.question_count == 1 else 'questions' }}{% endif %}</p>
 <a class="btn btn-primary" href="/take/{{ quiz.id }}" aria-label="Start Quiz: {{ quiz.title }}">Start Quiz <span aria-hidden="true">→</span></a></article>
 {% endfor %}
 </div>

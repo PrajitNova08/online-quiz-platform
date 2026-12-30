@@ -1,33 +1,85 @@
-{% extends 'base.html' %}
-{% block title %}Student Access Codes | lessyouknow{% endblock %}
-{% block extra_css %}
-<style>
-.codes{max-width:880px;margin:36px auto;overflow-wrap:anywhere}.codes section{padding:clamp(16px,4vw,32px);margin:20px 0}.codes h1{margin-bottom:12px}.codes p{margin:10px 0;color:var(--text-secondary)}.codes input{width:100%;padding:12px;font:inherit;color:inherit;background:var(--input-background);border:1px solid var(--glass-border);border-radius:12px}.codes table{width:100%;border-collapse:collapse;text-align:left}.codes td,.codes th{border-bottom:1px solid var(--glass-border);padding:12px 8px}.codes code{font-size:14px;user-select:all;word-break:break-all}.codes .actions{display:flex;gap:12px;flex-wrap:wrap}
-</style>
-{% endblock %}
+﻿{% extends "base.html" %}
+
+{% block title %}Share Quiz | lessyouknow{% endblock %}
+
 {% block content %}
-<div class="container codes">
-    <a class="btn btn-secondary" href="{{ url_for('teacher_dashboard') }}">← Teacher Dashboard</a>
-    <h1>Student access codes</h1>
-    <p>{{ quiz.title }} · {{ 'Unique (no overlap)' if quiz.allocation_mode == 'unique' else 'Randomized' }} · {{ quiz.questions_per_student }} questions per student</p>
-    <section class="glass-card">
-        <h2>Share the quiz</h2>
-        <label for="quiz-url">Quiz link</label>
-        <input id="quiz-url" readonly value="{{ url_for('take_quiz', quiz_id=quiz.id) }}" onfocus="this.select()">
-        <p>Send the same link to every student and privately give each student a different code below. A code allows one successful submission. Refreshing the quiz keeps the same assigned questions.</p>
-        <div class="actions"><a class="btn btn-primary" href="{{ url_for('take_quiz',quiz_id=quiz.id,change=1) }}">Open student entry</a></div>
-    </section>
-    <section class="glass-card">
-        <h2>{{ codes|length }} access codes</h2>
-        <table><thead><tr><th scope="col">Student slot</th><th scope="col">Access code</th><th scope="col">Status</th></tr></thead>
-        <tbody>{% for code in codes %}<tr><td>{{ loop.index }}</td><td><code>{{ code.access_code }}</code></td><td>{% if code.attempt_id %}<a href="{{ url_for('attempt_detail', attempt_id=code.attempt_id) }}">Submitted ↗</a>{% else %}Available{% endif %}</td></tr>{% endfor %}</tbody></table>
-    </section>
-</div>
+<section class="glass" style="width:90%;max-width:850px;margin:40px auto;padding:30px;box-sizing:border-box;">
+
+    <a href="{{ url_for('teacher_dashboard') }}"
+       class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+
+    <h1 style="margin-top:24px;">Share Quiz</h1>
+    <h2>{{ quiz.title }}</h2>
+
+    <p>Share the same link with all your students.
+       Each student enters their name and receives
+       an automatically assigned question set.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin:28px 0;">
+
+        <div class="glass" style="padding:20px;">
+            <p>Student Capacity</p>
+            <h2>{{ codes|length }}</h2>
+        </div>
+
+        <div class="glass" style="padding:20px;">
+            <p>Questions per Student</p>
+            <h2>{{ quiz.questions_per_student }}</h2>
+        </div>
+
+        <div class="glass" style="padding:20px;">
+            <p>Submitted</p>
+            <h2>{{ codes|rejectattr('attempt_id','none')|list|length }}</h2>
+        </div>
+
+    </div>
+
+    <h3>Common Quiz Link</h3>
+
+    <input type="text"
+           id="quiz-link"
+           value="{{ url_for('take_quiz', quiz_id=quiz.id, _external=True) }}"
+           readonly
+           style="width:100%;padding:15px;margin:15px 0;box-sizing:border-box;border-radius:12px;background:var(--input-background);color:var(--text-primary);border:1px solid var(--glass-border);">
+
+    <button type="button"
+            class="btn btn-primary"
+            id="copy-link"
+            style="width:100%;justify-content:center;">
+        <i data-lucide="copy"></i>
+        Copy Quiz Link
+    </button>
+
+    <p id="copy-status" role="status"
+       style="text-align:center;margin:15px 0;"></p>
+
+    <div class="glass" style="padding:20px;margin-top:24px;">
+        <h3>How it works</h3>
+        <p>1. Share the common link with your students.</p>
+        <p>2. Students enter their names.</p>
+        <p>3. Question sets are assigned automatically.</p>
+        <p>4. Students submit and receive their results.</p>
+        <p>5. Track submissions from your teacher dashboard.</p>
+    </div>
+
+</section>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-const quizLink=document.getElementById('quiz-url');
-if(quizLink) quizLink.value=new URL(quizLink.value,window.location.origin).href;
+document.getElementById("copy-link").addEventListener("click", async () => {
+    const field = document.getElementById("quiz-link");
+    const status = document.getElementById("copy-status");
+
+    try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = "Quiz link copied successfully!";
+    } catch {
+        field.select();
+        status.textContent = "Press Ctrl+C to copy the selected link.";
+    }
+});
 </script>
 {% endblock %}

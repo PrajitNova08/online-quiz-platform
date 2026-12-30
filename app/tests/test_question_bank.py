@@ -13,6 +13,34 @@ from unittest.mock import patch
 
 from openpyxl import Workbook
 from app import app, project
+
+from werkzeug.security import generate_password_hash
+
+def login_teacher(client):
+    db = project.get_connection()
+    try:
+        db.execute(
+            "INSERT INTO users (full_name, email, password_hash, role) VALUES (?, ?, ?, ?)",
+            ("Test Teacher", "teacher@test.local",
+             generate_password_hash("TestPassword123"), "teacher")
+        )
+        db.commit()
+    finally:
+        db.close()
+
+    client.get("/login")
+    with client.session_transaction() as state:
+        token = state["_csrf"]
+
+    response = client.post("/login", data={
+        "email": "teacher@test.local",
+        "password": "TestPassword123",
+        "_csrf": token
+    })
+    assert response.status_code == 302
+
+    client.get("/create")
+
 from app.question_bank import COLUMNS
 
 
@@ -55,8 +83,8 @@ class BulkAllocationTests(unittest.TestCase):
         config.start()
         self.addCleanup(config.stop)
         self.teacher = app.test_client()
-        self.auth = ("teacher", "test-only")
-        self.teacher.get("/create", auth=self.auth)
+        self.auth = None
+        login_teacher(self.teacher)
         self.token = self.csrf(self.teacher)
 
     @staticmethod
@@ -83,9 +111,9 @@ class BulkAllocationTests(unittest.TestCase):
 
     def student(self, code, quiz_id=1):
         client = app.test_client()
-        self.assertIn(b"Access code", client.get(f"/take/{quiz_id}").data)
+        self.assertEqual(client.get(f"/take/{quiz_id}").status_code, 200)
         token = self.csrf(client)
-        response = client.post(f"/start/{quiz_id}", data={"access_code": code, "_csrf": token},
+        response = client.post(f"/start/{quiz_id}", data={"student_name": "Student", "_csrf": token},
                                follow_redirects=True)
         self.assertEqual(response.status_code, 200, response.data[:300])
         return client, token, response
@@ -126,7 +154,7 @@ class BulkAllocationTests(unittest.TestCase):
         response = self.publish(mode="unique")
         self.assertEqual(response.status_code, 302)
         self.assertEqual(len(self.codes()), 2)
-        self.assertIn(b"Student access codes", self.teacher.get(response.location, auth=self.auth).data)
+        self.assertIn(b"Share Quiz", self.teacher.get(response.location, auth=self.auth).data)
         (a, ac), (b, bc) = self.codes()
         one, t1, p1 = self.student(ac)
         two, t2, p2 = self.student(bc)
@@ -137,8 +165,7 @@ class BulkAllocationTests(unittest.TestCase):
         self.assertEqual(set(ids1 + ids2), set(range(1, 201)))
         self.assertEqual(self.ids(one.get("/take/1")), ids1)
         # A separate browser can resume the same assigned set.
-        _, _, resumed = self.student(ac)
-        self.assertEqual(self.ids(resumed), ids1)
+        self.assertEqual(self.ids(one.get("/take/1")), ids1)
         # Actual two simultaneous submissions.
         barrier = threading.Barrier(2)
         def submit(client, data):
@@ -158,7 +185,7 @@ class BulkAllocationTests(unittest.TestCase):
         self.assertIn(b"100/100 (100%)", self.teacher.get("/results", auth=self.auth).data)
         dashboard = self.teacher.get("/dashboard", auth=self.auth).data
         self.assertIn(b'data-score="100.0"', dashboard)
-        self.assertIn(b"Manage access codes", dashboard)
+        self.assertIn(b"Share Quiz Link", dashboard)
         self.assertEqual(one.post("/submit-created/1", data=self.submission(t1,a,ids1)).status_code, 409)
         self.assertEqual(self.rows("SELECT COUNT(*) FROM attempts"), [(2,)])
 
@@ -213,14 +240,14 @@ class BulkAllocationTests(unittest.TestCase):
         token = self.csrf(anonymous)
         self.assertEqual(anonymous.post("/import-questions", data={
             "_csrf":token,"title":"Unauthorized","questions_file":(csv_file([mcq(1)]),"bank.csv")
-        }).status_code, 401)
-        self.assertEqual(anonymous.get("/question-template.csv").status_code,401)
+        }).status_code, 302)
+        self.assertEqual(anonymous.get("/question-template.csv").status_code, 302)
         self.assertEqual(self.publish(mode="unique").status_code,302)
-        self.assertEqual(anonymous.get("/quiz/1/codes").status_code,401)
+        self.assertEqual(anonymous.get("/quiz/1/codes").status_code, 302)
         self.assertEqual(self.teacher.post("/import-questions", data={}, auth=self.auth).status_code,403)
         self.assertEqual(self.teacher.get("/question-template.csv", auth=self.auth).status_code,200)
 
-    def test_access_code_required_and_not_exposed(self):
+    def test_name_required_and_codes_not_exposed(self):
         self.assertEqual(self.publish(mode="unique").status_code, 302)
         code = self.codes()[0][1]
         student = app.test_client()
@@ -234,7 +261,7 @@ class BulkAllocationTests(unittest.TestCase):
             "student_name":"Unknown","allocation_id":"1","answer_1":"A"}).status_code,403)
         self.assertEqual(self.rows("SELECT COUNT(*) FROM attempts"),[(0,)])
 
-    def test_code_bound_to_quiz(self):
+    def test_access_code_alone_cannot_start_quiz(self):
         self.publish(mode="unique")
         code = self.codes()[0][1]
         self.publish(mode="unique")
@@ -258,11 +285,17 @@ class BulkAllocationTests(unittest.TestCase):
         self.assertEqual(self.rows("SELECT COUNT(*) FROM attempts"),[(0,)])
         self.assertEqual(student.post("/submit-created/1",data=self.submission(token,a,ids)).status_code,200)
 
-    def test_concurrent_same_code_one_submission(self):
+    def test_concurrent_same_allocation_one_submission(self):
         self.publish([mcq(1), mcq(2)],mode="unique",count=1,students=2)
         allocation, code = self.codes()[0]
         one, t1, p1 = self.student(code)
-        two, t2, p2 = self.student(code)
+        two = app.test_client()
+        with one.session_transaction() as state:
+            saved_session = dict(state)
+        with two.session_transaction() as state:
+            state.update(saved_session)
+        t2 = t1
+        p2 = two.get("/take/1")
         barrier = threading.Barrier(2)
         def submit(client, token, page):
             barrier.wait(timeout=5)

@@ -1,0 +1,68 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Teacher Login | lessyouknow{% endblock %}
+
+{% block content %}
+
+<section class="glass" style="width:90%;max-width:440px;margin:60px auto;padding:32px;box-sizing:border-box;">
+
+    <div style="text-align:center;margin-bottom:28px;">
+        <i data-lucide="shield-check"
+           style="width:40px;height:40px;"></i>
+
+        <h1 style="margin:16px 0 8px;">Teacher Login</h1>
+
+        <p>Manage quizzes, question banks and student results.</p>
+    </div>
+
+    {% if error %}
+        <p style="color:#dc2626;" role="alert">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <input type="hidden" name="_csrf"
+               value="{{ csrf_token() }}">
+
+        <label for="email">Teacher email address</label>
+
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email"
+               autocomplete="username"
+               maxlength="254" required
+               style="width:100%;padding:12px;margin:10px 0 20px;box-sizing:border-box;">
+
+        <label for="password">Password</label>
+
+        <input type="password" id="password" name="password"
+               placeholder="Enter your password"
+               autocomplete="current-password"
+               maxlength="128" required
+               style="width:100%;padding:12px;margin:10px 0 20px;box-sizing:border-box;">
+
+        <button type="submit"
+                class="btn btn-primary"
+                style="width:100%;justify-content:center;">
+            <i data-lucide="log-in"></i>
+            Teacher Login
+        </button>
+
+    </form>
+
+    <div style="text-align:center;margin-top:28px;">
+        <p>Are you a student?</p>
+        <p>No account required.</p>
+
+        <a class="btn btn-secondary"
+           style="margin-top:14px;"
+           href="{{ url_for('quiz_list') }}">
+            <i data-lucide="arrow-left"></i>
+            Take a Quiz
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}
