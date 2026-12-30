@@ -1,8 +1,10 @@
-# Evalora — Online Quiz Platform
+# lessyouknow — Online Quiz Platform
 
-**Create. Assess. Improve.**
+**find out how much.**
 
-Evalora is a Flask application for creating quizzes, collecting student responses and publishing scores immediately after submission. It stores quizzes, attempts and individual answers in SQLite.
+lessyouknow is a Flask application for creating quizzes, collecting student responses and publishing scores immediately after submission. It stores quizzes, attempts and individual answers in SQLite.
+
+**Formerly Evalora.** This is the same application, with a refreshed brand. The existing repository, demo URL, data model and environment variable names are unchanged. See the [rebranding change record](docs/rebranding.md).
 
 [Open the Render demo](https://online-quiz-platform-im2n.onrender.com/) · [User guide](docs/user-guide.md) · [CI runs](https://github.com/PrajitNova08/online-quiz-platform/actions)
 

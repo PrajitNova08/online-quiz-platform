@@ -1,9 +1,9 @@
-# Evalora — Use Case Diagram
+# lessyouknow — Use Case Diagram
 
 ## 1. Overview
 
 This diagram represents the interactions between
-users and the Evalora Online Quiz Platform.
+users and the lessyouknow Online Quiz Platform.
 
 ## 2. Use Case Diagram
 
@@ -13,7 +13,7 @@ flowchart LR
     T[Teacher]
     S[Student]
 
-    subgraph Evalora Online Quiz Platform
+    subgraph lessyouknow Online Quiz Platform
 
         UC1([Create Quiz])
         UC2([Configure MCQ Questions])

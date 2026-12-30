@@ -1,10 +1,10 @@
-# Evalora — Application architecture
+# lessyouknow — Application architecture
 
 Version 1.1 · 24 December 2026 · Draft for review
 
 ## 1. Request flow
 
-Evalora is a server-rendered Flask application. `run.py` starts local development; the hosted demonstration uses Gunicorn. `app/__init__.py` initializes Flask. Templates share `app/templates/base.html`; CSS and JavaScript live in `app/static`.
+lessyouknow is a server-rendered Flask application. `run.py` starts local development; the hosted demonstration uses Gunicorn. `app/__init__.py` initializes Flask. Templates share `app/templates/base.html`; CSS and JavaScript live in `app/static`.
 
 ```mermaid
 flowchart LR

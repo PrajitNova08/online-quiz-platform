@@ -1,4 +1,4 @@
-# Evalora — System Architecture Diagram
+# lessyouknow — System Architecture Diagram
 
 ```mermaid
 flowchart TD

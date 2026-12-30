@@ -1,4 +1,4 @@
-# Evalora security review
+# lessyouknow security review
 
 Version 1.0 | 24 December 2026 | Draft for review
 Reported application baseline: `aac7493` | Scope: internship prototype
@@ -18,7 +18,7 @@ Flask creates the application and imports project and security. The security mod
 | `view_results` | List attempts | Shared teacher login |
 | `attempt_detail` | Read an individual report | Shared teacher login |
 
-The hook requires HTTP Basic, username `teacher`, and a nonempty configured password. It compares password bytes using `secrets.compare_digest`. Missing or incorrect credentials produce HTTP 401 with a Basic challenge in the Evalora realm. An empty configured password denies access. Use HTTPS outside loopback: Basic credentials are encoded, not encrypted.
+The hook requires HTTP Basic, username `teacher`, and a nonempty configured password. It compares password bytes using `secrets.compare_digest`. Missing or incorrect credentials produce HTTP 401 with a Basic challenge in the lessyouknow realm. An empty configured password denies access. Use HTTPS outside loopback: Basic credentials are encoded, not encrypted.
 
 Only the four named endpoints receive this check. Student participation does not require a teacher credential. A student name is not proof of identity. The shared credential cannot distinguish teachers, enforce ownership or attribute activity to a specific person. New or renamed endpoints need explicit review.
 

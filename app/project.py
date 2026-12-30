@@ -19,7 +19,8 @@ def problem(message, status=400):
     return render_template_string("""
     <!doctype html><html lang="en"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Online Quiz Platform | {{ status }}</title>
+    <title>lessyouknow | {{ status }}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/lessyouknow-mark.png') }}">
     <main style="max-width:36rem;margin:10vh auto;padding:2rem;font:18px system-ui">
     <h1>{{ heading }}</h1><p>{{ message }}</p>
     <p>Use your browser’s Back button to return to the previous page.</p>
@@ -363,7 +364,7 @@ def question_template():
     writer.writerow(["theory", "What does a CPU do?", "", "", "", "", "",
                      "Processes instructions", "processes, instructions"])
     return Response(content.getvalue(), mimetype="text/csv",
-                    headers={"Content-Disposition": "attachment; filename=evalora-questions.csv"})
+                    headers={"Content-Disposition": "attachment; filename=lessyouknow-questions.csv"})
 
 
 @app.route("/quiz/<int:quiz_id>/codes")

@@ -1,4 +1,4 @@
-# Evalora — Functional requirements summary
+# lessyouknow — Functional requirements summary
 
 Version 1.1 | Application baseline: `aac7493` | 24 December 2026
 

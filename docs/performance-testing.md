@@ -1,8 +1,8 @@
 # Performance and Concurrent User Testing Report
 
-# Evalora — Online Quiz Platform
+# lessyouknow — Online Quiz Platform
 
-**Create. Assess. Improve.**
+**find out how much.**
 
 ---
 
@@ -12,7 +12,7 @@
 |---|---|
 | Document ID | EVALORA-PTR-001 |
 | Document Name | Performance and Concurrent User Testing Report |
-| Project Name | Evalora — Online Quiz Platform |
+| Project Name | lessyouknow — Online Quiz Platform |
 | Version | 1.1 |
 | Revision Date | 24 December 2026 |
 | Current application reference | `aac7493` — not benchmarked |
@@ -37,7 +37,7 @@
 
 This document presents the performance testing methodology,
 execution procedures, measured results, database integrity
-verification and observations associated with Evalora.
+verification and observations associated with lessyouknow.
 
 The primary purpose is to evaluate application behaviour
 when multiple participants submit assessments simultaneously.
@@ -90,7 +90,7 @@ Appendices: A. Volume and warm pages · B. Analytics accuracy · C. Secured-buil
 The two runs recorded 235 successful requests: 85 submissions and 150 sequential page reads. At 50 simultaneous submissions, P95 was 1.197 seconds. With 1,000 stored attempts, the slowest page by P95 was Results at 43.7 ms. These workloads measure different operations and should not share a latency target.
 
 Performance testing was conducted to evaluate the ability
-of Evalora to process concurrent assessment submissions
+of lessyouknow to process concurrent assessment submissions
 while maintaining scoring accuracy and database integrity.
 
 Three concurrent submission scenarios were executed using
@@ -141,7 +141,7 @@ and one theoretical question.
 
 The primary objective of performance testing is to evaluate
 the responsiveness, reliability and data integrity of
-Evalora under concurrent assessment submissions.
+lessyouknow under concurrent assessment submissions.
 
 ### 3.1 Primary Testing Objectives
 
@@ -1243,7 +1243,7 @@ All three concurrent submission scenarios satisfied
 the applicable proposed acceptance criteria.
 
 The results establish a preliminary local performance
-baseline for Evalora.
+baseline for lessyouknow.
 
 The highest successfully tested concurrent workload
 was 50 simulated assessment submissions.
@@ -1604,7 +1604,7 @@ and do not represent demonstrated application capacity.
 ### 20.1 Executive Conclusion
 
 The completed performance testing demonstrates that
-Evalora successfully processed up to 50 simultaneous
+lessyouknow successfully processed up to 50 simultaneous
 assessment submissions under controlled local testing
 conditions.
 
@@ -1646,7 +1646,7 @@ threshold.
 
 ### 20.3 Capacity Statement
 
-Evalora demonstrated successful processing of 50
+lessyouknow demonstrated successful processing of 50
 concurrent assessment submissions in an isolated
 local testing environment with 100% observed HTTP
 success and no detected loss of expected submissions.
@@ -1708,7 +1708,7 @@ supported application capacity.
 ### 21.3 Document Status
 
 This document represents the revised performance testing
-report for Evalora.
+report for lessyouknow.
 
 The report remains subject to additional performance
 test execution, technical verification, requirements
@@ -1894,6 +1894,6 @@ The displayed average is rounded. Link presence does not establish that each det
 
 **End of Performance and Concurrent User Testing Report**
 
-**Evalora — Online Quiz Platform**
+**lessyouknow — Online Quiz Platform**
 
-**Create. Assess. Improve.**
+**find out how much.**

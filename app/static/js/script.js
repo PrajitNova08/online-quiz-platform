@@ -1,6 +1,6 @@
 /* ==========================================
-   EVALORA
-   Create. Assess. Improve.
+   LESSYOUKNOW
+   find out how much.
    Global JavaScript
    ========================================== */
 
@@ -32,7 +32,7 @@ function initializeTheme() {
     let savedTheme = null;
 
     try {
-        savedTheme = localStorage.getItem("evalora-theme");
+        savedTheme = localStorage.getItem("lessyouknow-theme") ?? localStorage.getItem("evalora-theme");
     } catch {
         savedTheme = null;
     }
@@ -60,7 +60,7 @@ function initializeTheme() {
 
             try {
                 localStorage.setItem(
-                    "evalora-theme",
+                    "lessyouknow-theme",
                     savedTheme
                 );
             } catch {
@@ -353,5 +353,5 @@ window.addEventListener("pageshow", () => {
 
 
 /* ==========================================
-   END OF EVALORA GLOBAL JAVASCRIPT
+   END OF LESSYOUKNOW GLOBAL JAVASCRIPT
    ========================================== */

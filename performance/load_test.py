@@ -35,7 +35,7 @@ app.config["TESTING"] = True
 assert Path(project.DATABASE).resolve() == TEST_ROOT / "quiz.db"
 
 print("=" * 50)
-print("EVALORA PERFORMANCE TESTING")
+print("LESSYOUKNOW PERFORMANCE TESTING")
 print("=" * 50)
 print("Testing environment initialized")
 print("Database isolation verified")

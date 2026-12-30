@@ -28,7 +28,7 @@ if Path(project.DATABASE).resolve() != (TEST_ROOT / "quiz.db").resolve():
 client = app.test_client()
 
 print("=" * 55)
-print("EVALORA DATA ACCURACY TESTING")
+print("LESSYOUKNOW DATA ACCURACY TESTING")
 print("=" * 55)
 print("Testing environment initialized")
 print("Database isolation verified")

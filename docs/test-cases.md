@@ -1,11 +1,11 @@
-# Evalora — Test Case Documentation
+# lessyouknow — Test Case Documentation
 
 ## 1. Document Control
 
 | Field | Details |
 |---|---|
 | Document ID | EVALORA-TCD-001 |
-| Project Name | Evalora — Online Quiz Platform |
+| Project Name | lessyouknow — Online Quiz Platform |
 | Document Type | Test Case Documentation |
 | Version | 1.1 |
 | Author | Prajit D. Sukumar |
@@ -21,7 +21,7 @@
 
 This document defines the test cases, expected outcomes,
 execution results and validation requirements for the
-Evalora Online Quiz Platform.
+lessyouknow Online Quiz Platform.
 
 ## 3. Testing Objectives
 

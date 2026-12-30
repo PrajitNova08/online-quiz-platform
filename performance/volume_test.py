@@ -54,7 +54,7 @@ server_thread = threading.Thread(
 server_thread.start()
 
 print("=" * 55)
-print("EVALORA VOLUME AND PAGE PERFORMANCE TESTING")
+print("LESSYOUKNOW VOLUME AND PAGE PERFORMANCE TESTING")
 print("=" * 55)
 print("Testing environment initialized")
 print("Database isolation verified")
