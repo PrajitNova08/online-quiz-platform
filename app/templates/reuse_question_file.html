@@ -1,0 +1,105 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Reuse Question File | lessyouknow{% endblock %}
+
+{% block content %}
+
+<section class="glass" style="width:90%;max-width:700px;margin:40px auto;padding:30px;box-sizing:border-box;">
+
+    <h1>Reuse Question File</h1>
+
+    <p>Create a new quiz from your saved question bank.</p>
+
+    <div class="glass" style="padding:20px;margin:24px 0;">
+
+        <i data-lucide="file-spreadsheet"></i>
+
+        <h3>{{ file.filename }}</h3>
+
+        <p>{{ file.question_count }} available questions</p>
+
+    </div>
+
+    <form method="POST">
+
+        <input type="hidden" name="_csrf"
+               value="{{ csrf_token() }}">
+
+        <label for="title">New Quiz Title</label>
+
+        <input type="text" id="title" name="title"
+               placeholder="Enter quiz title"
+               maxlength="120" required
+               style="width:100%;padding:12px;margin:12px 0 24px;box-sizing:border-box;">
+
+        <label for="allocation_mode">Question Allocation</label>
+
+        <select id="allocation_mode" name="allocation_mode"
+                style="width:100%;padding:12px;margin:12px 0;">
+
+            <option value="standard">Same questions for everyone</option>
+            <option value="random">Random questions per student</option>
+            <option value="unique">Unique questions per student</option>
+
+        </select>
+
+        <div id="allocation-options" hidden>
+
+            <label for="questions_per_student">
+                Questions per student
+            </label>
+
+            <input type="number" id="questions_per_student"
+                   name="questions_per_student"
+                   min="1" max="{{ file.question_count }}"
+                   value="{{ file.question_count }}"
+                   style="width:100%;padding:12px;margin:12px 0;box-sizing:border-box;">
+
+            <label for="student_count">Number of students</label>
+
+            <input type="number" id="student_count"
+                   name="student_count"
+                   min="1" max="200" value="1"
+                   style="width:100%;padding:12px;margin:12px 0;box-sizing:border-box;">
+
+        </div>
+
+        <button type="submit" class="btn btn-primary"
+                style="width:100%;justify-content:center;margin-top:24px;">
+
+            <i data-lucide="check-circle"></i>
+            Create Quiz
+
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('saved_question_bank') }}"
+       class="btn btn-secondary"
+       style="margin-top:20px;">
+
+        <i data-lucide="arrow-left"></i>
+        Back to Question Bank
+
+    </a>
+
+</section>
+
+<script>
+    const mode = document.getElementById("allocation_mode");
+    const options = document.getElementById("allocation-options");
+
+    function updateAllocation() {
+        options.hidden = mode.value === "standard";
+
+        options.querySelectorAll("input").forEach(input => {
+            input.disabled = options.hidden;
+            input.required = !options.hidden;
+        });
+    }
+
+    mode.addEventListener("change", updateAllocation);
+    updateAllocation();
+</script>
+
+{% endblock %}

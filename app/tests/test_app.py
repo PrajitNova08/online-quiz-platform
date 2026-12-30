@@ -6,13 +6,41 @@ from unittest.mock import patch
 
 from app import app, project
 
+from werkzeug.security import generate_password_hash
+
+def login_teacher(client):
+    db = project.get_connection()
+    try:
+        db.execute(
+            "INSERT INTO users (full_name, email, password_hash, role) VALUES (?, ?, ?, ?)",
+            ("Test Teacher", "teacher@test.local",
+             generate_password_hash("TestPassword123"), "teacher")
+        )
+        db.commit()
+    finally:
+        db.close()
+
+    client.get("/login")
+    with client.session_transaction() as state:
+        token = state["_csrf"]
+
+    response = client.post("/login", data={
+        "email": "teacher@test.local",
+        "password": "TestPassword123",
+        "_csrf": token
+    })
+    assert response.status_code == 302
+
+    client.get("/create")
+
+
 
 
 class TeacherClient:
     def __init__(self):
         self.raw = app.test_client()
-        self.auth = ("teacher", app.config["TEACHER_PASSWORD"])
-        self.raw.get("/quiz")
+        self.auth = None
+        login_teacher(self.raw)
         with self.raw.session_transaction() as state:
             self.token = state["_csrf"]
 
@@ -33,8 +61,6 @@ class OnlineQuizPlatformTests(unittest.TestCase):
         self.addCleanup(app.config.update, TESTING=app.config['TESTING'])
         app.config['TESTING'] = True
         project.init_db()
-        self.addCleanup(app.config.update, TEACHER_PASSWORD=app.config["TEACHER_PASSWORD"])
-        app.config["TEACHER_PASSWORD"] = os.urandom(24).hex()
         self.client = TeacherClient()
         self.mcq = {
             'title': 'Python Basics Test', 'question_1': 'What is Python?',
@@ -55,8 +81,8 @@ class OnlineQuizPlatformTests(unittest.TestCase):
 
     def test_private_routes(self):
         for url in ("/results", "/dashboard", "/attempt/1", "/create"):
-            self.assertEqual(self.client.raw.get(url).status_code, 401)
-            self.assertEqual(self.client.raw.get(url, auth=("teacher", "wrong")).status_code, 401)
+            self.assertEqual(app.test_client().get(url).status_code, 302)
+            self.assertEqual(app.test_client().get(url, auth=("teacher", "wrong")).status_code, 302)
 
     def test_csrf(self):
         raw = self.client.raw
@@ -76,13 +102,13 @@ class OnlineQuizPlatformTests(unittest.TestCase):
         url = f"/submit-created/{quiz}"
         self.assertEqual(self.client.raw.post(url, data=data).status_code, 403)
         self.assertEqual(student.post(url, data=data).status_code, 200)
-        self.assertEqual(student.get("/attempt/1").status_code, 401)
+        self.assertEqual(student.get("/attempt/1").status_code, 302)
         self.assertEqual(self.client.get("/attempt/1").status_code, 200)
 
     def test_homepage_loads(self):
         response = self.client.get('/')
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b'Online Quiz Platform', response.data)
+        self.assertIn(b'lessyouknow', response.data)
 
     def test_quiz_creation(self):
         response = self.client.post('/create', data=self.mcq)

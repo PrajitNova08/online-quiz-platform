@@ -65,6 +65,24 @@ DATABASE = os.path.abspath(
 
 
 def get_connection():
+    backend = os.getenv("DATABASE_BACKEND", "sqlite").lower()
+
+    if backend == "turso":
+        from app.cloud_database import connect_cloud
+        import tempfile
+
+        replica_path = os.path.join(
+            tempfile.gettempdir(),
+            f"lessyouknow-{os.getpid()}.db"
+        )
+
+        connection = connect_cloud(replica_path)
+        connection.execute("PRAGMA foreign_keys = ON")
+        return connection
+
+    if backend != "sqlite":
+        raise RuntimeError("Unsupported database backend")
+
     connection = sqlite3.connect(DATABASE)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
@@ -75,6 +93,31 @@ def init_db():
     connection = get_connection()
     connection.execute("BEGIN IMMEDIATE")
 
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS uploaded_files (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            filename TEXT NOT NULL,
+            file_content BLOB NOT NULL,
+            file_size INTEGER NOT NULL,
+            question_count INTEGER NOT NULL,
+            uploaded_by INTEGER NOT NULL,
+            uploaded_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (uploaded_by) REFERENCES users(id)
+        )
+    """)
+
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            full_name TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+            password_hash TEXT NOT NULL,
+            role TEXT NOT NULL CHECK (
+                role IN ('teacher', 'student')
+            ),
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
     connection.execute("""
         CREATE TABLE IF NOT EXISTS quizzes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -181,6 +224,25 @@ def init_db():
             attempt_id INTEGER UNIQUE REFERENCES attempts(id)
         )
     """)
+    allocation_columns = {
+        row["name"]
+        for row in connection.execute(
+            "PRAGMA table_info(quiz_allocations)"
+        )
+    }
+
+    if "student_name" not in allocation_columns:
+        connection.execute("""
+            ALTER TABLE quiz_allocations
+            ADD COLUMN student_name TEXT
+        """)
+
+    if "claimed_at" not in allocation_columns:
+        connection.execute("""
+            ALTER TABLE quiz_allocations
+            ADD COLUMN claimed_at TEXT
+        """)
+
     connection.execute("""
         CREATE TABLE IF NOT EXISTS allocated_questions (
             allocation_id INTEGER NOT NULL REFERENCES quiz_allocations(id),
@@ -314,7 +376,7 @@ def create():
     return render_template("create.html")
 
 
-def publish_quiz(title, questions_data):
+def publish_quiz(title, questions_data, uploaded_file=None):
     try:
         mode, count, students = allocation_settings(request.form, len(questions_data))
     except ValueError as error:
@@ -336,6 +398,23 @@ def publish_quiz(title, questions_data):
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (quiz_id, *data)).lastrowid)
         create_assignments(connection, quiz_id, ids, mode, count, students)
+
+        if uploaded_file is not None:
+            filename, content = uploaded_file
+
+            connection.execute("""
+                INSERT INTO uploaded_files
+                (filename, file_content, file_size,
+                 question_count, uploaded_by)
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                filename,
+                content,
+                len(content),
+                len(questions_data),
+                session["user_id"]
+            ))
+
     if mode != "standard":
         return redirect(url_for("allocation_codes", quiz_id=quiz_id))
     return render_template("quiz_created.html", quiz_id=quiz_id)
@@ -348,11 +427,30 @@ def bulk_import():
         return problem("Enter a quiz title.")
     if len(request.files.getlist("questions_file")) != 1:
         return problem("Choose exactly one question file.")
+    file = request.files["questions_file"]
+
     try:
-        data = import_questions(request.files["questions_file"])
+        data = import_questions(file)
+
+        file.stream.seek(0)
+        content = file.stream.read(1024 * 1024 + 1)
+
+        if len(content) > 1024 * 1024:
+            return problem("File exceeds the storage limit.")
+
+        filename = file.filename.replace(chr(92), "/").split("/")[-1]
+
+        if not filename or len(filename) > 255:
+            return problem("Invalid filename.")
+
     except ValueError as error:
         return problem(str(error))
-    return publish_quiz(title, data)
+
+    return publish_quiz(
+        title,
+        data,
+        uploaded_file=(filename, content)
+    )
 
 
 @app.route("/question-template.csv")
@@ -413,27 +511,90 @@ def current_allocation(db, quiz_id):
     """, (quiz_id, active.get(str(quiz_id)))).fetchone()
 
 
+
 @app.route("/start/<int:quiz_id>", methods=["POST"])
 def start_allocated_quiz(quiz_id):
-    code = request.form.get("access_code", "").strip()
-    with closing(get_connection()) as db:
-        quiz = db.execute("SELECT * FROM quizzes WHERE id = ?", (quiz_id,)).fetchone()
+    student_name = request.form.get("student_name", "").strip()
+
+    if not student_name or len(student_name) > 100:
+        return problem("Please enter a valid student name.")
+
+    with closing(get_connection()) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+
+        quiz = db.execute(
+            "SELECT * FROM quizzes WHERE id = ?",
+            (quiz_id,)
+        ).fetchone()
+
         if not quiz or quiz["allocation_mode"] == "standard":
             return problem("Allocated quiz not found.", 404)
-        allocation = db.execute("""
-            SELECT * FROM quiz_allocations WHERE quiz_id = ? AND access_code = ?
-        """, (quiz_id, code)).fetchone()
+
+        allocation = current_allocation(db, quiz_id)
+
+        if allocation:
+            if allocation["attempt_id"] is not None:
+                return problem(
+                    "You have already submitted this quiz.", 409
+                )
+
+            if allocation["student_name"] not in (None, student_name):
+                return problem(
+                    "A quiz is already active in this browser.", 409
+                )
+
+        else:
+            allocation = db.execute("""
+                SELECT * FROM quiz_allocations
+                WHERE quiz_id = ?
+                  AND attempt_id IS NULL
+                  AND claimed_at IS NULL
+                ORDER BY id
+                LIMIT 1
+            """, (quiz_id,)).fetchone()
+
         if not allocation:
-            return render_template("start_allocated.html", quiz=quiz,
-                                   error="Invalid access code. Check with your teacher."), 400
-        if allocation["attempt_id"] is not None:
-            return render_template("start_allocated.html", quiz=quiz,
-                                   error="This code has already been used to submit a quiz."), 409
+            return render_template(
+                "start_allocated.html",
+                quiz=quiz,
+                error="All available student slots have been reserved. Contact your teacher."
+            ), 409
+
+        db.execute("""
+            UPDATE quiz_allocations
+            SET student_name = ?,
+                claimed_at = COALESCE(claimed_at, CURRENT_TIMESTAMP)
+            WHERE id = ?
+        """, (student_name, allocation["id"]))
+
+        allocation_id = allocation["id"]
+
     active = dict(session.get("quiz_allocations", {}))
     active.pop(str(quiz_id), None)
-    active[str(quiz_id)] = allocation["id"]
-    # Keep the signed session cookie small; codes can resume older assignments.
-    session["quiz_allocations"] = dict(list(active.items())[-8:])
+    active[str(quiz_id)] = allocation_id
+
+    session["quiz_allocations"] = dict(
+        list(active.items())[-8:]
+    )
+
+    return redirect(url_for("take_quiz", quiz_id=quiz_id))
+
+
+
+@app.route("/join/<int:quiz_id>/<token>")
+def open_student_link(quiz_id, token):
+    if len(token) > 128:
+        return problem("Invalid quiz link.", 404)
+
+    with closing(get_connection()) as db:
+        allocation = db.execute("""
+            SELECT id FROM quiz_allocations
+            WHERE quiz_id = ? AND access_code = ?
+        """, (quiz_id, token)).fetchone()
+
+        if not allocation:
+            return problem("Invalid quiz link.", 404)
+
     return redirect(url_for("take_quiz", quiz_id=quiz_id))
 
 
@@ -446,7 +607,10 @@ def take_quiz(quiz_id):
         allocation = None
         if quiz["allocation_mode"] != "standard":
             allocation = current_allocation(db, quiz_id)
-            if request.args.get("change") or not allocation or allocation["attempt_id"] is not None:
+            if allocation and allocation["attempt_id"] is not None:
+                return problem("You have already submitted this quiz.", 409)
+
+            if not allocation or not allocation["claimed_at"]:
                 return render_template("start_allocated.html", quiz=quiz)
             questions = assigned_questions(db, quiz_id, allocation["id"])
         else:
@@ -497,9 +661,12 @@ def submit_created_quiz(quiz_id):
         if quiz["allocation_mode"] != "standard":
             allocation = current_allocation(db, quiz_id)
             if not allocation or request.form.get("allocation_id") != str(allocation["id"]):
-                return problem("Open the quiz with your assigned access code first.", 403)
+                return problem("Please start the quiz before submitting.", 403)
             if allocation["attempt_id"] is not None:
-                return problem("This access code has already submitted a quiz.", 409)
+                return problem("This assigned quiz has already been submitted.", 409)
+            if allocation["student_name"]:
+                student_name = allocation["student_name"]
+
             questions = assigned_questions(db, quiz_id, allocation["id"])
             if len(questions) != quiz["questions_per_student"]:
                 return problem("The assigned question set is unavailable. Contact your teacher.")
@@ -702,4 +869,58 @@ def teacher_dashboard():
         stats=stats,
         total_quizzes=total_quizzes,
         quiz_stats=quiz_stats
+    )
+
+
+@app.route("/question-bank")
+def saved_question_bank():
+    with closing(get_connection()) as db:
+        files = db.execute("""
+            SELECT id, filename, file_size,
+                   question_count, uploaded_at
+            FROM uploaded_files
+            WHERE uploaded_by = ?
+            ORDER BY id DESC
+        """, (session["user_id"],)).fetchall()
+
+    return render_template(
+        "question_bank.html",
+        files=files
+    )
+
+
+@app.route("/question-bank/<int:file_id>/reuse", methods=["GET", "POST"])
+def reuse_question_file(file_id):
+    from werkzeug.datastructures import FileStorage
+
+    with closing(get_connection()) as db:
+        file = db.execute("""
+            SELECT * FROM uploaded_files
+            WHERE id = ? AND uploaded_by = ?
+        """, (file_id, session["user_id"])).fetchone()
+
+    if not file:
+        return problem("Saved question file not found.", 404)
+
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()
+
+        if not title or len(title) > 120:
+            return problem("Enter a valid quiz title.")
+
+        stored_file = FileStorage(
+            stream=io.BytesIO(file["file_content"]),
+            filename=file["filename"]
+        )
+
+        try:
+            data = import_questions(stored_file)
+        except ValueError as error:
+            return problem(str(error))
+
+        return publish_quiz(title, data)
+
+    return render_template(
+        "reuse_question_file.html",
+        file=file
     )
