@@ -1,3 +1,4 @@
+import uuid
 """Regression tests for bulk import and persisted question allocation."""
 import csv
 import io
@@ -113,7 +114,7 @@ class BulkAllocationTests(unittest.TestCase):
         client = app.test_client()
         self.assertEqual(client.get(f"/take/{quiz_id}").status_code, 200)
         token = self.csrf(client)
-        response = client.post(f"/start/{quiz_id}", data={"student_name": "Student", "_csrf": token},
+        response = client.post(f"/start/{quiz_id}", data={"student_name": "Student", "student_id": uuid.uuid4().hex, "_csrf": token},
                                follow_redirects=True)
         self.assertEqual(response.status_code, 200, response.data[:300])
         return client, token, response
@@ -134,7 +135,7 @@ class BulkAllocationTests(unittest.TestCase):
         page = self.teacher.get("/take/1")
         self.assertEqual(len(self.ids(page)), 200)
         self.assertEqual(self.codes(), [])
-        data = {"student_name": "Sample", "_csrf": self.token,
+        data = {"student_name": "Sample", "student_id": uuid.uuid4().hex, "_csrf": self.token,
                 **{f"answer_{i}": "A" for i in self.ids(page)}}
         response = self.teacher.post("/submit-created/1", data=data)
         self.assertIn(b"200/200", response.data)
@@ -146,7 +147,7 @@ class BulkAllocationTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(self.rows("SELECT question_type, keywords FROM questions ORDER BY id"),
                          [("mcq", ""), ("theory", "processing, instructions")])
-        answer = self.teacher.post("/submit-created/1", data={"student_name":"Sample",
+        answer = self.teacher.post("/submit-created/1", data={"student_name":"Sample", "student_id": uuid.uuid4().hex,
             "_csrf":self.token, "answer_1":"A", "answer_2":"processing instructions"})
         self.assertIn(b"2/2", answer.data)
 
