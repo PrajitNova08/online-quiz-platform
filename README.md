@@ -11,7 +11,8 @@ Evalora is a Flask application for creating quizzes, collecting student response
 ## What you can do
 
 - **Students** can take a quiz without an account and see their score immediately.
-- **Teachers** can create mixed quizzes, inspect individual answers and compare quiz performance using a shared teacher login.
+- **Teachers** can create mixed quizzes manually or import up to 500 questions from CSV/Excel, allocate fixed shuffled sets to students, inspect answers and compare quiz performance using a shared teacher login.
+- **Individual sets**: choose randomized or non-overlapping allocation, specify questions per student and issue one code per student. See the [feature guide and SDLC change record](docs/bulk-import-allocation.md).
 
 ## Architecture
 
@@ -57,6 +58,7 @@ Open http://127.0.0.1:5000 in a browser. Press Ctrl+C in the terminal to stop th
 2. For multiple-choice questions, enter four distinct options and select the correct one. For written questions, provide a reference answer and comma-separated keywords.
 3. Open **Quizzes**, select the quiz, enter a sample name and submit your answers. The score appears immediately.
 4. Open **Results** to review individual responses and submission times in IST. Use **Dashboard** to compare attempt counts and score percentages across quizzes.
+5. For the 200-question example, upload [demo-question-bank.csv](examples/demo-question-bank.csv), choose **Unique**, enter 100 questions per student and 2 students, and share the generated codes privately.
 
 ## How scoring works
 
@@ -81,6 +83,7 @@ The suite covers page loading, input validation, quiz creation, submission, writ
 | `run.py` | Local development entry point |
 | `app/__init__.py` | Flask application setup |
 | `app/project.py` | Routes, scoring and SQLite operations |
+| `app/question_bank.py` | CSV/XLSX parsing, allocation and validation |
 | `app/templates/` | Jinja page templates and shared layout |
 | `app/static/` | Styles, theme controls and browser interactions |
 | `app/tests/test_app.py` | Automated tests |
@@ -93,7 +96,7 @@ The suite covers page loading, input validation, quiz creation, submission, writ
 
 ## Security and privacy
 
-Quiz creation, the dashboard, results and attempt details require HTTP Basic authentication. Without a configured `EVALORA_PASSWORD`, teacher access is denied. A shared login does not identify individual teachers or separate their records.
+Quiz creation, spreadsheet import, code management, the dashboard, results and attempt details require HTTP Basic authentication. Without a configured `EVALORA_PASSWORD`, teacher access is denied. A shared login does not identify individual teachers or separate their records.
 
 POST forms require a valid CSRF token. If a form is rejected after a restart, reopen it before retrying. Never commit credentials, session secrets or student databases.
 

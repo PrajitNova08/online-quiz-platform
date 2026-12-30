@@ -365,3 +365,7 @@ The live service returned HTTP 502 and 429 before becoming accessible again. Pre
 ---
 
 **End of Test Case Documentation**
+
+## Feature extension — Bulk import and question allocation
+
+The [feature test matrix](bulk-import-allocation.md#5-validation-and-traceability) adds 17 automated cases to the previous baseline. The original 100 entries are preserved; no historical test results are overwritten.

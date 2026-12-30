@@ -744,3 +744,7 @@ before formal approval.
 ---
 
 **End of Requirements Traceability Matrix**
+
+## Feature extension — Bulk import and question allocation
+
+The [feature traceability and validation matrix](bulk-import-allocation.md#5-validation-and-traceability) maps the additive requirements to 17 new executed tests. The 198 mapped requirements in the original RTM remain the initial baseline.

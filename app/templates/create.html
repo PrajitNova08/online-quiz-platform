@@ -10,10 +10,27 @@
 </style>
 {% endblock %}
 {% block content %}
+<div class="builder">
+<h1>Create a Quiz</h1>
+<p>Build a short quiz manually, or import a question bank from a spreadsheet.</p>
+<div class="line"><a class="btn btn-primary" href="#bulk-builder">Import question bank</a><a class="btn btn-secondary" href="#quiz-builder">Enter questions manually</a></div>
+</div>
+<form class="builder" id="bulk-builder" method="post" action="{{ url_for('bulk_import') }}" enctype="multipart/form-data">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<section>
+<h2>Import questions</h2>
+<p>Upload up to 500 MCQ and theory questions in one CSV or Excel (.xlsx) file. Use the template columns; remove the two sample rows before importing your own questions.</p>
+<a class="btn btn-secondary" href="{{ url_for('question_template') }}">Download CSV template</a>
+<label>Quiz title<input name="title" maxlength="120" required placeholder="e.g. Final assessment"></label>
+<label>Question file<input type="file" name="questions_file" accept=".csv,.xlsx" required></label>
+</section>
+{% include 'allocation_fields.html' %}
+<button class="publish" type="submit">Import and publish quiz →</button>
+</form>
 <form class="builder" id="quiz-builder" method="post" action="{{ url_for('create') }}">
 <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
-<small>QUIZ BUILDER</small><h1>Create a Quiz</h1><p>Mix multiple-choice and written questions in one quiz.</p>
-<section><label>Quiz title<input name="title" placeholder="e.g. Python basics" required></label></section>
+<h2>Manual quiz builder</h2><p>Mix up to five multiple-choice and written questions in one quiz.</p>
+<section><label>Quiz title<input name="title" maxlength="120" placeholder="e.g. Python basics" required></label></section>
 {% for n in range(1,6) %}
 <section data-question {% if n>1 %}hidden{% endif %}>
 <div class="line"><h2><b>{{ n }}</b> Question {{ n }}</h2><label>Question type<select name="question_type_{{ n }}" data-type><option value="mcq">Multiple choice (MCQ)</option><option value="theory">Theoretical answer</option></select></label></div>
@@ -23,6 +40,7 @@
 <div data-theory hidden><label>Expected answer<textarea name="expected_answer_{{ n }}" rows="3" placeholder="Write a reference answer for review"></textarea></label><label>Important keywords<input name="keywords_{{ n }}" placeholder="cpu, processing, instructions"></label><p>Separate keywords with commas. Grading checks for at least 60% of the keywords, not the meaning of the reference answer.</p></div>
 </section>
 {% endfor %}
+{% include 'allocation_fields.html' %}
 <div class="line"><button type="button" class="secondary" id="more">+ Add question</button><button type="button" class="secondary" id="less" hidden>Remove last question</button><small aria-live="polite" id="count"></small><button class="publish" type="submit">Publish Quiz →</button></div>
 </form>
 <script>
@@ -42,5 +60,13 @@
  remove.onclick=()=>{if(size>1){size--;refresh();add.focus();}};
  form.addEventListener('change',refresh);window.addEventListener('pageshow',refresh);refresh();
 })();
+document.querySelectorAll('[data-allocation]').forEach(section=>{
+ const mode=section.querySelector('[data-mode]'), counts=section.querySelector('[data-allocation-counts]');
+ function update(){
+  counts.hidden=mode.value==='standard';
+  counts.querySelectorAll('input').forEach(input=>{input.disabled=counts.hidden;input.required=!counts.hidden;});
+ }
+ mode.addEventListener('change',update);window.addEventListener('pageshow',update);update();
+});
 </script>
 {% endblock %}

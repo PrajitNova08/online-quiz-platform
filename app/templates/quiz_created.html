@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Quiz Published | Evalora{% endblock %}
+{% block content %}
+<section class="container glass-card" style="max-width:740px;margin:44px auto;padding:32px">
+    <h1>Quiz created successfully!</h1>
+    <p>Your quiz is ready for students.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+        <a class="btn btn-primary" href="{{ url_for('take_quiz',quiz_id=quiz_id) }}">Open quiz</a>
+        <a class="btn btn-secondary" href="{{ url_for('quiz_list') }}">View quizzes</a>
+    </div>
+</section>
+{% endblock %}

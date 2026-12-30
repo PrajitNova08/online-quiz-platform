@@ -19,7 +19,7 @@ def secure_requests():
         token = request.form.get("_csrf", "")
         if not token or not secrets.compare_digest(token.encode(), session.get("_csrf", "").encode()):
             abort(403)
-    if request.endpoint in {"create", "teacher_dashboard", "view_results", "attempt_detail"}:
+    if request.endpoint in {"create", "teacher_dashboard", "view_results", "attempt_detail", "bulk_import", "question_template", "allocation_codes"}:
         auth = request.authorization
         password = app.config["TEACHER_PASSWORD"]
         if not (password and auth and auth.type == "basic" and auth.username == "teacher"

@@ -832,3 +832,7 @@ The revision process should include:
 ---
 
 **End of Business Requirements Document**
+
+## Feature extension — Bulk import and question allocation
+
+The mentor-requested bulk import and student-specific allocation business changes are specified in the [feature SDLC change record](bulk-import-allocation.md#1-business-change-and-requirements). The original inventory is retained as the initial baseline.

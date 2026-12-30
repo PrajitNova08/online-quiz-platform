@@ -85,3 +85,7 @@ Open **Dashboard** to review attempt counts and average, highest and lowest scor
 | Entire keyword list | 500 |
 
 Keep a separate copy of practice questions and any demonstration results you need. Do not use the demo for official grades, confidential assessments or real student records.
+
+## Feature extension — Bulk import and question allocation
+
+For spreadsheet import, per-student question sets and teacher-issued access codes, follow the [new feature guide](bulk-import-allocation.md#2-teacher-workflow). Manual creation of up to five questions remains supported.

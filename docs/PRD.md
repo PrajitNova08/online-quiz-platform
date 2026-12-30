@@ -6338,3 +6338,7 @@ Version: 1.0
 Status: Draft – Pending Review
 
 ---
+
+## Feature extension — Bulk import and question allocation
+
+FR-106–FR-112 and NFR-076–NFR-077, plus acceptance criteria for the new import and allocation functionality, are in the [feature SDLC change record](bulk-import-allocation.md#1-business-change-and-requirements). The original requirement inventory is the pre-feature baseline.
