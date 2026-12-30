@@ -29,12 +29,14 @@
 {% if questions %}
 <form id="assessment" method="POST" action="/submit-created/{{ quiz.id }}">
 <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+{% if allocation %}<input type="hidden" name="allocation_id" value="{{ allocation.id }}">{% endif %}
 <section>
 <div class="row"><strong>Quiz progress</strong><span class="meta" id="summary" aria-live="polite">0 of {{ questions|length }} answered</span></div>
 <progress aria-label="Questions answered" max="{{ questions|length }}" value="0"></progress>
 <nav aria-label="Jump to question">{% for q in questions %}<a href="#item-{{ loop.index }}" aria-label="Question {{ loop.index }}">{{ loop.index }}</a>{% endfor %}</nav>
+{% if allocation %}<p class="meta">Your assigned set is fixed. <a href="{{ url_for('take_quiz',quiz_id=quiz.id,change=1) }}">Use another access code</a></p>{% endif %}
 <label for="student"><strong>Student name</strong></label>
-<input type="text" id="student" name="student_name" placeholder="Enter your name" autocomplete="name" required pattern=".*\S.*">
+<input type="text" id="student" name="student_name" placeholder="Enter your name" autocomplete="name" maxlength="100" required pattern=".*\S.*">
 </section>
 {% for question in questions %}
 {% set theory = question.question_type == 'theory' %}
@@ -43,7 +45,7 @@
 <h2 id="prompt-{{ loop.index }}">{{ question.question }}</h2>
 {% if theory %}
 <label for="response-{{ question.id }}">Write your answer</label>
-<textarea id="response-{{ question.id }}" name="answer_{{ question.id }}" rows="5" placeholder="Type your answer here…" required></textarea>
+<textarea id="response-{{ question.id }}" name="answer_{{ question.id }}" rows="5" maxlength="5000" placeholder="Type your answer here…" required></textarea>
 <small>0 characters</small>
 {% else %}
 {% for letter,option in [('A',question.option_a),('B',question.option_b),('C',question.option_c),('D',question.option_d)] %}

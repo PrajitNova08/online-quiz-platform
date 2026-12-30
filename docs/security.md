@@ -84,3 +84,7 @@ Severity ratings are proposed review priorities, not measured scores. Use synthe
 ## 7. Review decision
 
 The prototype has a shared teacher access check and POST token validation. Authentication and role-based authorisation remain partial (FR-090, FR-091, FR-093; NFR-021, NFR-022). NFR-028 is implemented for the reviewed POST flow. These findings do not establish production readiness. Attach current regression evidence and review the outstanding risks before approval.
+
+## Feature extension — Bulk import and question allocation
+
+The [feature security and transaction design](bulk-import-allocation.md#4-technical-design) adds protected import and access-code routes. Codes are bearer credentials, not verified identities.

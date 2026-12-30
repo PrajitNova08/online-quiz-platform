@@ -66,3 +66,7 @@ The dashboard shows quiz and attempt totals and overall and per-quiz average, hi
 SQLite retains responses for review while the database file remains available. The current hosted demonstration uses ephemeral storage; records may disappear after a restart or redeployment. Do not rely on it for permanent assessment records.
 
 See [Deployment](deployment.md), [Test cases](test-cases.md) and [Limitations and future enhancements](limitations-and-future-enhancements.md).
+
+## Feature extension — Bulk import and question allocation
+
+The [feature requirements and acceptance criteria](bulk-import-allocation.md#1-business-change-and-requirements) extend this original scope with bulk import and per-student allocation.

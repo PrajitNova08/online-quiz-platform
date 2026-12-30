@@ -1,0 +1,21 @@
+<section data-allocation>
+    <h2>Question delivery</h2>
+    <label>Allocation mode
+        <select name="allocation_mode" data-mode>
+            <option value="standard">Standard — every student answers all questions</option>
+            <option value="random">Randomized — separate sets, overlap allowed</option>
+            <option value="unique">Unique — no question shared between students</option>
+        </select>
+    </label>
+    <div data-allocation-counts>
+        <div class="choices">
+            <label>Questions per student
+                <input type="number" name="questions_per_student" min="1" max="500" value="100">
+            </label>
+            <label>Number of students (access codes)
+                <input type="number" name="student_count" min="1" max="200" value="2">
+            </label>
+        </div>
+        <p>Each student receives one private, single-submission access code. Unique mode requires enough questions for all students (for example, 200 questions for 2 students × 100 questions).</p>
+    </div>
+</section>

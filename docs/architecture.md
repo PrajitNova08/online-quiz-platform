@@ -66,3 +66,7 @@ Results use saved answer counts as the denominator and fall back to a raw score 
 The database is `quiz.db` at the repository root. Keep it out of Git. The Render demonstration uses ephemeral storage, so records may disappear after redeployment or instance replacement. Use fictional data only. A local backup does not protect hosted records.
 
 Results and dashboard queries are not paginated. Historical local load tests do not establish secured-build or hosted capacity. See [Performance testing](performance-testing.md) and [Limitations and future enhancements](limitations-and-future-enhancements.md).
+
+## Feature extension — Bulk import and question allocation
+
+See the [feature technical design and schema diagram](bulk-import-allocation.md#4-technical-design) for the import and question allocation extension.

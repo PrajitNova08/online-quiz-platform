@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added CSV and XLSX question-bank import (up to 500 questions).
+- Added standard, randomized and non-overlapping per-student question allocation, private access codes and atomic single-submission grading.
+- Preserved existing SQLite records through additive migration; corrected dashboard percentages to use recorded answer counts.
+- Added 17 automated feature tests and a 200-question demonstration CSV. See [change record](docs/bulk-import-allocation.md).
+
 - Prepared setup instructions, dependency list and project documentation.
 
 ## 2026-12-22 — 51837ca

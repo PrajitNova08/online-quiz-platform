@@ -75,3 +75,7 @@ Hosted records were reported missing after service interruptions. The cause was 
 - [ ] Check GitHub Actions for the exact pull-request commit. Record the run link and failing job, if any.
 
 For each defect, record the case ID, commit, environment, reproduction steps, expected and actual outcomes, impact and sanitized evidence. Link the fix and retest result before closing it. See [deployment](deployment.md) and [known limitations](limitations-and-future-enhancements.md).
+
+## Feature extension — Bulk import and question allocation
+
+The [bulk import and allocation test report](bulk-import-allocation.md#5-validation-and-traceability) records the new suite and regression results. Historical performance evidence should not be interpreted as current-build measurements.

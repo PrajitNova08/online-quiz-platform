@@ -60,3 +60,7 @@ For hosted errors, record timestamps and status codes, inspect Render logs and d
 ## 7. Rollback and release boundaries
 
 If a release fails, preserve available data first. Select a known working revision, check schema compatibility, then redeploy and repeat the verification steps. Code rollback does not restore database contents. Before real use, require durable storage, a tested restore procedure, individual access controls and secured-build performance evidence. SQLite remains the demonstration database; migration is not required for this guide.
+
+## Feature extension — Bulk import and question allocation
+
+The feature adds openpyxl and defusedxml to requirements.txt and performs an additive SQLite migration on startup. Back up the database before updating; see the [release checklist](bulk-import-allocation.md#6-limitations-and-release-checklist).

@@ -8858,3 +8858,7 @@ validation and formal approval.
 **End of Technical Requirements Document**
 
 **Evalora — Create. Assess. Improve.**
+
+## Feature extension — Bulk import and question allocation
+
+The technical design, schema additions, migration and transaction rules for bulk import and question allocation are in the [feature SDLC change record](bulk-import-allocation.md#4-technical-design). The original technical baseline is preserved.

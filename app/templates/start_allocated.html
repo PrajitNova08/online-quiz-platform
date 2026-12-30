@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ quiz.title }} | Evalora{% endblock %}
+{% block extra_css %}
+<style>
+.entry{max-width:600px;margin:44px auto;padding:clamp(20px,5vw,38px);overflow-wrap:anywhere}.entry label{display:block;margin-top:24px;font-weight:600}.entry input{display:block;width:100%;box-sizing:border-box;border:1px solid var(--glass-border);border-radius:14px;padding:14px;margin:8px 0 20px;background:var(--input-background);color:inherit;font:inherit}.entry p{margin:12px 0;color:var(--text-secondary)}.entry .error{border-left:3px solid #d44a74;background:#d44a7415;padding:12px;color:var(--text-primary)}
+</style>
+{% endblock %}
+{% block content %}
+<section class="container glass-card entry">
+    <a href="{{ url_for('quiz_list') }}">← Back to Quizzes</a>
+    <h1>{{ quiz.title }}</h1>
+    <p>{{ quiz.questions_per_student }} questions · Individual question set</p>
+    <p>Enter the access code provided by your teacher to begin or resume your assessment.</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('start_allocated_quiz', quiz_id=quiz.id) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label for="access-code">Access code</label>
+        <input id="access-code" name="access_code" type="text" required maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="btn btn-primary" type="submit">Start assessment →</button>
+    </form>
+</section>
+{% endblock %}

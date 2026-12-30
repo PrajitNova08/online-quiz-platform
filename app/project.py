@@ -2,7 +2,12 @@
 import sqlite3
 import os
 import re
-from flask import render_template, request
+import csv
+import io
+from contextlib import closing
+from app.question_bank import (COLUMNS, import_questions, allocation_settings,
+                               create_assignments)
+from flask import render_template, request, session, redirect, url_for, Response
 from app import app
 
 from flask import render_template_string, abort
@@ -21,7 +26,8 @@ def problem(message, status=400):
     <a href="/">Home</a> · <a href="/quizzes">View quizzes</a></main></html>
     """, status=status, message=message,
         heading={400: "Check your answers or form entries",
-                 404: "Page not found", 413: "Submission too large"}[status]), status
+                 404: "Page not found", 403: "Access denied", 409: "Quiz already submitted",
+                 413: "Submission too large"}[status]), status
 
 
 @app.errorhandler(404)
@@ -60,11 +66,13 @@ DATABASE = os.path.abspath(
 def get_connection():
     connection = sqlite3.connect(DATABASE)
     connection.row_factory = sqlite3.Row
+    connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
 
 def init_db():
     connection = get_connection()
+    connection.execute("BEGIN IMMEDIATE")
 
     connection.execute("""
         CREATE TABLE IF NOT EXISTS quizzes (
@@ -158,6 +166,31 @@ def init_db():
             WHERE questions.quiz_id = q.id
         )
     """)
+
+    quiz_columns = {row["name"] for row in connection.execute("PRAGMA table_info(quizzes)")}
+    if "allocation_mode" not in quiz_columns:
+        connection.execute("ALTER TABLE quizzes ADD COLUMN allocation_mode TEXT NOT NULL DEFAULT 'standard'")
+    if "questions_per_student" not in quiz_columns:
+        connection.execute("ALTER TABLE quizzes ADD COLUMN questions_per_student INTEGER")
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS quiz_allocations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            quiz_id INTEGER NOT NULL REFERENCES quizzes(id),
+            access_code TEXT NOT NULL UNIQUE,
+            attempt_id INTEGER UNIQUE REFERENCES attempts(id)
+        )
+    """)
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS allocated_questions (
+            allocation_id INTEGER NOT NULL REFERENCES quiz_allocations(id),
+            question_id INTEGER NOT NULL REFERENCES questions(id),
+            position INTEGER NOT NULL,
+            PRIMARY KEY (allocation_id, question_id),
+            UNIQUE (allocation_id, position)
+        )
+    """)
+    connection.execute("CREATE INDEX IF NOT EXISTS idx_allocations_quiz ON quiz_allocations(quiz_id)")
+    connection.execute("CREATE INDEX IF NOT EXISTS idx_attempt_answers_attempt ON attempt_answers(attempt_id)")
 
     connection.commit()
     connection.close()
@@ -275,33 +308,75 @@ def create():
         if not title or not questions_data:
             return problem("Enter a quiz title and at least one question.", 400)
 
-        connection = get_connection()
-        first = questions_data[0]
-
-        cursor = connection.execute("""
-            INSERT INTO quizzes
-            (title, question, option_a, option_b, option_c,
-             option_d, correct_answer)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (title, *first[:6]))
-
-        quiz_id = cursor.lastrowid
-
-        for data in questions_data:
-            connection.execute("""
-                INSERT INTO questions
-                (quiz_id, question, option_a, option_b, option_c,
-                 option_d, correct_answer, question_type,
-                 expected_answer, keywords)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, (quiz_id, *data))
-
-        connection.commit()
-        connection.close()
-
-        return "Quiz created successfully! <a href='/quizzes'>View quizzes</a>"
+        return publish_quiz(title, questions_data)
 
     return render_template("create.html")
+
+
+def publish_quiz(title, questions_data):
+    try:
+        mode, count, students = allocation_settings(request.form, len(questions_data))
+    except ValueError as error:
+        return problem(str(error))
+    with closing(get_connection()) as connection, connection:
+        first = questions_data[0]
+        quiz_id = connection.execute("""
+            INSERT INTO quizzes
+            (title, question, option_a, option_b, option_c, option_d, correct_answer,
+             allocation_mode, questions_per_student)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (title, *first[:6], mode, count)).lastrowid
+        ids = []
+        for data in questions_data:
+            ids.append(connection.execute("""
+                INSERT INTO questions
+                (quiz_id, question, option_a, option_b, option_c, option_d,
+                 correct_answer, question_type, expected_answer, keywords)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (quiz_id, *data)).lastrowid)
+        create_assignments(connection, quiz_id, ids, mode, count, students)
+    if mode != "standard":
+        return redirect(url_for("allocation_codes", quiz_id=quiz_id))
+    return render_template("quiz_created.html", quiz_id=quiz_id)
+
+
+@app.route("/import-questions", methods=["POST"])
+def bulk_import():
+    title = request.form.get("title", "").strip()
+    if not title:
+        return problem("Enter a quiz title.")
+    if len(request.files.getlist("questions_file")) != 1:
+        return problem("Choose exactly one question file.")
+    try:
+        data = import_questions(request.files["questions_file"])
+    except ValueError as error:
+        return problem(str(error))
+    return publish_quiz(title, data)
+
+
+@app.route("/question-template.csv")
+def question_template():
+    content = io.StringIO(newline="")
+    writer = csv.writer(content)
+    writer.writerow(COLUMNS)
+    writer.writerow(["mcq", "What is 2 + 2?", "4", "3", "5", "6", "A", "", ""])
+    writer.writerow(["theory", "What does a CPU do?", "", "", "", "", "",
+                     "Processes instructions", "processes, instructions"])
+    return Response(content.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=evalora-questions.csv"})
+
+
+@app.route("/quiz/<int:quiz_id>/codes")
+def allocation_codes(quiz_id):
+    with closing(get_connection()) as db:
+        quiz = db.execute("SELECT * FROM quizzes WHERE id = ?", (quiz_id,)).fetchone()
+        if not quiz or quiz["allocation_mode"] == "standard":
+            return problem("Allocated quiz not found.", 404)
+        codes = db.execute("""
+            SELECT id, access_code, attempt_id FROM quiz_allocations
+            WHERE quiz_id = ? ORDER BY id
+        """, (quiz_id,)).fetchall()
+    return render_template("allocation_codes.html", quiz=quiz, codes=codes)
 
 
 @app.route("/quizzes")
@@ -321,30 +396,66 @@ def quiz_list():
     return render_template("quiz_list.html", quizzes=quizzes)
 
 
+def assigned_questions(db, quiz_id, allocation_id):
+    return db.execute("""
+        SELECT q.* FROM allocated_questions aq
+        JOIN questions q ON q.id = aq.question_id
+        WHERE aq.allocation_id = ? AND q.quiz_id = ?
+        ORDER BY aq.position
+    """, (allocation_id, quiz_id)).fetchall()
+
+
+def current_allocation(db, quiz_id):
+    active = session.get("quiz_allocations", {})
+    return db.execute("""
+        SELECT * FROM quiz_allocations WHERE quiz_id = ? AND id = ?
+    """, (quiz_id, active.get(str(quiz_id)))).fetchone()
+
+
+@app.route("/start/<int:quiz_id>", methods=["POST"])
+def start_allocated_quiz(quiz_id):
+    code = request.form.get("access_code", "").strip()
+    with closing(get_connection()) as db:
+        quiz = db.execute("SELECT * FROM quizzes WHERE id = ?", (quiz_id,)).fetchone()
+        if not quiz or quiz["allocation_mode"] == "standard":
+            return problem("Allocated quiz not found.", 404)
+        allocation = db.execute("""
+            SELECT * FROM quiz_allocations WHERE quiz_id = ? AND access_code = ?
+        """, (quiz_id, code)).fetchone()
+        if not allocation:
+            return render_template("start_allocated.html", quiz=quiz,
+                                   error="Invalid access code. Check with your teacher."), 400
+        if allocation["attempt_id"] is not None:
+            return render_template("start_allocated.html", quiz=quiz,
+                                   error="This code has already been used to submit a quiz."), 409
+    active = dict(session.get("quiz_allocations", {}))
+    active.pop(str(quiz_id), None)
+    active[str(quiz_id)] = allocation["id"]
+    # Keep the signed session cookie small; codes can resume older assignments.
+    session["quiz_allocations"] = dict(list(active.items())[-8:])
+    return redirect(url_for("take_quiz", quiz_id=quiz_id))
+
+
 @app.route("/take/<int:quiz_id>")
 def take_quiz(quiz_id):
-    connection = get_connection()
-
-    quiz = connection.execute(
-        "SELECT * FROM quizzes WHERE id = ?",
-        (quiz_id,)
-    ).fetchone()
-
-    questions = connection.execute(
-        "SELECT * FROM questions WHERE quiz_id = ? ORDER BY id",
-        (quiz_id,)
-    ).fetchall()
-
-    connection.close()
-
-    if quiz is None or not questions:
+    with closing(get_connection()) as db:
+        quiz = db.execute("SELECT * FROM quizzes WHERE id = ?", (quiz_id,)).fetchone()
+        if quiz is None:
+            return problem("Quiz not found!", 404)
+        allocation = None
+        if quiz["allocation_mode"] != "standard":
+            allocation = current_allocation(db, quiz_id)
+            if request.args.get("change") or not allocation or allocation["attempt_id"] is not None:
+                return render_template("start_allocated.html", quiz=quiz)
+            questions = assigned_questions(db, quiz_id, allocation["id"])
+        else:
+            questions = db.execute(
+                "SELECT * FROM questions WHERE quiz_id = ? ORDER BY id", (quiz_id,)
+            ).fetchall()
+    if not questions:
         return problem("Quiz not found!", 404)
-
-    return render_template(
-        "take_quiz.html",
-        quiz=quiz,
-        questions=questions
-    )
+    return render_template("take_quiz.html", quiz=quiz, questions=questions,
+                           allocation=allocation)
 
 
 def grade_theory(student_answer, keywords):
@@ -372,102 +483,65 @@ def grade_theory(student_answer, keywords):
 
 @app.route("/submit-created/<int:quiz_id>", methods=["POST"])
 def submit_created_quiz(quiz_id):
-    student_name = request.form.get(
-        "student_name", ""
-    ).strip()
-
+    student_name = request.form.get("student_name", "").strip()
     if not student_name:
-        return problem("Please enter your name.", 400)
-
-    connection = get_connection()
-
-    quiz = connection.execute(
-        "SELECT * FROM quizzes WHERE id = ?",
-        (quiz_id,)
-    ).fetchone()
-
-    questions = connection.execute(
-        "SELECT * FROM questions WHERE quiz_id = ? ORDER BY id",
-        (quiz_id,)
-    ).fetchall()
-
-    if quiz is None or not questions:
-        connection.close()
-        return problem("Quiz not found!", 404)
-
-    answers = []
-
-    for question in questions:
-
-        if question["question_type"] == "theory":
-            selected_answer = request.form.get(
-                f"answer_{question['id']}", ""
-            ).strip()
-
-            if not selected_answer:
-                connection.close()
-                return problem("Please answer every question.", 400)
-
-            is_correct = grade_theory(
-                selected_answer,
-                question["keywords"]
-            )
-
+        return problem("Please enter your name.")
+    with closing(get_connection()) as db, db:
+        # Serialize code consumption and submission across workers.
+        db.execute("BEGIN IMMEDIATE")
+        quiz = db.execute("SELECT * FROM quizzes WHERE id = ?", (quiz_id,)).fetchone()
+        if quiz is None:
+            return problem("Quiz not found!", 404)
+        allocation = None
+        if quiz["allocation_mode"] != "standard":
+            allocation = current_allocation(db, quiz_id)
+            if not allocation or request.form.get("allocation_id") != str(allocation["id"]):
+                return problem("Open the quiz with your assigned access code first.", 403)
+            if allocation["attempt_id"] is not None:
+                return problem("This access code has already submitted a quiz.", 409)
+            questions = assigned_questions(db, quiz_id, allocation["id"])
+            if len(questions) != quiz["questions_per_student"]:
+                return problem("The assigned question set is unavailable. Contact your teacher.")
         else:
-            selected_answer = request.form.get(
-                f"answer_{question['id']}", ""
-            )
+            questions = db.execute(
+                "SELECT * FROM questions WHERE quiz_id = ? ORDER BY id", (quiz_id,)
+            ).fetchall()
+        if not questions:
+            return problem("Quiz not found!", 404)
 
-            if selected_answer not in ["A", "B", "C", "D"]:
-                connection.close()
-                return problem("Please answer every question.", 400)
+        expected_fields = {f"answer_{question['id']}" for question in questions}
+        submitted_fields = {key for key in request.form if key.startswith("answer_")}
+        if submitted_fields != expected_fields:
+            return problem("Submit answers to exactly the questions assigned to you.")
+        answers = []
+        for question in questions:
+            selected = request.form.get(f"answer_{question['id']}", "").strip()
+            if question["question_type"] == "theory":
+                if not selected:
+                    return problem("Please answer every question.")
+                correct = grade_theory(selected, question["keywords"])
+            else:
+                if selected not in ["A", "B", "C", "D"]:
+                    return problem("Please answer every question.")
+                correct = int(selected == question["correct_answer"])
+            answers.append((question["id"], selected, correct))
 
-            is_correct = int(
-                selected_answer == question["correct_answer"]
-            )
-
-        answers.append((
-            question["id"],
-            selected_answer,
-            is_correct
-        ))
-
-    score = sum(answer[2] for answer in answers)
-
-    answer_summary = " | ".join(
-        answer[1] for answer in answers
-    )
-
-    cursor = connection.execute("""
-        INSERT INTO attempts
-        (quiz_id, student_name, selected_answer, score)
-        VALUES (?, ?, ?, ?)
-    """, (quiz_id, student_name, answer_summary, score))
-
-    attempt_id = cursor.lastrowid
-
-    for question_id, selected_answer, is_correct in answers:
-        connection.execute("""
-            INSERT INTO attempt_answers
-            (attempt_id, question_id, selected_answer, is_correct)
+        score = sum(answer[2] for answer in answers)
+        answer_summary = " | ".join(answer[1] for answer in answers)
+        attempt_id = db.execute("""
+            INSERT INTO attempts (quiz_id, student_name, selected_answer, score)
             VALUES (?, ?, ?, ?)
-        """, (
-            attempt_id,
-            question_id,
-            selected_answer,
-            is_correct
-        ))
-
-    connection.commit()
-    connection.close()
-
-    return render_template(
-        "result.html",
-        score=score,
-        total=len(questions),
-        student_name=student_name,
-        quiz_id=quiz_id
-    )
+        """, (quiz_id, student_name, answer_summary, score)).lastrowid
+        db.executemany("""
+            INSERT INTO attempt_answers (attempt_id, question_id, selected_answer, is_correct)
+            VALUES (?, ?, ?, ?)
+        """, [(attempt_id, *answer) for answer in answers])
+        if allocation is not None:
+            db.execute("UPDATE quiz_allocations SET attempt_id = ? WHERE id = ?",
+                       (attempt_id, allocation["id"]))
+    return render_template("result.html", score=score, total=len(questions),
+                           student_name=student_name, quiz_id=quiz_id,
+                           allocated=allocation is not None)
 
 
 @app.route("/results")
@@ -541,7 +615,7 @@ def attempt_detail(attempt_id):
         JOIN questions
             ON attempt_answers.question_id = questions.id
         WHERE attempt_answers.attempt_id = ?
-        ORDER BY questions.id
+        ORDER BY attempt_answers.id
     """, (attempt_id,)).fetchall()
 
     connection.close()
@@ -561,13 +635,13 @@ def teacher_dashboard():
         SELECT
             COUNT(*) AS total_attempts,
             ROUND(AVG(
-                attempts.score * 100.0 / quiz_counts.question_count
+                attempts.score * 100.0 / COALESCE(answer_counts.n, quiz_counts.question_count)
             ), 1) AS average_percentage,
             ROUND(MAX(
-                attempts.score * 100.0 / quiz_counts.question_count
+                attempts.score * 100.0 / COALESCE(answer_counts.n, quiz_counts.question_count)
             ), 1) AS highest_percentage,
             ROUND(MIN(
-                attempts.score * 100.0 / quiz_counts.question_count
+                attempts.score * 100.0 / COALESCE(answer_counts.n, quiz_counts.question_count)
             ), 1) AS lowest_percentage
         FROM attempts
         JOIN (
@@ -576,6 +650,9 @@ def teacher_dashboard():
             GROUP BY quiz_id
         ) AS quiz_counts
         ON attempts.quiz_id = quiz_counts.quiz_id
+        LEFT JOIN (
+            SELECT attempt_id, COUNT(*) AS n FROM attempt_answers GROUP BY attempt_id
+        ) AS answer_counts ON answer_counts.attempt_id = attempts.id
     """).fetchone()
 
     total_quizzes = connection.execute("""
@@ -588,16 +665,18 @@ def teacher_dashboard():
         SELECT
             quizzes.id,
             quizzes.title,
+            quizzes.allocation_mode,
+            quizzes.questions_per_student,
             COUNT(attempts.id) AS total_attempts,
             quiz_counts.question_count,
             ROUND(AVG(
-                attempts.score * 100.0 / quiz_counts.question_count
+                attempts.score * 100.0 / COALESCE(answer_counts.n, quiz_counts.question_count)
             ), 1) AS average_percentage,
             ROUND(MAX(
-                attempts.score * 100.0 / quiz_counts.question_count
+                attempts.score * 100.0 / COALESCE(answer_counts.n, quiz_counts.question_count)
             ), 1) AS highest_percentage,
             ROUND(MIN(
-                attempts.score * 100.0 / quiz_counts.question_count
+                attempts.score * 100.0 / COALESCE(answer_counts.n, quiz_counts.question_count)
             ), 1) AS lowest_percentage
         FROM quizzes
         LEFT JOIN attempts
@@ -608,6 +687,9 @@ def teacher_dashboard():
             GROUP BY quiz_id
         ) AS quiz_counts
             ON quizzes.id = quiz_counts.quiz_id
+        LEFT JOIN (
+            SELECT attempt_id, COUNT(*) AS n FROM attempt_answers GROUP BY attempt_id
+        ) AS answer_counts ON answer_counts.attempt_id = attempts.id
         GROUP BY quizzes.id
         ORDER BY quizzes.id DESC
     """).fetchall()
