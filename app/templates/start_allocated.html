@@ -51,7 +51,7 @@
 
     <p>{{ quiz.questions_per_student }} questions</p>
 
-    <p>Enter your name to begin your assessment.
+    <p>Enter your name and student ID to begin your assessment.
        Your question set will be assigned automatically.</p>
 
     {% if error %}
@@ -73,6 +73,16 @@
                placeholder="Enter your full name"
                maxlength="100"
                autocomplete="name"
+               required>
+
+        
+        <label for="student-id">Student ID / Roll Number</label>
+        <input id="student-id"
+               name="student_id"
+               type="text"
+               placeholder="Enter your unique student ID"
+               maxlength="50"
+               pattern="[A-Za-z0-9_-]+"
                required>
 
         <button class="btn btn-primary"

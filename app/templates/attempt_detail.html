@@ -13,7 +13,7 @@
 <div class="container review">
 <a class="btn btn-secondary" href="/results">← Back to All Results</a>
 <h1>Quiz Attempt <span class="gradient-text">Details</span></h1>
-<section class="panel"><div class="row"><div class="who"><small>Student: {{ attempt.student_name }}</small><h2>{{ attempt.title }}</h2><small>Submitted: {{ attempt.submitted_at }}</small></div>
+<section class="panel"><div class="row"><div class="who"><small>Student: {{ attempt.student_name }}</small><small>Student ID: {{ attempt.student_id or "Not recorded" }}</small><h2>{{ attempt.title }}</h2><small>Submitted: {{ attempt.submitted_at }}</small></div>
 <div><small>Score</small><div class="mark gradient-text">{% if n %}{{ attempt.score }} / {{ n }}{% else %}—{% endif %}</div>{% if n %}{{ (100 * (attempt.score|float) / n)|round(1)|float }}%{% endif %}</div></div>
 {% if n %}<progress aria-label="Quiz score" max="{{ n }}" value="{{ attempt.score }}"></progress>{% endif %}</section>
 <h2>Question-wise Analysis</h2>

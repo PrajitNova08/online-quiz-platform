@@ -14,10 +14,10 @@
 <div class="tools"><label>Search responses<input type="search" id="lookup" placeholder="Student name or quiz title"></label>
 <label>Quiz title<select id="titles"><option value="">All quizzes</option></select></label>
 <button type="button" class="btn btn-secondary" id="clearFilters">Reset</button></div>
-<div class="scroll" tabindex="0" role="region" aria-label="Student responses"><table><thead><tr>{% for heading in ['Student Name','Quiz','Answers','Score','Submission Date','Details'] %}<th scope="col">{{ heading }}</th>{% endfor %}</tr></thead><tbody>
+<div class="scroll" tabindex="0" role="region" aria-label="Student responses"><table><thead><tr>{% for heading in ['Student Name','Student ID','Quiz','Answers','Score','Submission Date','Details'] %}<th scope="col">{{ heading }}</th>{% endfor %}</tr></thead><tbody>
 {% for a in attempts %}
 <tr><td><div class="person"><b aria-hidden="true">{{ (a.student_name or '?')[:1]|upper }}</b><span class="name">{{ a.student_name }}</span></div></td>
-<td class="quizTitle">{{ a.title }}</td><td><details><summary>Answers</summary><div class="answer">{{ a.selected_answer or '—' }}</div></details></td>
+<td>{{ a.student_id or "Not recorded" }}</td><td class="quizTitle">{{ a.title }}</td><td><details><summary>Answers</summary><div class="answer">{{ a.selected_answer or '—' }}</div></details></td>
 <td><span class="mark">{{ a.score }}</span></td><td><time>{{ a.submitted_at }}</time></td><td><a class="link" href="/attempt/{{ a.attempt_id }}">View Details</a></td></tr>
 {% endfor %}</tbody></table></div>
 <p class="empty" id="noneFound" hidden>No matching attempts. Try another name or reset the filters.</p>

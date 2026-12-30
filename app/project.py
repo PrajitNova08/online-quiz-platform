@@ -224,6 +224,27 @@ def init_db():
             attempt_id INTEGER UNIQUE REFERENCES attempts(id)
         )
     """)
+
+    for table in ("quiz_allocations", "attempts"):
+        columns = {
+            row["name"]
+            for row in connection.execute(
+                f"PRAGMA table_info({table})"
+            )
+        }
+
+        if "student_id" not in columns:
+            connection.execute(
+                f"ALTER TABLE {table} ADD COLUMN student_id TEXT"
+            )
+
+        connection.execute(f"""
+            CREATE UNIQUE INDEX IF NOT EXISTS
+            idx_{table}_unique_student
+            ON {table}(quiz_id, student_id)
+            WHERE student_id IS NOT NULL
+        """)
+
     allocation_columns = {
         row["name"]
         for row in connection.execute(
@@ -515,70 +536,73 @@ def current_allocation(db, quiz_id):
 @app.route("/start/<int:quiz_id>", methods=["POST"])
 def start_allocated_quiz(quiz_id):
     student_name = request.form.get("student_name", "").strip()
+    student_id = request.form.get("student_id", "").strip().upper()
 
     if not student_name or len(student_name) > 100:
         return problem("Please enter a valid student name.")
+
+    if not re.fullmatch(r"[A-Z0-9_-]{1,50}", student_id):
+        return problem("Please enter a valid student ID.")
 
     with closing(get_connection()) as db, db:
         db.execute("BEGIN IMMEDIATE")
 
         quiz = db.execute(
-            "SELECT * FROM quizzes WHERE id = ?",
-            (quiz_id,)
+            "SELECT * FROM quizzes WHERE id = ?", (quiz_id,)
         ).fetchone()
 
         if not quiz or quiz["allocation_mode"] == "standard":
             return problem("Allocated quiz not found.", 404)
 
+        existing = db.execute("""
+            SELECT * FROM quiz_allocations
+            WHERE quiz_id = ? AND student_id = ?
+        """, (quiz_id, student_id)).fetchone()
+
         allocation = current_allocation(db, quiz_id)
 
-        if allocation:
-            if allocation["attempt_id"] is not None:
-                return problem(
-                    "You have already submitted this quiz.", 409
-                )
+        if existing:
+            if existing["attempt_id"] is not None:
+                return problem("This student ID has already submitted.", 409)
 
-            if allocation["student_name"] not in (None, student_name):
-                return problem(
-                    "A quiz is already active in this browser.", 409
-                )
+            if not allocation or allocation["id"] != existing["id"]:
+                return problem("This student ID is already in use.", 409)
+
+            if existing["student_name"] != student_name:
+                return problem("Student name does not match.", 409)
+
+            allocation = existing
 
         else:
+            if allocation and allocation["claimed_at"]:
+                return problem("A quiz is already active in this browser.", 409)
+
             allocation = db.execute("""
                 SELECT * FROM quiz_allocations
                 WHERE quiz_id = ?
                   AND attempt_id IS NULL
                   AND claimed_at IS NULL
-                ORDER BY id
-                LIMIT 1
+                ORDER BY id LIMIT 1
             """, (quiz_id,)).fetchone()
 
-        if not allocation:
-            return render_template(
-                "start_allocated.html",
-                quiz=quiz,
-                error="All available student slots have been reserved. Contact your teacher."
-            ), 409
+            if not allocation:
+                return problem("All student slots are reserved.", 409)
 
-        db.execute("""
-            UPDATE quiz_allocations
-            SET student_name = ?,
-                claimed_at = COALESCE(claimed_at, CURRENT_TIMESTAMP)
-            WHERE id = ?
-        """, (student_name, allocation["id"]))
+            db.execute("""
+                UPDATE quiz_allocations
+                SET student_name = ?, student_id = ?,
+                    claimed_at = CURRENT_TIMESTAMP
+                WHERE id = ?
+            """, (student_name, student_id, allocation["id"]))
 
         allocation_id = allocation["id"]
 
     active = dict(session.get("quiz_allocations", {}))
     active.pop(str(quiz_id), None)
     active[str(quiz_id)] = allocation_id
-
-    session["quiz_allocations"] = dict(
-        list(active.items())[-8:]
-    )
+    session["quiz_allocations"] = dict(list(active.items())[-8:])
 
     return redirect(url_for("take_quiz", quiz_id=quiz_id))
-
 
 
 @app.route("/join/<int:quiz_id>/<token>")
@@ -657,6 +681,7 @@ def submit_created_quiz(quiz_id):
         quiz = db.execute("SELECT * FROM quizzes WHERE id = ?", (quiz_id,)).fetchone()
         if quiz is None:
             return problem("Quiz not found!", 404)
+        student_id = request.form.get("student_id", "").strip().upper()
         allocation = None
         if quiz["allocation_mode"] != "standard":
             allocation = current_allocation(db, quiz_id)
@@ -667,6 +692,8 @@ def submit_created_quiz(quiz_id):
             if allocation["student_name"]:
                 student_name = allocation["student_name"]
 
+            student_id = allocation["student_id"] or ""
+
             questions = assigned_questions(db, quiz_id, allocation["id"])
             if len(questions) != quiz["questions_per_student"]:
                 return problem("The assigned question set is unavailable. Contact your teacher.")
@@ -676,6 +703,17 @@ def submit_created_quiz(quiz_id):
             ).fetchall()
         if not questions:
             return problem("Quiz not found!", 404)
+
+        if not re.fullmatch(r"[A-Z0-9_-]{1,50}", student_id):
+            return problem("Please enter a valid student ID.")
+
+        existing = db.execute("""
+            SELECT id FROM attempts
+            WHERE quiz_id = ? AND student_id = ?
+        """, (quiz_id, student_id)).fetchone()
+
+        if existing:
+            return problem("This student ID has already submitted.", 409)
 
         expected_fields = {f"answer_{question['id']}" for question in questions}
         submitted_fields = {key for key in request.form if key.startswith("answer_")}
@@ -697,9 +735,9 @@ def submit_created_quiz(quiz_id):
         score = sum(answer[2] for answer in answers)
         answer_summary = " | ".join(answer[1] for answer in answers)
         attempt_id = db.execute("""
-            INSERT INTO attempts (quiz_id, student_name, selected_answer, score)
-            VALUES (?, ?, ?, ?)
-        """, (quiz_id, student_name, answer_summary, score)).lastrowid
+            INSERT INTO attempts (quiz_id, student_name, selected_answer, score, student_id)
+            VALUES (?, ?, ?, ?, ?)
+        """, (quiz_id, student_name, answer_summary, score, student_id)).lastrowid
         db.executemany("""
             INSERT INTO attempt_answers (attempt_id, question_id, selected_answer, is_correct)
             VALUES (?, ?, ?, ?)
@@ -720,6 +758,7 @@ def view_results():
         SELECT
             attempts.id AS attempt_id,
             attempts.student_name,
+            attempts.student_id,
             quizzes.title,
             attempts.selected_answer,
             CASE WHEN counts.n > 0 THEN
@@ -753,6 +792,7 @@ def attempt_detail(attempt_id):
         SELECT
             attempts.id,
             attempts.student_name,
+            attempts.student_id,
             attempts.score,
             COALESCE(strftime('%d/%m/%Y %H:%M IST', attempts.submitted_at,
                               '+330 minutes'), attempts.submitted_at) AS submitted_at,

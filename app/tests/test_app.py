@@ -98,7 +98,7 @@ class OnlineQuizPlatformTests(unittest.TestCase):
         student = app.test_client()
         page = student.get(f"/take/{quiz}").get_data(as_text=True)
         token = re.search(r'name="_csrf" value="([^"]+)"', page)[1]
-        data = {"student_name":"Student", f"answer_{question}":"A", "_csrf":token}
+        data = {"student_name":"Student", "student_id":"TEST001", f"answer_{question}":"A", "_csrf":token}
         url = f"/submit-created/{quiz}"
         self.assertEqual(self.client.raw.post(url, data=data).status_code, 403)
         self.assertEqual(student.post(url, data=data).status_code, 200)
@@ -118,7 +118,7 @@ class OnlineQuizPlatformTests(unittest.TestCase):
     def test_student_can_submit_quiz(self):
         quiz_id, question_id = self.create_mcq_quiz()
         response = self.client.post(f'/submit-created/{quiz_id}', data={
-            'student_name': 'Test Student', f'answer_{question_id}': 'A'
+            'student_name': 'Test Student', 'student_id': 'TEST002', f'answer_{question_id}': 'A'
         })
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Test Student', response.data)
@@ -169,7 +169,7 @@ class OnlineQuizPlatformTests(unittest.TestCase):
     def assert_name_rejected(self, name):
         quiz_id, question_id = self.create_mcq_quiz()
         response = self.client.post(f'/submit-created/{quiz_id}', data={
-            'student_name': name, f'answer_{question_id}': 'A'
+            'student_name': name, 'student_id': 'TEST-' + str(question_id), f'answer_{question_id}': 'A'
         })
         self.assertEqual(response.status_code, 400)
         self.assertEqual(self.rows('SELECT id FROM attempts'), [])

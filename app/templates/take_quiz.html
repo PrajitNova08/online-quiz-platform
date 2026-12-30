@@ -44,6 +44,16 @@ maxlength="100"
 value="{{ allocation.student_name or '' if allocation else '' }}"
 {% if allocation and allocation.student_name %}readonly{% endif %}
 required pattern=".*\S.*">
+<label for="student-id"><strong>Student ID / Roll Number</strong></label>
+<input type="text" id="student-id"
+name="student_id"
+placeholder="Enter your unique student ID"
+maxlength="50"
+pattern="[A-Za-z0-9_-]+"
+value="{{ allocation.student_id or '' if allocation else '' }}"
+{% if allocation and allocation.student_id %}readonly{% endif %}
+required>
+
 </section>
 {% for question in questions %}
 {% set theory = question.question_type == 'theory' %}
