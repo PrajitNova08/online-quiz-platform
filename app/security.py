@@ -5,10 +5,11 @@ from flask import request, session, abort, redirect, url_for
 from app import app
 from app.auth import current_user
 
-app.secret_key = (
-    os.environ.get("EVALORA_SECRET")
-    or secrets.token_hex(32)
-)
+if os.getenv("DATABASE_BACKEND") != "d1":
+    app.secret_key = (
+        os.environ.get("EVALORA_SECRET")
+        or secrets.token_hex(32)
+    )
 
 app.config.update(
     SESSION_COOKIE_SAMESITE="Lax",

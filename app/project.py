@@ -65,6 +65,10 @@ DATABASE = os.path.abspath(
 
 
 def get_connection():
+    if os.getenv("DATABASE_BACKEND") == "d1":
+        from app.d1_database import connect_d1
+        return connect_d1()
+
     backend = os.getenv("DATABASE_BACKEND", "sqlite").lower()
 
     if backend == "turso":
@@ -280,8 +284,8 @@ def init_db():
     connection.close()
 
 
-init_db()
-
+if os.getenv("DATABASE_BACKEND") != "d1":
+    init_db()
 
 @app.route("/")
 def home():
@@ -402,6 +406,19 @@ def publish_quiz(title, questions_data, uploaded_file=None):
         mode, count, students = allocation_settings(request.form, len(questions_data))
     except ValueError as error:
         return problem(str(error))
+    if os.getenv("DATABASE_BACKEND") == "d1":
+        from app.d1_publish import publish_atomic
+
+        quiz_id = publish_atomic(
+            title, questions_data, mode, count, students,
+            uploaded_file, session.get("user_id")
+        )
+
+        if mode != "standard":
+            return redirect(url_for("allocation_codes", quiz_id=quiz_id))
+
+        return render_template("quiz_created.html", quiz_id=quiz_id)
+
     with closing(get_connection()) as connection, connection:
         first = questions_data[0]
         quiz_id = connection.execute("""
@@ -544,8 +561,13 @@ def start_allocated_quiz(quiz_id):
     if not re.fullmatch(r"[A-Z0-9_-]{1,50}", student_id):
         return problem("Please enter a valid student ID.")
 
-    with closing(get_connection()) as db, db:
-        db.execute("BEGIN IMMEDIATE")
+    from contextlib import nullcontext
+
+    is_d1 = os.getenv("DATABASE_BACKEND") == "d1"
+
+    with closing(get_connection()) as db, (nullcontext() if is_d1 else db):
+        if not is_d1:
+            db.execute("BEGIN IMMEDIATE")
 
         quiz = db.execute(
             "SELECT * FROM quizzes WHERE id = ?", (quiz_id,)
@@ -588,12 +610,24 @@ def start_allocated_quiz(quiz_id):
             if not allocation:
                 return problem("All student slots are reserved.", 409)
 
-            db.execute("""
-                UPDATE quiz_allocations
-                SET student_name = ?, student_id = ?,
-                    claimed_at = CURRENT_TIMESTAMP
-                WHERE id = ?
-            """, (student_name, student_id, allocation["id"]))
+            if is_d1:
+                from app.d1_students import claim_allocation
+
+                allocation = claim_allocation(
+                    db, quiz_id, student_name, student_id
+                )
+
+                if not allocation:
+                    return problem(
+                        "Student ID already in use or no slots available.", 409
+                    )
+            else:
+                db.execute("""
+                    UPDATE quiz_allocations
+                    SET student_name = ?, student_id = ?,
+                        claimed_at = CURRENT_TIMESTAMP
+                    WHERE id = ?
+                """, (student_name, student_id, allocation["id"]))
 
         allocation_id = allocation["id"]
 
@@ -675,9 +709,13 @@ def submit_created_quiz(quiz_id):
     student_name = request.form.get("student_name", "").strip()
     if not student_name:
         return problem("Please enter your name.")
-    with closing(get_connection()) as db, db:
-        # Serialize code consumption and submission across workers.
-        db.execute("BEGIN IMMEDIATE")
+    from contextlib import nullcontext
+
+    is_d1 = os.getenv("DATABASE_BACKEND") == "d1"
+
+    with closing(get_connection()) as db, (nullcontext() if is_d1 else db):
+        if not is_d1:
+            db.execute("BEGIN IMMEDIATE")
         quiz = db.execute("SELECT * FROM quizzes WHERE id = ?", (quiz_id,)).fetchone()
         if quiz is None:
             return problem("Quiz not found!", 404)
@@ -734,17 +772,38 @@ def submit_created_quiz(quiz_id):
 
         score = sum(answer[2] for answer in answers)
         answer_summary = " | ".join(answer[1] for answer in answers)
-        attempt_id = db.execute("""
-            INSERT INTO attempts (quiz_id, student_name, selected_answer, score, student_id)
-            VALUES (?, ?, ?, ?, ?)
-        """, (quiz_id, student_name, answer_summary, score, student_id)).lastrowid
-        db.executemany("""
-            INSERT INTO attempt_answers (attempt_id, question_id, selected_answer, is_correct)
-            VALUES (?, ?, ?, ?)
-        """, [(attempt_id, *answer) for answer in answers])
-        if allocation is not None:
-            db.execute("UPDATE quiz_allocations SET attempt_id = ? WHERE id = ?",
-                       (attempt_id, allocation["id"]))
+        if is_d1:
+            from app.d1_students import save_submission
+
+            try:
+                save_submission(
+                    db, quiz_id, student_name, student_id,
+                    score, answer_summary, answers,
+                    allocation["id"] if allocation is not None else None
+                )
+            except Exception:
+                existing = db.execute("""
+                    SELECT id FROM attempts
+                    WHERE quiz_id = ? AND student_id = ?
+                """, (quiz_id, student_id)).fetchone()
+
+                if existing:
+                    return problem(
+                        "This student ID has already submitted.", 409
+                    )
+                raise
+        else:
+            attempt_id = db.execute("""
+                INSERT INTO attempts (quiz_id, student_name, selected_answer, score, student_id)
+                VALUES (?, ?, ?, ?, ?)
+            """, (quiz_id, student_name, answer_summary, score, student_id)).lastrowid
+            db.executemany("""
+                INSERT INTO attempt_answers (attempt_id, question_id, selected_answer, is_correct)
+                VALUES (?, ?, ?, ?)
+            """, [(attempt_id, *answer) for answer in answers])
+            if allocation is not None:
+                db.execute("UPDATE quiz_allocations SET attempt_id = ? WHERE id = ?",
+                           (attempt_id, allocation["id"]))
     return render_template("result.html", score=score, total=len(questions),
                            student_name=student_name, quiz_id=quiz_id,
                            allocated=allocation is not None)
@@ -949,7 +1008,7 @@ def reuse_question_file(file_id):
             return problem("Enter a valid quiz title.")
 
         stored_file = FileStorage(
-            stream=io.BytesIO(file["file_content"]),
+            stream=io.BytesIO(bytes(file["file_content"])),
             filename=file["filename"]
         )
 
