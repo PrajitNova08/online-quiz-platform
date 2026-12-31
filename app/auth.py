@@ -5,7 +5,7 @@ from flask import (
     redirect, url_for
 )
 
-from werkzeug.security import check_password_hash
+from app.passwords import verify_password
 
 from app import app
 from app.project import get_connection
@@ -31,7 +31,7 @@ def login():
         if (
             user
             and len(password) <= 128
-            and check_password_hash(
+            and verify_password(
                 user["password_hash"], password
             )
         ):

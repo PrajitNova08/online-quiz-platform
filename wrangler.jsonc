@@ -1,0 +1,27 @@
+{
+  "name": "lessyouknow",
+  "main": "worker_entry.py",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": [
+    "python_workers"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lessyouknow-local-test",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "assets": {
+    "directory": "./worker_assets"
+  },
+  "services": [
+    {
+      "binding": "AUTH",
+      "service": "lessyouknow-auth"
+    }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

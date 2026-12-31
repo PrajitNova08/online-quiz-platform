@@ -10,3 +10,26 @@ quiz.db
 .env
 .env.*
 !.env.example
+
+# Cloudflare development files
+.venv/
+.venv-workers/
+.wrangler/
+node_modules/
+python_modules/
+.dev.vars
+.dev.vars.*
+
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.pem
+*.key
+*.rollback-backup
+wrangler.restore.jsonc
+wrangler.production.jsonc
+local-password-reset.sql
+d1-restore.sql
